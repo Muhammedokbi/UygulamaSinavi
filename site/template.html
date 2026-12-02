@@ -276,7 +276,7 @@
   (function () {
     var apkUrl = new URL(APK_LINK || 'mentality_fit.apk', location.href).href;
     document.querySelectorAll('a[download]').forEach(function (a) { a.href = apkUrl; });
-    if (location.protocol === 'file:') {
+    if (location.protocol === 'file:' && !APK_LINK) {
       var n = document.querySelector('[data-file-note]');
       if (n) n.hidden = false;
     }

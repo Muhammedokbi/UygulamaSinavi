@@ -279,13 +279,13 @@
 <script>
   // APK başka bir yerde duruyorsa (ör. GitHub, Google Drive) linkini buraya yaz.
   // Boş bırakılırsa sitenin yanındaki mentality_fit.apk kullanılır.
-  var APK_LINK = '';
+  var APK_LINK = 'https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentality_fit.apk';
 
   // Karekod ve butonlar APK adresini gösterir.
   (function () {
     var apkUrl = new URL(APK_LINK || 'mentality_fit.apk', location.href).href;
     document.querySelectorAll('a[download]').forEach(function (a) { a.href = apkUrl; });
-    if (location.protocol === 'file:') {
+    if (location.protocol === 'file:' && !APK_LINK) {
       var n = document.querySelector('[data-file-note]');
       if (n) n.hidden = false;
     }
