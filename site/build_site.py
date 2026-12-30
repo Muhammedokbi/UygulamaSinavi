@@ -29,6 +29,8 @@ GALLERY = [
     ("oyun-zafer", "Maç sonu"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
+    ("medya-profil", "Profil"),
+    ("kamera", "Kamera"),
     ("ogretici", "Bölüm öğreticisi"),
     ("widgetlar", "Ana ekran widget'ları"),
     ("antrenman-karanlik", "Karanlık tema"),
