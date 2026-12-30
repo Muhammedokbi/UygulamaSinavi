@@ -101,7 +101,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 /* Oyun */
 .play{background:var(--sand)}
 .play .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
-.play p{margin-top:20px}.play .feat li{border-color:#C9B48C}
+.ar>.phone{width:min(320px,78vw);justify-self:center}.play p{margin-top:20px}.play .feat li{border-color:#C9B48C}
 .play .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
 
 /* Medya ön izlemesi */
@@ -294,6 +294,18 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   </div>
 </div></section>
 
+<section class="play" id="ar"><div class="in g ar">
+  <div><h2>Karakter hareketi odada gösterir</h2>
+    <p>Hareket sayfasındaki "Odanda göster" düğmesi kamerayı açar. 3D karakter odanın zemininde durur ve hareketi orada yapar.</p>
+    <ul class="feat">
+      <li><b>820 hareket</b> aynı ayrıntılı karakterle</li>
+      <li><b>Her açıdan</b> parmakla döndürme ve yavaş çekim</li>
+      <li><b>Çalışan kaslar</b> hareket sırasında renklenir</li>
+    </ul>
+    <p>AR desteği olmayan telefonda karakter kamera görüntüsünün üstünde görünür.</p></div>
+  <div class="phone"><img src="{{IMG:hareket}}" width="780" height="1688" loading="lazy" alt="Kalça köprüsü yapan 3D karakter ve Odanda göster düğmesi"></div>
+</div></section>
+
 <section id="gun"><div class="in">
   <h2>Antrenman, su ve yemek aynı günde buluşur</h2>
   <div class="day">
@@ -416,7 +428,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Sürüm 1.3.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
+    <p class="note">Sürüm 1.4.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
