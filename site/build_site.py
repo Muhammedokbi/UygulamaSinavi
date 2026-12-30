@@ -14,6 +14,7 @@ APK_LINK = "https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentali
 
 GALLERY = [
     ("antrenman", "Antrenman"),
+    ("arama", "Anlatarak arama"),
     ("hareketler", "Ev ve salon hareketleri"),
     ("hareket", "3D hareket sayfası"),
     ("bildirim", "Antrenman bildirimi"),
@@ -132,7 +133,7 @@ def trio(label, shots):
         f"<figcaption>{c}</figcaption></figure>" for f, c in shots) + "\n    </div>" if shots else ""
 
 
-BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span><span>Sponsor <b>Antrenman</b></span>" * 4
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span><span>Sponsor <b>Antrenman</b></span><span>Sponsor <b>VitaFit</b></span>" * 3
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
