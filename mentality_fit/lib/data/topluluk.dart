@@ -4,6 +4,7 @@ import 'dart:typed_data';
 /// "Gönder" ile, seçilen uygulama üzerinden gider.
 class Post {
   static const maxPhotos = 4;
+  static const maxText = 500;
 
   final DateTime at;
   final String text;
@@ -21,6 +22,17 @@ class Post {
 
   /// Hazır fotoğrafın atıfı (ör. tarif fotoğrafı); kartta görünmek zorunda.
   final String credit;
+
+  /// Paylaşıma iliştirilen hareketin kimliği ya da boş.
+  final String exercise;
+
+  /// Alıntılanan paylaşımın zamanı; paylaşımlar zamanlarıyla tanınır.
+  final DateTime? quoted;
+  final List<PostReply> replies;
+  final bool liked;
+
+  /// Profilin en üstünde durur; hesapta en çok bir tane.
+  final bool pinned;
   const Post(
       {required this.at,
       this.text = '',
@@ -29,22 +41,41 @@ class Post {
       this.stats = const [],
       this.dates = const [],
       this.tag = '',
-      this.credit = ''});
+      this.credit = '',
+      this.exercise = '',
+      this.quoted,
+      this.replies = const [],
+      this.liked = false,
+      this.pinned = false});
 
   int get photoCount => files.length + bytes.length;
   bool get hasPhoto => photoCount > 0;
   bool get isComparison => dates.length == 2 && photoCount == 2;
 
-  Post edited({required String text, required List<(String, String)> stats}) =>
+  /// Yazıdaki #etiketler, aramada kullanılan sade haliyle.
+  Set<String> get hashtags => {for (final m in hashtag.allMatches(text)) foldTr(m[0]!)};
+  static final hashtag = RegExp(r'#[\p{L}\p{N}_]+', unicode: true);
+
+  Post copyWith(
+          {String? text,
+          List<(String, String)>? stats,
+          List<PostReply>? replies,
+          bool? liked,
+          bool? pinned}) =>
       Post(
           at: at,
-          text: text,
+          text: text ?? this.text,
           files: files,
           bytes: bytes,
-          stats: stats,
+          stats: stats ?? this.stats,
           dates: dates,
           tag: tag,
-          credit: credit);
+          credit: credit,
+          exercise: exercise,
+          quoted: quoted,
+          replies: replies ?? this.replies,
+          liked: liked ?? this.liked,
+          pinned: pinned ?? this.pinned);
 
   Map<String, dynamic> toJson() => {
         't': at.millisecondsSinceEpoch,
@@ -53,6 +84,11 @@ class Post {
         if (dates.isNotEmpty) 'd': dates,
         if (tag.isNotEmpty) 'g': tag,
         if (credit.isNotEmpty) 'c': credit,
+        if (exercise.isNotEmpty) 'h': exercise,
+        if (quoted != null) 'q': quoted!.millisecondsSinceEpoch,
+        if (replies.isNotEmpty) 'y': [for (final r in replies) r.toJson()],
+        if (liked) 'b': true,
+        if (pinned) 'p': true,
         's': [
           for (final (k, v) in stats) [k, v]
         ],
@@ -69,10 +105,27 @@ class Post {
         dates: (j['d'] as List?)?.cast<String>() ?? const [],
         tag: j['g'] as String? ?? '',
         credit: j['c'] as String? ?? '',
+        exercise: j['h'] as String? ?? '',
+        quoted: j['q'] == null ? null : DateTime.fromMillisecondsSinceEpoch(j['q'] as int),
+        replies: [
+          for (final r in j['y'] as List? ?? const []) PostReply.fromJson(r as Map<String, dynamic>)
+        ],
+        liked: j['b'] == true,
+        pinned: j['p'] == true,
         stats: [
           for (final s in j['s'] as List) ((s as List)[0] as String, s[1] as String),
         ],
       );
+}
+
+/// Paylaşımın altına yazılan yanıt.
+class PostReply {
+  final DateTime at;
+  final String text;
+  const PostReply(this.at, this.text);
+  Map<String, dynamic> toJson() => {'t': at.millisecondsSinceEpoch, 'x': text};
+  factory PostReply.fromJson(Map<String, dynamic> j) =>
+      PostReply(DateTime.fromMillisecondsSinceEpoch(j['t'] as int), j['x'] as String);
 }
 
 /// ISO kodundan bayrak.

@@ -1,8 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store.dart' as spor;
+import '../kamera/dolap_ekrani.dart';
 import '../screens/compose_screen.dart';
 import '../tarif_kutusu/baglanti.dart';
 
@@ -29,6 +30,11 @@ class SporYemekKoprusu implements SporBaglantisi {
   @override
   Future<void> ate(String name, int kcal, int protein) =>
       store.addMeal(spor.MealEntry(name, kcal, protein, DateTime.now()));
+
+  @override
+  Future<void> scanFridge(BuildContext context) =>
+      Navigator.of(context, rootNavigator: true)
+          .push(MaterialPageRoute<void>(builder: (_) => const DolapEkrani()));
 
   @override
   Future<void> share(BuildContext context,

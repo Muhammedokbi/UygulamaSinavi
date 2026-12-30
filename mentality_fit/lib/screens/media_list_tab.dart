@@ -1,518 +1,457 @@
-import 'dart:typed_data';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
 import '../data/topluluk.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
-import '../widgets/common.dart';
+import '../widgets/exercise_animation.dart';
 import 'compare_screen.dart';
 import 'compose_screen.dart';
+import 'media_profile_screen.dart';
+import 'media_search_screen.dart';
+import 'mode_sheet.dart';
 import 'post_card.dart';
-import 'workout_tab.dart' show fmtKg;
+import 'ranking_page.dart';
 
-/// Medya ve Liste: üstte üç yuvarlak (sıralama, artı, medya), altında seçilen sayfa.
+/// Medya ve Liste: paylaşım akışı ve sıralama. Alttaki çubukta soldan sağa
+/// sıralama, ekle ve medya durur.
 class MediaListTab extends StatefulWidget {
-  const MediaListTab({super.key});
+  final bool active;
+  const MediaListTab({super.key, required this.active});
   @override
   State<MediaListTab> createState() => _MediaListTabState();
 }
 
 class _MediaListTabState extends State<MediaListTab> {
+  static const _tags = ['', 'antrenman', 'yemek'];
   bool _ranking = false;
-  bool _grid = false;
-  String _tag = '';
+  int _tab = 0;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   Future<void> _openRanking() async {
     setState(() => _ranking = true);
-    if (StoreScope.of(context).listCountry == null) await _askConsent();
+    if (StoreScope.of(context).listCountry == null) await askRankingConsent(context);
   }
 
-  Future<void> _askConsent() async {
-    final store = StoreScope.of(context);
-    final code = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: MFColors.bg,
-      showDragHandle: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => const _ConsentSheet(),
-    );
-    if (code != null) await store.setListCountry(code);
+  void _openFeed() {
+    if (!_ranking && _scroll.hasClients) {
+      _scroll.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+    }
+    setState(() => _ranking = false);
   }
 
   Future<void> _add() async {
-    final kind = await askOption(context, title: 'Ne paylaşmak istersin?', options: const [
+    final store = StoreScope.of(context);
+    final photoCount =
+        store.posts.fold(0, (n, p) => n + (p.isComparison ? 0 : p.photoCount));
+    final kind = await askOption(context, title: 'Ne paylaşmak istersin?', options: [
       (Icons.photo_camera_rounded, 'Fotoğraf', 'photo'),
       (Icons.edit_rounded, 'Yazı', 'text'),
+      if (photoCount > 1) (Icons.compare_rounded, 'Öncesi ve sonrası', 'compare'),
     ]);
     if (kind == null || !mounted) return;
-    if (kind == 'text') return _compose(const []);
+    if (kind == 'text') return _push(ComposeScreen(tag: _tags[_tab]));
+    if (kind == 'compare') return _push(const CompareScreen());
+    return _addPhoto();
+  }
+
+  Future<void> _addPhoto() async {
     final from = await askPhotoSource(context);
     if (from == null || !mounted) return;
     final photos = await pickPhotos(context, from, mediaLimit: Post.maxPhotos);
-    if (photos.isNotEmpty && mounted) await _compose(photos);
+    if (photos.isNotEmpty && mounted) {
+      await _push(ComposeScreen(photos: photos, tag: _tags[_tab]));
+    }
   }
 
-  Future<void> _compose(List<Uint8List> photos) =>
-      _pushAndShow(ComposeScreen(photos: photos));
-
-  /// Ekran yeni bir paylaşımla dönerse medyayı açar.
-  Future<void> _pushAndShow(Widget screen) async {
+  /// Ekran yeni bir paylaşımla dönerse akışın başını açar.
+  Future<void> _push(Widget screen) async {
     final added =
         await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => screen));
-    if (added == true && mounted) setState(() => _ranking = false);
+    if (added != true || !mounted) return;
+    setState(() => _ranking = false);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   @override
   Widget build(BuildContext context) {
-    final store = StoreScope.of(context);
-    if (!store.posts.any((p) => p.tag == _tag)) _tag = '';
-    final posts =
-        store.posts.reversed.where((p) => _tag.isEmpty || p.tag == _tag).toList();
-    return CustomScrollView(slivers: [
-      SliverPadding(
-        padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 20, 20, 0),
-        sliver: SliverList.list(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            _Circle(
+    final top = MediaQuery.paddingOf(context).top;
+    return TickerMode(
+      enabled: widget.active,
+      child: Stack(children: [
+      Column(children: [
+        SizedBox(height: top),
+        _header(),
+        Expanded(
+          child: _ranking
+              ? ListView(
+                  padding: const EdgeInsets.only(bottom: 110), children: const [RankingPage()])
+              : _feed(StoreScope.of(context)),
+        ),
+      ]),
+      Positioned(left: 0, right: 0, bottom: 14, child: Center(child: _dock())),
+    ]));
+  }
+
+  Widget _header() => SizedBox(
+        height: 60,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(children: [
+            Semantics(
+              button: true,
+              label: 'Profil sayfan',
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const MediaProfileScreen())),
+                child: const Avatar(size: 38),
+              ),
+            ),
+            Expanded(
+              child: Center(
+                child: _ranking
+                    ? Text('Sıralama', style: MFText.heading)
+                    : const SizedBox.square(dimension: 40, child: MFLogo()),
+              ),
+            ),
+            SizedBox(
+              width: 38,
+              child: IconButton(
+                  tooltip: 'Paylaşımlarda ara',
+                  padding: EdgeInsets.zero,
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const MediaSearchScreen())),
+                  icon: Icon(Icons.search_rounded, size: 27, color: MFColors.text)),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _dock() => Material(
+        color: MFDark.surface,
+        elevation: 6,
+        shape: const StadiumBorder(side: BorderSide(color: MFDark.line)),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Row(mainAxisSize: MainAxisSize.min, spacing: 10, children: [
+            _DockButton(
                 icon: Icons.leaderboard_rounded,
                 label: 'Sıralama',
                 selected: _ranking,
                 onTap: _openRanking),
-            _Circle(icon: Icons.add_rounded, label: 'Ekle', big: true, onTap: _add),
-            _Circle(
-                icon: Icons.photo_library_rounded,
+            _DockButton(icon: Icons.add_rounded, label: 'Ekle', accent: true, onTap: _add),
+            _DockButton(
+                icon: Icons.home_rounded,
                 label: 'Medya',
                 selected: !_ranking,
-                onTap: () => setState(() => _ranking = false)),
+                onTap: _openFeed),
           ]),
-          const SizedBox(height: 26),
-          if (_ranking) ..._rankingPage(store) else ..._mediaHeader(store),
-        ]),
-      ),
-      if (!_ranking)
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          sliver: _grid
-              ? SliverGrid.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3, mainAxisSpacing: 6, crossAxisSpacing: 6),
-                  itemCount: posts.length,
-                  itemBuilder: (_, i) => PostTile(
-                      post: posts[i],
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                          builder: (_) => PostScreen(at: posts[i].at)))),
-                )
-              : SliverList.separated(
-                  itemCount: posts.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 16),
-                  itemBuilder: (_, i) => PostCard(key: ValueKey(posts[i].at), post: posts[i]),
-                ),
         ),
-      const SliverToBoxAdapter(child: SizedBox(height: 28)),
-    ]);
-  }
+      );
 
-  // ---------------- Sıralama ----------------
-
-  List<Widget> _rankingPage(AppStore store) {
-    final code = store.listCountry;
-    if (code == null) {
-      return [
-        _Empty(
-          icon: Icons.leaderboard_rounded,
-          title: 'Listede değilsin',
-          text: 'Listede görünmek için hangi bilgilerin paylaşılacağını onaylaman gerekiyor.',
-          button: 'Bilgileri gör ve katıl',
-          onTap: _askConsent,
-        ),
-      ];
-    }
-    final body = store.body!;
-    return [
-      Text('Sıralama', style: MFText.title),
-      const SizedBox(height: 14),
-      MFCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Container(
-              width: 44,
-              height: 44,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
-              child: const Text('1',
-                  style: TextStyle(
-                      color: MFColors.onAccent, fontSize: 20, fontWeight: FontWeight.w900)),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Sen', style: MFText.heading),
-                Text('${flagOf(code)} ${countries[code]}', style: MFText.body),
-                Text('${body.heightCm} cm, ${fmtKg(body.weightKg)} kg', style: MFText.muted),
-              ]),
-            ),
-          ]),
-          const SizedBox(height: 16),
-          StatWrap(stats: [
-            ('Antrenman serisi', '${store.streak} gün'),
-            ('Su serisi', '${store.waterStreak} gün'),
-          ]),
-        ]),
-      ),
-      const SizedBox(height: 16),
-      Text(
-          'Listede şimdilik yalnızca sen varsın. Başka sporcular, liste internete açıldığında '
-          'burada sıralanacak.',
-          style: MFText.muted),
-      const SizedBox(height: 8),
-      Text(
-          'Su serisi, günlük su hedefini (${store.waterGoal} bardak) arka arkaya tutturduğun '
-          'gün sayısıdır.',
-          style: MFText.muted),
-      const SizedBox(height: 12),
-      Wrap(spacing: 8, children: [
-        TextButton.icon(
-          onPressed: () async {
-            final c = await askCountry(context);
-            if (c != null) await store.setListCountry(c);
-          },
-          icon: const Icon(Icons.public_rounded),
-          label: const Text('Ülkeyi değiştir'),
-        ),
-        TextButton.icon(
-          onPressed: () => store.setListCountry(null),
-          icon: const Icon(Icons.logout_rounded),
-          label: const Text('Listeden çık'),
-        ),
-      ]),
+  Widget _feed(AppStore store) {
+    final tag = _tags[_tab];
+    final posts =
+        store.posts.reversed.where((p) => tag.isEmpty || p.tag == tag).toList();
+    final rows = <Widget>[
+      for (final p in posts) PostRow(key: ValueKey(p.at), post: p),
     ];
-  }
-
-  // ---------------- Medya ----------------
-
-  List<Widget> _mediaHeader(AppStore store) {
+    // Uygulamanın kendi kartları paylaşımların arasında, ilk ikisinden sonra durur.
+    if (_tab != 2) {
+      rows.insertAll(rows.length < 2 ? rows.length : 2, [
+        if (store.sets.isNotEmpty && _tab == 0) _WeekRow(onShare: _push),
+        _MoveOfDay(onShare: _push),
+      ]);
+    }
     final drafts = store.draftPhotos;
-    final photos = store.posts.fold(0, (n, p) => n + p.photoCount);
-    return [
-      if (drafts.isNotEmpty) ...[
-        MFCard(
-          padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
-          child: Row(children: [
-            const Expanded(
-                child: Text('Yarım kalan bir paylaşım var.',
-                    style: TextStyle(fontWeight: FontWeight.w700))),
-            TextButton(onPressed: () => _compose(drafts), child: const Text('Devam et')),
-            IconButton(
-                tooltip: 'Paylaşımdan vazgeç',
-                onPressed: () => store.setDraftPhotos([]),
-                icon: Icon(Icons.close_rounded, color: MFColors.textSoft)),
-          ]),
-        ),
-        const SizedBox(height: 16),
-      ],
-      if (store.posts.isEmpty)
-        _Empty(
-          icon: Icons.photo_library_rounded,
-          title: 'Henüz paylaşım yok',
-          text: 'Fotoğraf ya da yazı ekle, serilerini karta koy. Kartlar bu telefonda durur; '
-              'arkadaşlara WhatsApp, Instagram gibi uygulamalarla gönderilir.',
-          button: 'İlk paylaşımı ekle',
-          onTap: _add,
-        )
-      else ...[
-        Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Medya', style: MFText.title),
-              Text('${store.posts.length} paylaşım, $photos fotoğraf', style: MFText.muted),
+    return CustomScrollView(controller: _scroll, slivers: [
+      SliverPersistentHeader(
+        pinned: true,
+        delegate: _TabsHeader(FeedTabs(
+            labels: const ['Sana özel', 'Antrenman', 'Yemek'],
+            index: _tab,
+            onTap: (i) => setState(() => _tab = i))),
+      ),
+      SliverList.list(children: [
+        if (drafts.isNotEmpty)
+          Container(
+            color: MFColors.surface,
+            padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+            child: Row(children: [
+              const Expanded(
+                  child: Text('Yarım kalan bir paylaşım var.',
+                      style: TextStyle(fontWeight: FontWeight.w700))),
+              TextButton(
+                  onPressed: () => _push(ComposeScreen(photos: drafts)),
+                  child: const Text('Devam et')),
+              IconButton(
+                  tooltip: 'Paylaşımdan vazgeç',
+                  onPressed: () => store.setDraftPhotos([]),
+                  icon: Icon(Icons.close_rounded, color: MFColors.textSoft)),
             ]),
           ),
-          _ViewButton(
-              icon: Icons.view_agenda_rounded,
-              tooltip: 'Akış görünümü',
-              selected: !_grid,
-              onTap: () => setState(() => _grid = false)),
-          _ViewButton(
-              icon: Icons.grid_view_rounded,
-              tooltip: 'Izgara görünümü',
-              selected: _grid,
-              onTap: () => setState(() => _grid = true)),
-        ]),
-        const SizedBox(height: 14),
-        MFCard(
-          padding: EdgeInsets.zero,
-          child: ListTile(
-            leading: const Icon(Icons.compare_rounded, color: MFColors.bright),
-            title: const Text('Öncesi ve sonrası',
-                style: TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: const Text('İki fotoğrafı seç, değişimi yan yana gör.'),
-            trailing: Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
-            onTap: () => _pushAndShow(const CompareScreen()),
+        _QuickCompose(
+            onText: () => _push(ComposeScreen(tag: tag)),
+            onPhoto: _addPhoto,
+            onReady: _push),
+        if (_tab == 2 && posts.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(28),
+            child: Text(
+                'Yemek paylaşımların burada toplanır. Beğendiğin tarifi Yemek bölümünden de '
+                'gönderebilirsin.',
+                textAlign: TextAlign.center,
+                style: MFText.muted),
           ),
-        ),
-        const SizedBox(height: 16),
-        if (store.posts.any((p) => p.tag.isNotEmpty)) ...[
-          Wrap(spacing: 8, children: [
-            for (final (tag, label) in const [
-              ('', 'Tümü'),
-              ('yemek', 'Yemek'),
-              ('antrenman', 'Antrenman')
-            ])
-              if (tag.isEmpty || store.posts.any((p) => p.tag == tag))
-                ChoiceChip(
-                  label: Text(label),
-                  selected: _tag == tag,
-                  onSelected: (_) => setState(() => _tag = tag),
-                  showCheckmark: false,
-                  selectedColor: MFColors.accent,
-                  backgroundColor: MFColors.surface,
-                  side: BorderSide.none,
-                  labelStyle: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: _tag == tag ? MFColors.onAccent : MFColors.text),
-                ),
-          ]),
-          const SizedBox(height: 12),
-        ],
-      ],
-    ];
+      ]),
+      SliverList.builder(itemCount: rows.length, itemBuilder: (_, i) => rows[i]),
+      const SliverToBoxAdapter(child: SizedBox(height: 110)),
+    ]);
   }
 }
 
-class _ViewButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final bool selected;
-  final VoidCallback onTap;
-  const _ViewButton(
-      {required this.icon, required this.tooltip, required this.selected, required this.onTap});
+class _TabsHeader extends SliverPersistentHeaderDelegate {
+  final Widget child;
+  const _TabsHeader(this.child);
   @override
-  Widget build(BuildContext context) => IconButton(
-        tooltip: tooltip,
-        isSelected: selected,
-        onPressed: onTap,
-        style: IconButton.styleFrom(
-            backgroundColor: selected ? MFColors.text : Colors.transparent),
-        icon: Icon(icon, color: selected ? MFColors.bg : MFColors.textSoft),
-      );
+  double get minExtent => 50;
+  @override
+  double get maxExtent => 50;
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => child;
+  @override
+  bool shouldRebuild(_TabsHeader old) => true;
 }
 
-class _Circle extends StatelessWidget {
+class _DockButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool selected;
-  final bool big;
+  final bool accent;
   final VoidCallback onTap;
-  const _Circle(
+  const _DockButton(
       {required this.icon,
       required this.label,
       required this.onTap,
       this.selected = false,
-      this.big = false});
+      this.accent = false});
   @override
-  Widget build(BuildContext context) {
-    final size = big ? 76.0 : 64.0;
-    return Semantics(
-      button: true,
-      selected: big ? null : selected,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-        SizedBox(
-          height: 76,
-          child: Center(
-            child: Material(
-              color: big ? MFColors.accent : (selected ? MFColors.text : MFColors.surface),
-              shape: const CircleBorder(),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: onTap,
-                child: SizedBox.square(
-                  dimension: size,
-                  child: Icon(icon,
-                      size: big ? 40 : 28,
-                      color: big
-                          ? MFColors.onAccent
-                          : (selected ? MFColors.bg : MFColors.text)),
-                ),
-              ),
-            ),
-          ),
+  Widget build(BuildContext context) => Semantics(
+        selected: accent ? null : selected,
+        child: IconButton(
+          tooltip: label,
+          onPressed: onTap,
+          style: IconButton.styleFrom(
+              fixedSize: const Size.square(50),
+              backgroundColor: accent
+                  ? MFColors.accent
+                  : selected
+                      ? MFDark.text
+                      : Colors.transparent),
+          icon: Icon(icon,
+              size: accent ? 30 : 25, color: selected ? MFDark.bg : MFDark.text),
         ),
-        const SizedBox(height: 6),
-        Text(label,
-            style: TextStyle(
-                fontSize: 13,
-                color: MFColors.text,
-                fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
-        ]),
-      ),
-    );
-  }
-}
-
-class _Empty extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String text;
-  final String button;
-  final VoidCallback onTap;
-  const _Empty(
-      {required this.icon,
-      required this.title,
-      required this.text,
-      required this.button,
-      required this.onTap});
-  @override
-  Widget build(BuildContext context) => MFCard(
-        padding: const EdgeInsets.all(24),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, size: 44, color: MFColors.bright),
-          const SizedBox(height: 16),
-          Text(title, style: MFText.title),
-          const SizedBox(height: 8),
-          Text(text, style: MFText.body),
-          const SizedBox(height: 20),
-          FilledButton(onPressed: onTap, child: Text(button)),
-        ]),
       );
 }
 
-/// "Emin misin?" sorusu: listeye giren her bilgi değeriyle yazar.
-class _ConsentSheet extends StatefulWidget {
-  const _ConsentSheet();
-  @override
-  State<_ConsentSheet> createState() => _ConsentSheetState();
-}
-
-class _ConsentSheetState extends State<_ConsentSheet> {
-  String? _code;
+/// Akışın başındaki "Bugün ne çalıştın?" satırı; bugün set girildiyse
+/// antrenmanı tek dokunuşla paylaşıma hazırlar.
+class _QuickCompose extends StatelessWidget {
+  final VoidCallback onText;
+  final VoidCallback onPhoto;
+  final ValueChanged<Widget> onReady;
+  const _QuickCompose({required this.onText, required this.onPhoto, required this.onReady});
 
   @override
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
-    final body = store.body!;
-    Widget row(IconData icon, String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(children: [
-            Icon(icon, color: MFColors.bright),
-            const SizedBox(width: 14),
-            Expanded(child: Text(label, style: MFText.body)),
-            Text(value, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          ]),
-        );
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-        child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Listede görünmek istediğinden emin misin?', style: MFText.title),
-              const SizedBox(height: 10),
-              Text('Listede yalnızca şunlar görünür:', style: MFText.body),
-              const SizedBox(height: 8),
-              MFCard(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                child: Column(children: [
-                  InkWell(
-                    onTap: () async {
-                      final c = await askCountry(context);
-                      if (c != null && mounted) setState(() => _code = c);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Row(children: [
-                        const Icon(Icons.public_rounded, color: MFColors.bright),
-                        const SizedBox(width: 14),
-                        Text('Ülke', style: MFText.body),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Text(
-                              _code == null ? 'Seç' : '${flagOf(_code!)} ${countries[_code]}',
-                              textAlign: TextAlign.end,
-                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                        ),
-                        const Icon(Icons.chevron_right_rounded),
-                      ]),
-                    ),
-                  ),
-                  row(Icons.height_rounded, 'Boy', '${body.heightCm} cm'),
-                  row(Icons.monitor_weight_rounded, 'Kilo', '${fmtKg(body.weightKg)} kg'),
-                  row(Icons.local_fire_department_rounded, 'Antrenman serisi',
-                      '${store.streak} gün'),
-                  row(Icons.water_drop_rounded, 'Su serisi', '${store.waterStreak} gün'),
-                ]),
+    final today = store.todaySets;
+    final names = {for (final s in today.reversed) exerciseById(s.exerciseId).name};
+    final volume = today.fold(0.0, (v, s) => v + s.weight * s.reps);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: MFColors.line))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Avatar(size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: InkWell(
+              onTap: onText,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text('Bugün ne çalıştın?',
+                    style: TextStyle(fontSize: 18, color: MFColors.textSoft)),
               ),
-              const SizedBox(height: 14),
-              Text('Adın, fotoğrafın, yaşın ve diğer bilgilerin listeye girmez.',
-                  style: MFText.body),
-              const SizedBox(height: 6),
-              Text(
-                  'Liste şimdilik yalnızca bu telefonda, hiçbir yere gönderilmez. '
-                  'İnternete açılırsa yeniden sorulur.',
-                  style: MFText.muted),
-              const SizedBox(height: 18),
-              FilledButton(
-                onPressed: _code == null ? null : () => Navigator.pop(context, _code),
-                child: Text(_code == null ? 'Önce ülkeni seç' : 'Evet, listede görün'),
-              ),
-              Center(
-                child: TextButton(
-                    onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
-              ),
-            ]),
-      ),
+            ),
+          ),
+          IconButton(
+              tooltip: 'Fotoğraf paylaş',
+              onPressed: onPhoto,
+              icon: const Icon(Icons.image_outlined, color: MFColors.bright)),
+        ]),
+        if (names.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(left: 56, right: 8, bottom: 2),
+            child: ActionChip(
+              avatar: const Icon(Icons.fitness_center_rounded, size: 18, color: MFColors.bright),
+              label: Text('Bugünkü ${today.length} seti paylaş'),
+              labelStyle: TextStyle(fontWeight: FontWeight.w800, color: MFColors.text),
+              backgroundColor: MFColors.bg,
+              side: BorderSide(color: MFColors.line),
+              shape: const StadiumBorder(),
+              onPressed: () => onReady(ComposeScreen(
+                tag: 'antrenman',
+                text: 'Bugün çalıştıklarım: ${names.join(', ')}',
+                exercise: names.length == 1 ? today.first.exerciseId : '',
+                stats: [
+                  ('Set', '${today.length}'),
+                  if (volume > 0) ('Kaldırılan', '${volume.round()} kg'),
+                  ('Antrenman serisi', '${store.streak} gün'),
+                ],
+              )),
+            ),
+          ),
+      ]),
     );
   }
 }
 
-/// Aranabilir ülke listesi; seçilen ülkenin kodu döner.
-Future<String?> askCountry(BuildContext context) => Navigator.of(context)
-    .push<String>(MaterialPageRoute(builder: (_) => const _CountryScreen()));
+const _appIcon = ClipOval(
+  child: ColoredBox(
+    color: MFDark.bg,
+    child: SizedBox.square(
+      dimension: 44,
+      child: Padding(padding: EdgeInsets.all(7), child: Image(image: AssetImage('assets/logo.png'))),
+    ),
+  ),
+);
 
-class _CountryScreen extends StatefulWidget {
-  const _CountryScreen();
-  @override
-  State<_CountryScreen> createState() => _CountryScreenState();
-}
+Widget _rowButtons(List<(IconData, String, VoidCallback)> buttons) => Wrap(children: [
+      for (final (icon, label, onTap) in buttons)
+        TextButton.icon(
+            style: TextButton.styleFrom(
+                padding: const EdgeInsets.only(right: 20),
+                foregroundColor: MFColors.text,
+                textStyle: const TextStyle(fontWeight: FontWeight.w800)),
+            onPressed: onTap,
+            icon: Icon(icon, size: 20, color: MFColors.bright),
+            label: Text(label)),
+    ]);
 
-class _CountryScreenState extends State<_CountryScreen> {
-  String _query = '';
+/// Uygulamanın her gün değişen hareket önerisi.
+class _MoveOfDay extends StatelessWidget {
+  final ValueChanged<Widget> onShare;
+  const _MoveOfDay({required this.onShare});
   @override
   Widget build(BuildContext context) {
-    final hits = countries.entries.where((e) => foldTr(e.value).contains(_query)).toList();
-    return Scaffold(
-      appBar: AppBar(backgroundColor: MFColors.bg, title: const Text('Ülkeni seç')),
-      body: Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-          child: TextField(
-            onChanged: (v) => setState(() => _query = foldTr(v)),
-            decoration: const InputDecoration(
-                hintText: 'Ülke ara', prefixIcon: Icon(Icons.search_rounded)),
+    final store = StoreScope.of(context);
+    final list = store.body?.trainsAtHome ?? true ? homeExercises : gymExercises;
+    final now = DateTime.now();
+    final day = DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/ 86400000;
+    // Komşu günlerde benzer hareketler gelmesin diye liste adım adım atlanır.
+    final e = list[day * 37 % list.length];
+    return FeedRow(
+      leading: _appIcon,
+      name: 'MENTALITY FIT',
+      detail: 'Günün hareketi',
+      onTap: () => openExercise(context, e),
+      children: [
+        PostText('${e.name}: ${e.steps.first}', links: false),
+        const SizedBox(height: 10),
+        Container(
+          height: 210,
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+              color: MFColors.tile, borderRadius: BorderRadius.circular(20)),
+          child: ExerciseAnimation(exerciseId: e.id),
+        ),
+        const SizedBox(height: 10),
+        StatStrip(stats: [
+          ('Kas grubu', e.muscle),
+          if (e.level.isNotEmpty) ('Düzey', e.level),
+        ]),
+        _rowButtons([
+          (Icons.play_arrow_rounded, 'Hareketi yap', () => openExercise(context, e)),
+          (
+            Icons.repeat_rounded,
+            'Alıntıla',
+            () => onShare(ComposeScreen(tag: 'antrenman', exercise: e.id))
           ),
-        ),
-        Expanded(
-          child: hits.isEmpty
-              ? Center(child: Text('Bu adla ülke bulunamadı.', style: MFText.muted))
-              : ListView.builder(
-                  itemCount: hits.length,
-                  itemBuilder: (_, i) => ListTile(
-                    leading: Text(flagOf(hits[i].key), style: const TextStyle(fontSize: 24)),
-                    title: Text(hits[i].value),
-                    onTap: () => Navigator.pop(context, hits[i].key),
-                  ),
+        ]),
+      ],
+    );
+  }
+}
+
+/// Son yedi günün antrenman özeti; paylaşılmadıkça yalnızca burada görünür.
+class _WeekRow extends StatelessWidget {
+  final ValueChanged<Widget> onShare;
+  const _WeekRow({required this.onShare});
+  @override
+  Widget build(BuildContext context) {
+    final store = StoreScope.of(context);
+    final days = store.last7Days;
+    final now = DateTime.now();
+    final from = DateTime(now.year, now.month, now.day - 6);
+    final sets = store.sets.where((s) => !s.at.isBefore(from)).toList();
+    final volume = sets.fold(0.0, (v, s) => v + s.weight * s.reps);
+    final done = days.where((d) => d).length;
+    final stats = [
+      ('Antrenman günü', '$done / 7'),
+      ('Set', '${sets.length}'),
+      if (volume > 0) ('Kaldırılan', '${volume.round()} kg'),
+    ];
+    return FeedRow(
+      leading: _appIcon,
+      name: 'MENTALITY FIT',
+      detail: 'Son 7 günün',
+      children: [
+        const SizedBox(height: 4),
+        StatStrip(stats: stats),
+        const SizedBox(height: 14),
+        Semantics(
+          label: 'Son yedi günün $done gününde antrenman var',
+          excludeSemantics: true,
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            for (final (i, on) in days.indexed)
+              Column(children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                      color: on ? MFColors.accent : Colors.transparent,
+                      shape: BoxShape.circle,
+                      border: on ? null : Border.all(color: MFColors.line, width: 2)),
+                  child: on
+                      ? const Icon(Icons.check_rounded, size: 19, color: MFColors.onAccent)
+                      : null,
                 ),
+                const SizedBox(height: 4),
+                Text(
+                    const ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'][
+                        from.add(Duration(days: i, hours: 12)).weekday - 1],
+                    style: MFText.small),
+              ]),
+          ]),
         ),
-      ]),
+        const SizedBox(height: 4),
+        _rowButtons([
+          (
+            Icons.repeat_rounded,
+            'Haftanı paylaş',
+            () => onShare(ComposeScreen(
+                tag: 'antrenman', text: 'Son 7 günüm #haftalık', stats: stats))
+          ),
+        ]),
+      ],
     );
   }
 }

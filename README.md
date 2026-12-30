@@ -8,6 +8,8 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 
 <p>
 <img src="docs/ekran/antrenman.webp" alt="Antrenman ekranı" width="200">
+<img src="docs/ekran/medya.webp" alt="Medya akışı" width="200">
+<img src="docs/ekran/kamera.webp" alt="Kamera bölümü" width="200">
 <img src="docs/ekran/hareket.webp" alt="Hareketi gösteren 3D karakter" width="200">
 <img src="docs/ekran/dukkan.webp" alt="Ejderha dükkanı" width="200">
 <img src="docs/ekran/sen.webp" alt="Sen ekranı" width="200">
@@ -23,10 +25,10 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 | **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. "Odanda göster" karakteri telefonun AR desteğiyle odanın zeminine koyar. Set kaydı, günlük seri, su, yemek ve kilo özeti. Hareketler adıyla ya da tarif edilerek aranır. Haftalık set listesi kayıtlara göre kendini günceller. İstenirse her gün seçilen saatte "Hadi antrenmana" bildirimi. "Birlikte" seçilirse kamera her harekette vücudu izler, tekrarı ya da süreyi sayar. |
 | **Yemek** | Tarif Kutusu: 48 tarif, evdeki malzemeye göre arama, adım adım pişirme. Yenen porsiyon günlük kalori ve protein hedefine işlenir. |
 | **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. Anlatılan hareketi bulur, ağrı söylenince o gün yapılmayacakları ve yerine yapılacakları düğmeleriyle verir. |
-| **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |
+| **Medya ve Liste** | Spor akışı: fotoğraf, yazı, hareket ve skor tabelası gibi büyük sayılarla paylaşım. Yanıt, alıntı, beğeni, #etiket araması, profil sayfası, öncesi ve sonrası karşılaştırması. Akışta günün hareketi ve son 7 günün özeti de çıkar. Sıralama aynı bölümde. Paylaşımlar telefonda durur, her birinden önce onay sorulur. |
 | **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, 10 ana ekran widget'ı. |
 | **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderha set, su, yemek ve antrenman günleriyle kalıcı olarak gelişir, seviye atladıkça büyür. Savaşta kazanılan altınla dükkandan miğfer, zırh, renk ve iksir alınır. Rakip bazen zayıf, bazen çok güçlü gelir. Rakibi bilgisayar oynar, internet gerekmez. |
-| **Kamera** | Hazırlanıyor. |
+| **Kamera** | Karışık tabaktaki yiyecekleri ayrı ayrı bulup kalori ve protein hesaplar. Buzdolabı fotoğrafından malzemeleri çıkarır, Yemek bölümündeki dolaba koyar ve yapılabilecek tarifleri gösterir. Barkoddan ürün değerlerini getirir, QR kod okur. Market fişini okuyup ürünleri dolaba, tutarı aylık toplama yazar. |
 
 ## Kurulum
 
@@ -47,7 +49,7 @@ MF Koç, TÜBİTAK BİLGEM'in Bilge 9B modelinden geliştirilen [OpenZeka-Bilge-
 
 ## Gizlilik
 
-Hesap, kayıtlar, fotoğraflar ve sohbet telefonda saklanır. İnternet izni modeli indirmek içindir. Bir paylaşım ancak "Gönder" denip onaylanınca telefondan çıkar.
+Hesap, kayıtlar, fotoğraflar ve sohbet telefonda saklanır. Kamera bölümünün fotoğrafları telefonda işlenir. İnternet, modelleri indirmek ve barkod aramak içindir; barkod aranırken Open Food Facts'e yalnızca barkodun sayısı gönderilir. Bir paylaşım ancak "Gönder" denip onaylanınca telefondan çıkar.
 
 ## Geliştirme
 
@@ -65,6 +67,8 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 |---|---|
 | `mentality_fit/lib/screens` | Ekranlar |
 | `mentality_fit/lib/data` | Kayıtlar, hareketler, tekrar sayacı |
+| `mentality_fit/lib/kamera` | Tabak, buzdolabı, barkod ve fiş okuma |
+| `model` | Kamera bölümünün indirilen modeli ve model lisansları |
 | `mentality_fit/lib/koc` | Yapay zeka koçu |
 | `mentality_fit/lib/tarif_kutusu` | Yemek bölümü |
 | `mentality_fit/hareket` | 3D karakter, hareketleri ve üretim betikleri |
@@ -78,6 +82,9 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 
 - [hareket-rehberi](https://github.com/soups-sudo/hareket-rehberi): hareketleri yapan 3D karakter ve animasyonlarının çoğu. Ayrıntı [`mentality_fit/hareket`](mentality_fit/hareket) klasöründe.
 - [Tarif Kutusu](https://github.com/Alp-a-max/tarif_kutusu_flutter): Yemek bölümü. Fotoğraf, tarif ve yazı tipi atıfları [`lib/tarif_kutusu/licenses`](mentality_fit/lib/tarif_kutusu/licenses) klasöründe.
+- [VitaFit](https://github.com/Adaptorium/VitaFit): Kamera bölümünün fikri, besin değerleri ve modelleri. Model lisansları [`model`](model) klasöründe.
+- [Open Food Facts](https://world.openfoodfacts.org): barkodlu ürün bilgileri (ODbL).
+- [ML Kit](https://developers.google.com/ml-kit) ve [ONNX Runtime](https://onnxruntime.ai): yazı ve barkod okuma, modelleri çalıştırma.
 - [free-exercise-db](https://github.com/yuhonas/free-exercise-db): hareket listesi.
 - [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker): kamerayla vücut takibi.
 - [llamadart](https://pub.dev/packages/llamadart): modeli telefonda çalıştırma.

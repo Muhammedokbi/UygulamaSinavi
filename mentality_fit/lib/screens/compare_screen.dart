@@ -112,11 +112,7 @@ class _CompareScreenState extends State<CompareScreen> {
                               : 'Bir fotoğraf daha seç.',
                           style: MFText.body)
                     else ...[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(22),
-                        child: ColoredBox(
-                            color: MFColors.surface, child: PostBody(post: preview)),
-                      ),
+                      PostContent(post: preview),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         title: const Text('Kilo farkını karta yaz',
@@ -129,7 +125,7 @@ class _CompareScreenState extends State<CompareScreen> {
                       const SizedBox(height: 4),
                       FilledButton(
                           onPressed: _saving ? null : () => _save(store, preview),
-                          child: Text(_saving ? 'Kaydediliyor' : 'Medyaya ekle')),
+                          child: Text(_saving ? 'Kaydediliyor' : 'Paylaş')),
                       const SizedBox(height: 16),
                       Text('Fotoğrafları değiştir', style: MFText.heading),
                     ],

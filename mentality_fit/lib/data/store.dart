@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart' show MFColors;
+import '../kamera/besin.dart';
+import '../kamera/fis.dart' show Alisveris;
 import 'accounts.dart';
 import 'coach.dart';
 import 'movement_guides.dart';
@@ -280,7 +282,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena', 'agri'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena', 'agri', 'alisveris', 'urunler'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -301,6 +303,12 @@ class AppStore extends ChangeNotifier {
   /// Sıralamada görünmeye onay verildiyse seçilen ülkenin kodu, yoksa null.
   /// Onay yalnızca bu telefondaki liste içindir; liste internete açılırsa yeniden sorulmalı.
   String? listCountry;
+
+  /// Okutulup kaydedilen fişler, eskiden yeniye.
+  final List<Alisveris> alisverisler = [];
+
+  /// Barkoduyla bilinen ürünler: internetten bulunan ya da etiketinden girilen.
+  final Map<String, Besin> urunler = {};
 
   /// Koçla sohbet, eskiden yeniye.
   final List<KocMesaji> chat = [];
@@ -448,6 +456,16 @@ class AppStore extends ChangeNotifier {
       ..clear()
       ..addAll(list('posts', Post.fromJson));
     listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
+    alisverisler
+      ..clear()
+      ..addAll(list('alisveris', Alisveris.fromJson));
+    final u = signedIn ? _prefs.getString(_k('urunler')) : null;
+    urunler
+      ..clear()
+      ..addAll({
+        for (final e in (u == null ? const {} : jsonDecode(u) as Map).entries)
+          e.key as String: Besin.fromJson(e.value as Map<String, dynamic>)
+      });
     chat
       ..clear()
       ..addAll(list('sohbet', KocMesaji.fromJson));
@@ -514,8 +532,9 @@ class AppStore extends ChangeNotifier {
 
   /// Açılan fotoğraf seçicinin neresi için olduğu ('profil' ya da 'medya').
   bool get pickingForMedia => _prefs.getString('fotoYeri') == 'medya';
-  Future<void> markPicking({required bool media}) =>
-      _prefs.put({'fotoYeri': media ? 'medya' : 'profil'});
+  bool get pickingForScan => _prefs.getString('fotoYeri') == 'tarama';
+  Future<void> markPicking({bool media = false, bool scan = false}) =>
+      _prefs.put({'fotoYeri': scan ? 'tarama' : media ? 'medya' : 'profil'});
 
   // ---------------- Medya ve Liste ----------------
 
@@ -540,8 +559,11 @@ class AppStore extends ChangeNotifier {
       List<(String, String)> stats = const [],
       List<String> dates = const [],
       String tag = '',
-      String credit = ''}) async {
-    final now = DateTime.now();
+      String credit = '',
+      String exercise = '',
+      DateTime? quoted}) async {
+    // Kayıtta milisaniye tutulur; paylaşım açılıp kapanınca da aynı zamanla bulunmalı.
+    final now = DateTime.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch);
     final dir = _prefs.dir;
     final files = <String>[];
     if (dir != null) {
@@ -563,23 +585,39 @@ class AppStore extends ChangeNotifier {
         stats: stats,
         dates: dates,
         tag: tag,
-        credit: credit);
+        credit: credit,
+        exercise: exercise,
+        quoted: quoted);
     posts.add(post);
     draftPhotos = [];
     await _savePosts();
     return post;
   }
 
-  Future<void> editPost(Post p,
-      {required String text, required List<(String, String)> stats}) async {
-    final i = posts.indexOf(p);
+  /// [p] ile aynı zamanlı paylaşımın yerine geçer.
+  Future<void> updatePost(Post p) async {
+    final i = posts.indexWhere((x) => x.at == p.at);
     if (i < 0) return;
-    posts[i] = p.edited(text: text.trim(), stats: stats);
+    posts[i] = p;
     await _savePosts();
   }
 
+  Post? postAt(DateTime at) => posts.where((p) => p.at == at).firstOrNull;
+
+  /// Profilin üstüne sabitler; sabitliyse kaldırır.
+  Future<void> pinPost(Post p) async {
+    for (final (i, x) in posts.indexed) {
+      final pin = x.at == p.at && !p.pinned;
+      if (x.pinned != pin) posts[i] = x.copyWith(pinned: pin);
+    }
+    await _savePosts();
+  }
+
+  /// Medyada adın altında görünen kullanıcı adı.
+  String get handle => '@${account?.username ?? 'misafir'}';
+
   Future<void> removePost(Post p) async {
-    posts.remove(p);
+    posts.removeWhere((x) => x.at == p.at);
     await _savePosts();
     final dir = _prefs.dir;
     if (dir != null) await _deleteFiles(dir, p.files);
@@ -609,6 +647,40 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _savePosts() async {
     await _prefs.put({_k('posts'): _encode(posts.map((e) => e.toJson()))});
+    notifyListeners();
+  }
+
+  // ---------------- Kamera ----------------
+
+  Future<void> addAlisveris(Alisveris a) async {
+    alisverisler
+      ..add(a)
+      ..sort((x, y) => x.at.compareTo(y.at));
+    await _saveAlisveris();
+  }
+
+  Future<void> removeAlisveris(Alisveris a) async {
+    alisverisler.remove(a);
+    await _saveAlisveris();
+  }
+
+  Future<void> _saveAlisveris() async {
+    await _prefs.put({_k('alisveris'): _encode(alisverisler.map((e) => e.toJson()))});
+    notifyListeners();
+  }
+
+  /// Bu ayki fişlerin toplamı, kuruş.
+  int get buAyMarket {
+    final n = DateTime.now();
+    return alisverisler
+        .where((a) => a.at.year == n.year && a.at.month == n.month)
+        .fold(0, (t, a) => t + a.toplam);
+  }
+
+  Future<void> saveUrun(String gtin, Besin b) async {
+    urunler[gtin] = b;
+    await _prefs.put(
+        {_k('urunler'): jsonEncode({for (final e in urunler.entries) e.key: e.value.toJson()})});
     notifyListeners();
   }
 

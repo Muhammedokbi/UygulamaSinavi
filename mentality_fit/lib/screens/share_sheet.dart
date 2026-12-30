@@ -15,6 +15,8 @@ String sharedContent(Post p) {
     if (p.photoCount == 1) 'fotoğraf',
     if (p.photoCount > 1) '${p.photoCount} fotoğraf',
     if (p.text.isNotEmpty) 'yazı',
+    if (p.exercise.isNotEmpty) 'hareket',
+    if (p.quoted != null) 'alıntılanan paylaşım',
     for (final (k, _) in p.stats) k[0].toLowerCase() + k.substring(1),
   ];
   if (parts.length < 2) return 'Kartta ${parts.join()} var.';
@@ -47,7 +49,6 @@ class _ShareSheet extends StatefulWidget {
 
 class _ShareSheetState extends State<_ShareSheet> {
   final _card = GlobalKey();
-  bool _story = false;
   bool _busy = false;
   String? _error;
 
@@ -97,61 +98,22 @@ class _ShareSheetState extends State<_ShareSheet> {
         color: MFColors.surface,
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_brand(), PostBody(post: widget.post)]),
+            children: [
+              _brand(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+                child: PostContent(post: widget.post, links: false, textSize: 18),
+              ),
+            ]),
       );
-
-  /// Instagram ve WhatsApp hikayesi boyu (9:16).
-  Widget _asStory() {
-    final p = widget.post;
-    final text = Text(p.text,
-        maxLines: p.hasPhoto ? 4 : 14,
-        overflow: TextOverflow.ellipsis,
-        style: p.hasPhoto
-            ? MFText.body.copyWith(fontSize: 17, fontWeight: FontWeight.w700)
-            : MFText.title);
-    return AspectRatio(
-      aspectRatio: 9 / 16,
-      child: ColoredBox(
-        color: MFColors.bg,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const SizedBox(height: 20),
-          _brand(),
-          Expanded(
-            child: p.hasPhoto
-                ? PhotoCollage(post: p)
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Align(alignment: Alignment.centerLeft, child: text)),
-          ),
-          if (p.credit.isNotEmpty) CreditLine(p.credit),
-          if (p.hasPhoto && p.text.isNotEmpty)
-            Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 0), child: text),
-          Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 36),
-              child: StatWrap(stats: p.stats)),
-        ]),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('Kart')),
-              ButtonSegment(value: true, label: Text('Hikaye')),
-            ],
-            selected: {_story},
-            showSelectedIcon: false,
-            onSelectionChanged:
-                _busy ? null : (s) => setState(() => _story = s.first),
-          ),
-          const SizedBox(height: 14),
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: RepaintBoundary(key: _card, child: _story ? _asStory() : _asCard()),
+              child: RepaintBoundary(key: _card, child: _asCard()),
             ),
           ),
           Padding(

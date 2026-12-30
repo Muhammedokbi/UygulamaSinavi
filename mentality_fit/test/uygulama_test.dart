@@ -272,7 +272,7 @@ void main() {
       [1, 2, 3],
       [4]
     ]);
-    await s.editPost(p, text: 'Yeni ', stats: const []);
+    await s.updatePost(p.copyWith(text: 'Yeni', stats: const []));
     final edited = s.posts.single;
     expect((edited.text, edited.at), ('Yeni', p.at));
     expect(edited.stats, isEmpty);
@@ -316,10 +316,14 @@ void main() {
     expect(s.waterStreak, 3);
   });
 
-  testWidgets('Baştan sona: tanıtım, hesap, form, hareket seçimi, kilitli bölüm', (t) async {
+  testWidgets('Baştan sona: tanıtım, hesap, form, hareket seçimi', (t) async {
     t.view.physicalSize = const Size(412 * 2, 892 * 2);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
+    // Akıştaki günün hareketi durmadan oynar, pumpAndSettle bitmezdi.
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     // Dosya yazımı test saatinde beklemesin.
     messenger.setMockMethodCallHandler(
         const MethodChannel('mentality_fit/storage'), (_) async => null);
@@ -370,7 +374,7 @@ void main() {
     await t.tap(find.text('Geç'));
     await t.pumpAndSettle();
     expect(s.seenGuides, {'Antrenman', 'Medya ve Liste'});
-    await t.tap(find.text('Sıralama'));
+    await t.tap(find.byTooltip('Sıralama'));
     await t.pumpAndSettle();
     expect(find.text('Listede görünmek istediğinden emin misin?'), findsOneWidget);
     await t.tap(find.text('Vazgeç'));
@@ -390,7 +394,7 @@ void main() {
     expect(s.listCountry, 'TR');
     expect(find.textContaining('180 cm, 80 kg'), findsWidgets);
 
-    await t.tap(find.byIcon(Icons.add_rounded).first);
+    await t.tap(find.byTooltip('Ekle'));
     await t.pumpAndSettle();
     expect(find.text('Fotoğraf'), findsOneWidget);
     await t.tap(find.text('Yazı'));
@@ -398,20 +402,39 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'İlk gün tamam');
     await t.pumpAndSettle();
     // Her paylaşımda onay istenir; vazgeçince eklenmez.
-    await t.tap(find.text('Medyaya ekle'));
+    await t.tap(find.text('Paylaş'));
     await t.pumpAndSettle();
-    expect(find.textContaining('Kartta yazı, antrenman serisi ve su serisi var.'), findsOneWidget);
+    expect(find.textContaining('Kartta yazı ve antrenman serisi var.'), findsOneWidget);
     await t.tap(find.text('Vazgeç'));
     await t.pumpAndSettle();
     expect(s.posts, isEmpty);
-    await t.tap(find.text('Medyaya ekle'));
+    await t.tap(find.text('Paylaş'));
     await t.pumpAndSettle();
     await t.tap(find.text('Evet, paylaş'));
     await t.pumpAndSettle();
     expect(find.text('İlk gün tamam'), findsOneWidget);
     // Boy ve kilo elle seçilmedikçe karta girmez.
-    expect(s.posts.single.stats.map((e) => e.$1), ['Antrenman serisi', 'Su serisi']);
-    await t.tap(find.text('Antrenman'));
+    expect(s.posts.single.stats.map((e) => e.$1), ['Antrenman serisi']);
+    // Beğeni ve paylaşım sayfası.
+    await t.tap(find.bySemanticsLabel('Beğen').first);
+    await t.pumpAndSettle();
+    expect(s.posts.single.liked, isTrue);
+    await t.tap(find.text('İlk gün tamam'));
+    await t.pumpAndSettle();
+    expect(find.text('Yanıtını yaz'), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+
+    // Kamera bölümü açık.
+    await t.tap(find.text('Kamera'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Geç'));
+    await t.pumpAndSettle();
+    expect(find.text('Tabağını tara'), findsOneWidget);
+    await t.tap(find.text('Medya ve Liste'));
+    await t.pumpAndSettle();
+    // Akıştaki sekmenin adı da Antrenman; alttaki menüye dokunulur.
+    await t.tap(find.text('Antrenman').last);
     await t.pumpAndSettle();
 
     // Hareket: "Birlikte mi, tek başına mı?"

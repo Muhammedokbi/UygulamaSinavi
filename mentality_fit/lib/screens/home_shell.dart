@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../kamera/kamera_tab.dart';
 import '../oyun/lobby_screen.dart';
+import '../tarif_kutusu/tarif_kutusu.dart' show acilacakTarif;
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/avatar.dart';
 import 'coach_tab.dart';
-import 'food_scan_tab.dart';
 import 'guide.dart';
 import 'meal_tab.dart';
 import 'media_list_tab.dart';
@@ -26,13 +27,12 @@ class _Tab {
   final IconData icon;
   final IconData activeIcon;
   final String label;
-  final bool locked;
-  const _Tab(this.icon, this.activeIcon, this.label, {this.locked = false});
+  const _Tab(this.icon, this.activeIcon, this.label);
 }
 
 const _tabs = [
   _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste'),
-  _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
+  _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera'),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
   _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Koç'),
@@ -43,7 +43,7 @@ const _tabs = [
 class _HomeShellState extends State<HomeShell> {
   int _index = 6; // açılışta Antrenman
 
-  static const _meal = 2, _coach = 4, _game = 5;
+  static const _camera = 1, _meal = 2, _coach = 4, _game = 5;
 
   void _go(int i) {
     setState(() => _index = i);
@@ -53,9 +53,21 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
+    acilacakTarif.addListener(_tarifeGit);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _firstLook();
     });
+  }
+
+  @override
+  void dispose() {
+    acilacakTarif.removeListener(_tarifeGit);
+    super.dispose();
+  }
+
+  /// Kamera'da seçilen tarif Yemek bölümünde açılır.
+  void _tarifeGit() {
+    if (acilacakTarif.value != null && _index != _meal) _go(_meal);
   }
 
   /// İlk girişte önce öğretici, sonra bir kez antrenman bildirimi sorusu.
@@ -86,8 +98,8 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       resizeToAvoidBottomInset: !meal,
       body: IndexedStack(index: _index, children: [
-        const MediaListTab(),
-        const FoodScanTab(),
+        MediaListTab(active: _index == 0),
+        KameraTab(active: _index == _camera),
         MealTab(active: meal),
         const ProfileTab(),
         CoachTab(active: _index == _coach),
@@ -142,33 +154,21 @@ class _Item extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: tab.locked ? '${tab.label}, gelecekte gelecek' : tab.label,
+      label: tab.label,
       child: InkResponse(
         onTap: onTap,
         radius: 36,
         child: SizedBox(
           height: 58,
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Stack(clipBehavior: Clip.none, children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
-                decoration: BoxDecoration(
-                    color: selected ? MFColors.accent : Colors.transparent,
-                    borderRadius: BorderRadius.circular(14)),
-                child: Icon(selected ? tab.activeIcon : tab.icon,
-                    color: selected ? MFColors.onAccent : color, size: 24),
-              ),
-              if (tab.locked)
-                Positioned(
-                  right: 0,
-                  top: -4,
-                  child: CircleAvatar(
-                    radius: 7,
-                    backgroundColor: MFColors.bg,
-                    child: Icon(Icons.lock_rounded, size: 9, color: MFColors.textSoft),
-                  ),
-                ),
-            ]),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+              decoration: BoxDecoration(
+                  color: selected ? MFColors.accent : Colors.transparent,
+                  borderRadius: BorderRadius.circular(14)),
+              child: Icon(selected ? tab.activeIcon : tab.icon,
+                  color: selected ? MFColors.onAccent : color, size: 24),
+            ),
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,

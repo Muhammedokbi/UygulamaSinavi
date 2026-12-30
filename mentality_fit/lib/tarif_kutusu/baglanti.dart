@@ -20,6 +20,9 @@ abstract class SporBaglantisi implements Listenable {
   /// Yenen bir porsiyonu spor günlüğüne ekler.
   Future<void> ate(String name, int kcal, int protein);
 
+  /// Kamera bölümünün buzdolabı taramasını açar.
+  Future<void> scanFridge(BuildContext context);
+
   /// Beğenilen tarifi uygulamanın Medya bölümünde paylaşmaya açar.
   /// [photo] tarif fotoğrafının dosya yolu, [credit] kartta yazacak atıfı.
   Future<void> share(BuildContext context,

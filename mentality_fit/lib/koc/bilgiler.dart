@@ -4,6 +4,7 @@ import '../data/coach.dart';
 import 'haftalik.dart' show planGunAdlari;
 import 'oneri.dart' show agriBolgesi;
 import '../data/store.dart';
+import '../kamera/fis.dart' show tl;
 import '../kopru/spor_yemek.dart';
 import '../tarif_kutusu/models.dart';
 import '../tarif_kutusu/tarif_kutusu.dart' show yemekOzeti;
@@ -83,6 +84,10 @@ class KocBilgisi {
         ('Bugün aldığı', '${store.kcalToday} kcal, ${store.proteinToday} g protein'),
         ('Günlük hedefi', '${hedef.calories} kcal, ${hedef.proteinGrams} g protein'),
       ],
+      if (yemek.dolap.isNotEmpty) ('Dolabındakiler', yemek.dolap.join(', ')),
+      if (yemek.dolapla.isNotEmpty)
+        ('Dolabındakilerle yapabileceği tarifler', yemek.dolapla.join('; ')),
+      if (store.buAyMarket > 0) ('Bu ay market harcaması', tl(store.buAyMarket)),
       if (yemek.oneriler.isNotEmpty) ('Hedefine uygun tarifler', yemek.oneriler.join('; ')),
       if (store.agrilar.isNotEmpty)
         ('Söylediği ağrılar', store.agrilar.map((a) => agriBolgesi(a)!.ad).join(', ')),
@@ -180,6 +185,17 @@ String hazirCevap(String mesaj, KocBilgisi b) {
     ekle('Su serisi', (v) => 'Su serin $v.');
   }
   if (m.contains('paylas')) ekle('Son paylaşımları', (v) => 'Son paylaşımların: $v.');
+  if (var_(['market', 'harcad', 'harcama', 'masraf']) || RegExp(r'\bfis(im|ler|lerim)?\b').hasMatch(m)) {
+    ekle('Bu ay market harcaması', (v) => 'Bu ay kaydettiğin fişlerin toplamı $v.');
+    if (parca.isEmpty) return 'Bu ay kayıtlı fişin yok. Kamera bölümünden fişini okutabilirsin.';
+  }
+  if (var_(['dolap', 'dolab', 'evdeki', 'elimdeki'])) {
+    ekle('Dolabındakiler', (v) => 'Dolabında şunlar var: $v.');
+    ekle('Dolabındakilerle yapabileceği tarifler', (v) => 'Bunlarla yapabileceklerin: $v.');
+    return parca.isEmpty
+        ? 'Dolabında ne olduğunu bilmiyorum. Kamera bölümünden buzdolabını tarat, sonra sor.'
+        : parca.join('\n');
+  }
   if (var_(['ye', 'kalori', 'protein', 'acik', 'tarif']) && !m.contains('yeni')) {
     ekle('Bugün aldığı', (v) => 'Bugün aldığın: $v.');
     ekle('Günlük hedefi', (v) => 'Günlük hedefin: $v.');

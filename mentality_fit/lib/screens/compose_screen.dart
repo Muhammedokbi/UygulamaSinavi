@@ -7,6 +7,7 @@ import '../data/topluluk.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
+import 'hareket_ara.dart';
 import 'post_card.dart';
 import 'share_sheet.dart' show sharedContent;
 import 'workout_tab.dart' show fmtKg;
@@ -23,11 +24,17 @@ Future<void> shareToMedia(BuildContext context,
     required String tag,
     List<(String, String)> stats = const [],
     List<Uint8List> photos = const [],
-    String credit = ''}) async {
+    String credit = '',
+    String exercise = ''}) async {
   final messenger = ScaffoldMessenger.of(context);
   final added = await Navigator.of(context, rootNavigator: true).push<bool>(MaterialPageRoute(
       builder: (_) => ComposeScreen(
-          photos: photos, text: text, tag: tag, stats: stats, credit: credit)));
+          photos: photos,
+          text: text,
+          tag: tag,
+          stats: stats,
+          credit: credit,
+          exercise: exercise)));
   if (added == true) {
     messenger.showSnackBar(
         const SnackBar(content: Text('Medyaya eklendi. Medya ve Liste bölümünde duruyor.')));
@@ -44,6 +51,8 @@ class ComposeScreen extends StatefulWidget {
   final String tag;
   final List<(String, String)> stats;
   final String credit;
+  final String exercise;
+  final DateTime? quoted;
   const ComposeScreen(
       {super.key,
       this.photos = const [],
@@ -51,7 +60,9 @@ class ComposeScreen extends StatefulWidget {
       this.text = '',
       this.tag = '',
       this.stats = const [],
-      this.credit = ''});
+      this.credit = '',
+      this.exercise = '',
+      this.quoted});
   @override
   State<ComposeScreen> createState() => _ComposeScreenState();
 }
@@ -63,8 +74,10 @@ class _ComposeScreenState extends State<ComposeScreen> {
   late final _picked = widget.stats.isNotEmpty
       ? widget.stats.map((s) => s.$1).toSet()
       : widget.edit == null
-      ? {'Antrenman serisi', 'Su serisi', 'Bugünkü antrenman'}
+      ? {if (widget.quoted == null && widget.exercise.isEmpty) 'Antrenman serisi'}
       : widget.edit!.stats.map((s) => s.$1).toSet();
+  late String _tag = widget.edit?.tag ?? widget.tag;
+  late String _exercise = widget.edit?.exercise ?? widget.exercise;
   bool _saving = false;
   bool _touched = false;
 
@@ -85,7 +98,10 @@ class _ComposeScreenState extends State<ComposeScreen> {
   Future<void> _save(AppStore store, List<(String, String)> stats) async {
     if (widget.edit == null) {
       final ok = await confirmMedia(
-          context, Post(at: DateTime.now(), text: _text.text.trim(), bytes: _photos, stats: stats));
+          context, Post(at: DateTime.now(), text: _text.text.trim(), bytes: _photos,
+              stats: stats,
+              exercise: _exercise,
+              quoted: widget.quoted));
       if (!ok || !mounted) return;
     }
     setState(() => _saving = true);
@@ -97,12 +113,15 @@ class _ComposeScreenState extends State<ComposeScreen> {
               text: _text.text,
               photos: _photos,
               stats: stats,
-              tag: widget.tag,
+              tag: _tag,
+              exercise: _exercise,
+              quoted: widget.quoted,
               // Atıf hazır fotoğrafa ait; o çıkarıldıysa yazılmaz.
               credit: widget.photos.isNotEmpty && _photos.contains(widget.photos.first)
                   ? widget.credit
                   : '')
-          : await store.editPost(edit, text: _text.text, stats: stats);
+          : await store.updatePost((store.postAt(edit.at) ?? edit)
+              .copyWith(text: _text.text.trim(), stats: stats));
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('Paylaşım kaydedilemedi: $e');
@@ -138,8 +157,12 @@ class _ComposeScreenState extends State<ComposeScreen> {
     final edit = widget.edit;
     final options = _options(store);
     final hasPhoto = _photos.isNotEmpty || (edit?.hasPhoto ?? false);
-    final ready = !_saving && (hasPhoto || _text.text.trim().isNotEmpty);
+    final quoted = widget.quoted ?? edit?.quoted;
+    final ready = !_saving &&
+        (hasPhoto || _text.text.trim().isNotEmpty || (_exercise.isNotEmpty && quoted == null));
+    final picked = options.where((s) => _picked.contains(s.$1)).toList();
     final dirty = _touched || (edit == null && _photos.isNotEmpty);
+    final left = Post.maxText - _text.text.characters.length;
     return PopScope(
       canPop: !dirty || _saving,
       onPopInvokedWithResult: (done, _) async {
@@ -156,77 +179,168 @@ class _ComposeScreenState extends State<ComposeScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-            backgroundColor: MFColors.bg,
-            title: Text(edit == null ? 'Yeni paylaşım' : 'Paylaşımı düzenle')),
+          backgroundColor: MFColors.bg,
+          leading: CloseButton(color: MFColors.text),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
+                    shape: const StadiumBorder(),
+                    textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                onPressed: ready ? () => _save(store, picked) : null,
+                child: Text(_saving
+                    ? 'Kaydediliyor'
+                    : edit == null
+                        ? 'Paylaş'
+                        : 'Kaydet'),
+              ),
+            ),
+          ],
+        ),
         body: SafeArea(
-          child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 20), children: [
-            if (edit != null && edit.hasPhoto) ...[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(22),
-                child: SizedBox(height: 260, child: PhotoCollage(post: edit)),
-              ),
-              const SizedBox(height: 16),
-            ],
-            if (_photos.isNotEmpty) ...[
-              _photoRow(),
-              const SizedBox(height: 16),
-            ],
-            TextField(
-              controller: _text,
-              autofocus: !hasPhoto,
-              onChanged: (_) => setState(() => _touched = true),
-              minLines: hasPhoto ? 2 : 5,
-              maxLines: 8,
-              maxLength: 500,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                  hintText:
-                      hasPhoto ? 'Fotoğrafa bir yazı ekle (istersen)' : 'Bugün nasıl geçti?'),
+          child: Column(children: [
+            Expanded(
+              child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 20), children: [
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Avatar(size: 44),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                      controller: _text,
+                      autofocus: !hasPhoto && _text.text.isEmpty,
+                      onChanged: (_) => setState(() => _touched = true),
+                      minLines: hasPhoto ? 2 : 4,
+                      maxLines: null,
+                      maxLength: Post.maxText,
+                      style: TextStyle(fontSize: 19, height: 1.35, color: MFColors.text),
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                          filled: false,
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          contentPadding: const EdgeInsets.only(top: 8),
+                          counterText: '',
+                          hintStyle: TextStyle(color: MFColors.textSoft),
+                          hintText: widget.quoted != null || _exercise.isNotEmpty
+                              ? 'Bir yorum ekle'
+                              : 'Bugün ne çalıştın?'),
+                    ),
+                  ),
+                ]),
+                if (edit != null && edit.hasPhoto) ...[
+                  const SizedBox(height: 12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: SizedBox(height: 260, child: PhotoCollage(post: edit)),
+                  ),
+                ],
+                if (_photos.isNotEmpty) ...[const SizedBox(height: 12), _photoRow()],
+                if (_exercise.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  ExerciseAttachment(exerciseById(_exercise),
+                      open: false,
+                      onRemove: edit != null
+                          ? null
+                          : () => setState(() {
+                                _touched = true;
+                                _exercise = '';
+                              })),
+                ],
+                if (quoted != null) ...[
+                  const SizedBox(height: 12),
+                  QuotedPost(at: quoted, open: false),
+                ],
+                const SizedBox(height: 22),
+                Text('Skor tabelası', style: MFText.heading),
+                Text('Seçtiklerin paylaşımda büyük yazılır.', style: MFText.muted),
+                const SizedBox(height: 10),
+                Wrap(spacing: 8, runSpacing: 2, children: [
+                  for (final (label, value) in options)
+                    FilterChip(
+                      label: Text('$label: $value'),
+                      selected: _picked.contains(label),
+                      onSelected: (on) => setState(() {
+                        _touched = true;
+                        on ? _picked.add(label) : _picked.remove(label);
+                      }),
+                      shape: const StadiumBorder(),
+                      selectedColor: MFColors.text,
+                      backgroundColor: MFColors.bg,
+                      checkmarkColor: MFColors.bg,
+                      side: BorderSide(color: MFColors.line),
+                      labelStyle: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: _picked.contains(label) ? MFColors.bg : MFColors.text),
+                    ),
+                ]),
+                const SizedBox(height: 16),
+                Text(
+                    'Paylaşım bu telefonda durur. Başkasına ancak "Arkadaşlara gönder" ile gider.',
+                    style: MFText.muted),
+              ]),
             ),
-            if (edit == null && _photos.isEmpty)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                    onPressed: _addPhotos,
-                    icon: const Icon(Icons.add_photo_alternate_rounded),
-                    label: const Text('Fotoğraf da ekle')),
-              ),
-            const SizedBox(height: 12),
-            Text('Karta eklensin', style: MFText.heading),
-            const SizedBox(height: 10),
-            Wrap(spacing: 8, runSpacing: 4, children: [
-              for (final (label, value) in options)
-                FilterChip(
-                  label: Text('$label: $value'),
-                  selected: _picked.contains(label),
-                  onSelected: (on) => setState(() {
-                    _touched = true;
-                    on ? _picked.add(label) : _picked.remove(label);
-                  }),
-                  selectedColor: MFColors.accent,
-                  backgroundColor: MFColors.surface,
-                  checkmarkColor: MFColors.onAccent,
-                  side: BorderSide.none,
-                  labelStyle: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: _picked.contains(label) ? MFColors.onAccent : MFColors.text),
+            Container(
+              padding: const EdgeInsets.fromLTRB(6, 4, 16, 4),
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: MFColors.line))),
+              child: Row(children: [
+                if (edit == null) ...[
+                  IconButton(
+                      tooltip: 'Fotoğraf ekle',
+                      onPressed: _photos.length >= Post.maxPhotos ? null : _addPhotos,
+                      icon: const Icon(Icons.image_outlined, color: MFColors.bright)),
+                  IconButton(
+                      tooltip: 'Hareket ekle',
+                      onPressed: () async {
+                        final e = await hareketAra(context);
+                        if (e == null || !mounted) return;
+                        setState(() {
+                          _touched = true;
+                          _exercise = e.id;
+                          _tag = 'antrenman';
+                        });
+                      },
+                      icon: const Icon(Icons.fitness_center_rounded, color: MFColors.bright)),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(spacing: 6, children: [
+                        for (final t in const ['antrenman', 'yemek'])
+                          ChoiceChip(
+                            label: Text(tagLabel(t)),
+                            selected: _tag == t,
+                            onSelected: (on) => setState(() => _tag = on ? t : ''),
+                            showCheckmark: false,
+                            shape: const StadiumBorder(),
+                            visualDensity: VisualDensity.compact,
+                            selectedColor: MFColors.accent,
+                            backgroundColor: MFColors.bg,
+                            side: BorderSide(color: MFColors.line),
+                            labelStyle: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: _tag == t ? MFColors.onAccent : MFColors.text),
+                          ),
+                      ]),
+                    ),
+                  ),
+                ] else
+                  const Spacer(),
+                const SizedBox(width: 10),
+                if (left <= 40) Text('$left ', style: MFText.small),
+                SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(
+                      value: 1 - left / Post.maxText,
+                      strokeWidth: 3,
+                      semanticsLabel: 'Kalan harf: $left',
+                      color: MFColors.accent,
+                      backgroundColor: MFColors.line),
                 ),
-            ]),
-            const SizedBox(height: 22),
-            FilledButton(
-              onPressed: ready
-                  ? () =>
-                      _save(store, options.where((s) => _picked.contains(s.$1)).toList())
-                  : null,
-              child: Text(_saving
-                  ? 'Kaydediliyor'
-                  : edit == null
-                      ? 'Medyaya ekle'
-                      : 'Kaydet'),
+              ]),
             ),
-            const SizedBox(height: 12),
-            Text('Paylaşım bu telefonda durur. Başkasına ancak "Arkadaşlara gönder" ile gider.',
-                style: MFText.muted),
           ]),
         ),
       ),

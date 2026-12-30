@@ -222,7 +222,7 @@ class _OvenState extends State<Oven> with TickerProviderStateMixin {
                     animation: Listenable.merge([heat, door]),
                     child: ClipOval(
                       child: Image.asset(
-                        'assets/tarif_kutusu/images/$asset.jpg',
+                        'assets/tarif_kutusu/images/$asset.webp',
                         fit: BoxFit.cover,
                         width: 176,
                         height: 56,

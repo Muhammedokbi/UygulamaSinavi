@@ -52,7 +52,7 @@ Widget shareButton(BuildContext c, Book b, AppStore s, Recipe r) {
           if (v != null) ('Protein', '${v.protein} g'),
           ('Hazırlama', '${r.minutes} dk'),
         ],
-        photo: 'assets/tarif_kutusu/images/food_${r.id}.jpg',
+        photo: 'assets/tarif_kutusu/images/food_${r.id}.webp',
         credit:
             'Fotoğraf: ${r.credit['artist']}, Wikimedia Commons, ${r.credit['license']}',
       ),
@@ -146,7 +146,13 @@ Widget dayCard(Book b, AppStore s, void Function(Recipe) details) {
 
 /// Koçun kullandığı özet: favori tarifler ve hedefe uygun olanlar, bir
 /// porsiyonun gerçek değerleriyle.
-({List<String> favoriler, List<String> oneriler}) yemekOzeti(
+({
+  List<String> favoriler,
+  List<String> oneriler,
+  List<String> dolap,
+  List<String> dolapla,
+})
+yemekOzeti(
   Book b,
   SharedPreferences prefs,
   String owner,
@@ -172,6 +178,14 @@ Widget dayCard(Book b, AppStore s, void Function(Recipe) details) {
     oneriler: spor.kcalGoal == 0
         ? <String>[]
         : [for (final r in goalRecipes(b, s)) line(r)],
+    dolap: [
+      for (final f in s.available)
+        if (b.foods.containsKey(f)) b.label(f),
+    ],
+    dolapla: [
+      for (final r in b.matches(s.available))
+        if (s.recommends(r) && r.missing(s.available).isEmpty) line(r),
+    ].take(5).toList(),
   );
   s.dispose();
   return result;
