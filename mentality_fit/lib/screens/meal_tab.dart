@@ -1,84 +1,74 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import '../data/future_services.dart';
-import '../theme.dart';
-import '../widgets/common.dart';
+import '../tarif_kutusu/models.dart';
+import '../tarif_kutusu/tarif_kutusu.dart';
 
-const mealPlansLocked = true;
-
-class MealTab extends StatelessWidget {
-  const MealTab({super.key});
+/// Yemek sekmesi: Tarif Kutusu (tarifler, dolap, pişirme, karşılaştırma).
+/// Tarifler, sekme ilk kez açıldığında yüklenir.
+class MealTab extends StatefulWidget {
+  final bool active;
+  const MealTab({super.key, required this.active});
   @override
-  Widget build(BuildContext context) {
-    const body = _MealBody();
-    if (!mealPlansLocked) return body;
-    return const ComingSoonOverlay(
-      icon: Icons.restaurant,
-      title: 'Yemek programları',
-      description:
-          'Hedefine uygun günlük öğün planları, kalori ve protein takibi yakında burada olacak.',
-      child: body,
-    );
-  }
+  State<MealTab> createState() => _MealTabState();
 }
 
-class _MealBody extends StatelessWidget {
-  const _MealBody();
+class _MealTabState extends State<MealTab> {
+  Future<(Book, SharedPreferences)>? _data;
+
+  static Future<(Book, SharedPreferences)> _load() async =>
+      (await Book.load(), await SharedPreferences.getInstance());
+
+  void _activate() {
+    _data ??= _load();
+    DeviceInput.setActive(true);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.active) _activate();
+  }
+
+  @override
+  void didUpdateWidget(MealTab old) {
+    super.didUpdateWidget(old);
+    if (widget.active == old.active) return;
+    if (widget.active) {
+      _activate();
+    } else {
+      // Durdurma, pişirme ekranında setState çağırabildiği için kare sonrasına kalır.
+      WidgetsBinding.instance.addPostFrameCallback((_) => DeviceInput.setActive(false));
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.active) DeviceInput.setActive(false);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: FutureBuilder<List<Meal>>(
-        future: DemoMealPlanService().dailyPlan(goal: 'Kas kazanmak', targetKcal: 2200),
+    if (_data == null) return const SizedBox.shrink();
+    return TickerMode(
+      enabled: widget.active,
+      child: FutureBuilder(
+        future: _data,
         builder: (context, snap) {
-          final meals = snap.data ?? const <Meal>[];
-          final kcal = meals.fold(0, (s, m) => s + m.kcal);
-          final protein = meals.fold(0, (s, m) => s + m.protein);
-          return ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
-            const Text('Yemek Programı',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.ink)),
-            const SizedBox(height: 16),
-            MFCard(
-              color: MFColors.orange,
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                _Macro('$kcal', 'kcal'),
-                _Macro('${protein}g', 'protein'),
-                _Macro('${meals.length}', 'öğün'),
-              ]),
-            ),
-            const SizedBox(height: 14),
-            for (final m in meals)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: MFCard(
-                  child: Row(children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(m.slot,
-                            style: const TextStyle(
-                                color: MFColors.orange, fontWeight: FontWeight.w800)),
-                        Text(m.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                      ]),
-                    ),
-                    Text('${m.kcal} kcal'),
-                  ]),
-                ),
+          if (snap.hasError) {
+            return Center(
+              child: TextButton(
+                onPressed: () => setState(() => _data = _load()),
+                child: const Text('Tarifler açılamadı. Tekrar dene'),
               ),
-          ]);
+            );
+          }
+          final data = snap.data;
+          if (data == null) return const Center(child: CircularProgressIndicator());
+          return Household(data.$1, data.$2, active: widget.active);
         },
       ),
     );
   }
-}
-
-class _Macro extends StatelessWidget {
-  final String value;
-  final String label;
-  const _Macro(this.value, this.label);
-  @override
-  Widget build(BuildContext context) => Column(children: [
-        Text(value,
-            style: const TextStyle(
-                color: MFColors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-        Text(label, style: const TextStyle(color: MFColors.white)),
-      ]);
 }

@@ -30,13 +30,19 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   material_ui: ^1.1.0
+  cupertino_ui: ^1.1.7
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   camera: ^0.12.2
   google_mlkit_pose_detection: ^1.0.3
+  # Tarif Kutusu (Yemek sekmesi)
+  shared_preferences: ^2.5.3
+  flutter_svg: ^2.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -60,6 +66,23 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/tarif_kutusu/data/
+    - assets/tarif_kutusu/images/
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/tarif_kutusu/fonts/manrope_400.ttf
+        - asset: assets/tarif_kutusu/fonts/manrope_600.ttf
+          weight: 600
+        - asset: assets/tarif_kutusu/fonts/manrope_700.ttf
+          weight: 700
+    - family: Newsreader
+      fonts:
+        - asset: assets/tarif_kutusu/fonts/newsreader_500.ttf
+          weight: 500
+        - asset: assets/tarif_kutusu/fonts/newsreader_italic.ttf
+          weight: 500
+          style: italic
 
   # To add assets to your application, add an assets section, like this:
   # assets:

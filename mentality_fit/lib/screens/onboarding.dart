@@ -112,7 +112,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const _InfoPage(
                     hero: _SoonHero(),
                     title: 'Sırada yapay zeka var',
-                    body: 'Sana özel antrenman programı, yemek planları ve kamerayla yemek analizi yakında geliyor.',
+                    body: 'Sana özel antrenman programı ve kamerayla yemek analizi yakında geliyor.',
                   ),
                   _goalPage(),
                 ],
@@ -254,7 +254,6 @@ class _SoonHero extends StatelessWidget {
         ]);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
       tile(Icons.auto_awesome_rounded, 'AI program'),
-      tile(Icons.restaurant_rounded, 'Yemek'),
       tile(Icons.photo_camera_rounded, 'Kamera'),
     ]);
   }

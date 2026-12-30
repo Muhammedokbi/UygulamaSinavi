@@ -39,32 +39,6 @@ class DemoProgramGenerator implements WorkoutProgramGenerator {
   }
 }
 
-// ---------------- Yemek programları ----------------
-
-class Meal {
-  final String slot; // Kahvaltı, Öğle...
-  final String name;
-  final int kcal;
-  final int protein;
-  const Meal(this.slot, this.name, this.kcal, this.protein);
-}
-
-abstract class MealPlanService {
-  Future<List<Meal>> dailyPlan({required String goal, required int targetKcal});
-}
-
-class DemoMealPlanService implements MealPlanService {
-  @override
-  Future<List<Meal>> dailyPlan({required String goal, required int targetKcal}) async {
-    return const [
-      Meal('Kahvaltı', 'Yulaf, yoğurt ve muz', 480, 25),
-      Meal('Öğle', 'Izgara tavuk, bulgur pilavı, salata', 650, 45),
-      Meal('Ara öğün', 'Bir avuç badem ve elma', 250, 7),
-      Meal('Akşam', 'Fırın somon, sebze, patates', 600, 40),
-    ];
-  }
-}
-
 // ---------------- Kamera ile yemek analizi ----------------
 
 enum FoodVerdict { eat, moderate, avoid }

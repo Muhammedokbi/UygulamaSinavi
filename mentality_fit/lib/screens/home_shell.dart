@@ -25,7 +25,7 @@ class _Tab {
 
 const _tabs = [
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
-  _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek', locked: true),
+  _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
   _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Program', locked: true),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
@@ -34,19 +34,23 @@ const _tabs = [
 class _HomeShellState extends State<HomeShell> {
   int _index = 4; // açılışta Antrenman
 
-  static const _pages = <Widget>[
-    FoodScanTab(),
-    MealTab(),
-    ProfileTab(),
-    AiProgramTab(),
-    WorkoutTab(),
-  ];
+  static const _meal = 1;
 
   @override
   Widget build(BuildContext context) {
+    final meal = _index == _meal;
+    // Yemek sekmesi klavyeyi kendisi yönetir; o sırada alt menü gizlenir.
+    final typing = meal && MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
-      body: IndexedStack(index: _index, children: _pages),
-      bottomNavigationBar: _NavBar(
+      resizeToAvoidBottomInset: !meal,
+      body: IndexedStack(index: _index, children: [
+        const FoodScanTab(),
+        MealTab(active: meal),
+        const ProfileTab(),
+        const AiProgramTab(),
+        const WorkoutTab(),
+      ]),
+      bottomNavigationBar: typing ? null : _NavBar(
         index: _index,
         onTap: (i) => setState(() => _index = i),
       ),
