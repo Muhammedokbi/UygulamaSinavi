@@ -17,6 +17,7 @@ GALLERY = [
     ("arama", "Anlatarak arama"),
     ("hareketler", "Ev ve salon hareketleri"),
     ("hareket", "3D hareket sayfası"),
+    ("haftalik", "Haftalık liste"),
     ("bildirim", "Antrenman bildirimi"),
     ("sen", "Sen"),
     ("birlikte-mi", "Birlikte mi, tek başına mı?"),
@@ -29,6 +30,11 @@ GALLERY = [
     ("oyun-zafer", "Maç sonu"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
+    ("medya-profil", "Profil"),
+    ("mesajlar", "Mesajlar"),
+    ("kamera", "Kamera"),
+    ("buzdolabi", "Buzdolabı"),
+    ("fis", "Market fişi"),
     ("ogretici", "Bölüm öğreticisi"),
     ("widgetlar", "Ana ekran widget'ları"),
     ("antrenman-karanlik", "Karanlık tema"),
@@ -36,12 +42,14 @@ GALLERY = [
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
 TRAIN = ["Said", "Yiğit", "Devrim", "Eymen"]  # Antrenman, set ve hareketler
 FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
+CAM = ["Ömer", "Ozan", "Berat", "Zeynep"]  # Kamera bölümü
 GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 # Her kadronun yaptığı bölümden üç ekran
 TRIO = {
     "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("sen", "Sen"), ("koc", "MF Koç"), ("medya", "Medya")]),
     "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("hareket", "3D hareket"), ("hareket-hatalar", "Sık yapılan hatalar"), ("hareket-listesi", "Hareket listesi")]),
     "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
+    "SQUAD_CAM": ("Kamera kadrosunun yaptığı ekranlar", [("kamera", "Tabak tarama"), ("buzdolabi", "Buzdolabı"), ("fis", "Market fişi")]),
     "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-ejderha", "Büyüyen ejderha"), ("oyun-dukkan", "Dükkan"), ("oyun-savas", "Savaş")]),
 }
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
@@ -114,6 +122,18 @@ def cook(i, name):
     )
 
 
+def shooter(i, name):
+    body, trim = (("#000", "#D30000"), ("#D30000", "#000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 150" aria-hidden="true">'
+        f'<path fill="{trim}" d="M66 12h68l12 24H54zM24 24h24v14H24z"/>'
+        f'<rect fill="{body}" x="10" y="34" width="180" height="108" rx="20"/>'
+        f'<circle cx="100" cy="88" r="44" fill="{trim}" stroke="#fff" stroke-width="6"/><circle cx="168" cy="54" r="7" fill="#fff"/>'
+        f'<text x="98" y="107" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="54">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
+    )
+
+
 def gamer(i, name):
     body, trim = (("#D30000", "#000"), ("#000", "#D30000"))[i % 2]
     return (
@@ -152,7 +172,7 @@ for key, value in {
     **{f"TRIO_{k}": trio(*v) for k, v in TRIO.items()},
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
     "SQUAD_TRAIN": "\n".join(lifter(i, n) for i, n in enumerate(TRAIN)),
-    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
+    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_CAM": "\n".join(shooter(i, n) for i, n in enumerate(CAM)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
     html = html.replace("{{" + key + "}}", value)

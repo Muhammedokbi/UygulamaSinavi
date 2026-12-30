@@ -65,10 +65,11 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .cam .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .cam p{color:#D8D8D8;margin-top:20px}
 .stage{background:var(--coal);border-radius:32px;padding:20px;position:relative}
-.stage svg.fig{width:100%;height:auto;aspect-ratio:1/1;max-height:480px}
+.fgw{position:relative;aspect-ratio:1/1;width:min(100%,520px);margin:auto}.fgw>*{position:absolute;inset:0;width:100%;height:100%}#kar{background-size:1900% 100%}
 .score{position:absolute;right:20px;top:20px;display:flex;gap:8px}
 .score span{border-radius:14px;padding:8px 14px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
 .score b{display:block;font:italic 800 28px/1 var(--d)}
+@media(max-width:600px){.score{position:static;justify-content:flex-end}}
 .score .ok{background:#2E7D32}.score .no{background:var(--red)}
 .cue{min-height:3.2em;font-weight:600;font-size:18px;line-height:1.4;margin:0!important;color:#fff!important;padding:0 4px}
 .cue.good{color:#81D68A!important}.cue.warn{color:#FF8A8A!important}
@@ -99,7 +100,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .coach p{margin-top:20px}
 
 /* Oyun */
-.play{background:var(--sand)}
+.play{background:var(--sand)}.scan{background:var(--cream)}
 .play .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
 .ar>.phone{width:min(320px,78vw);justify-self:center}.play p{margin-top:20px}.play .feat li{border-color:#C9B48C}
 .play .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
@@ -115,53 +116,61 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .app button{font:600 15px/1.2 var(--b);color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .app img{border-radius:0}
 .app p{margin:0;max-width:none}
-.scr{height:100%;overflow-y:auto;padding:26px 16px 24px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
-.rings{display:flex;justify-content:space-evenly;margin-bottom:22px}
-.rings button{display:grid;justify-items:center;gap:6px;font-size:13px;align-content:end}
-.rings i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--sand)}
-.rings .big i{width:70px;height:70px;background:var(--red);color:#fff}
-.rings [aria-pressed=true] i{background:#000;color:#fff}
-.app svg.ic{width:26px;height:26px;fill:currentColor}
-.app h4{font:700 25px/1.1 var(--b);margin:0;letter-spacing:-.01em}
-.mh{display:flex;align-items:center;gap:4px;margin-bottom:14px}.mh div{margin-right:auto}
+.scr{height:100%;overflow-y:auto;padding:0 0 96px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.app svg.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.app h4{font:700 23px/1.15 var(--b);margin:0;letter-spacing:-.01em}
 .soft{color:var(--grey);font-size:14px}
-.mh button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mh button[aria-pressed=true]{background:#000;color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.app .chips button{background:var(--sand);border-radius:10px;min-height:44px;padding:0 14px}
-.app .chips button[aria-pressed=true]{background:var(--red);color:#fff}
-.post{background:var(--sand);border-radius:22px;overflow:hidden;margin-bottom:16px}
-.ph{display:flex;align-items:center;gap:10px;padding:10px 6px 10px 14px}.ph>div{margin-right:auto;line-height:1.25}
-.av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;flex:none}
-.ph button{width:44px;height:44px;display:grid;place-items:center;color:var(--grey)}
-.pic{aspect-ratio:1/1;display:flex;gap:3px}.pic img{width:100%;height:100%;object-fit:cover}
-.pic figure{flex:1;margin:0;position:relative;background:var(--tan);display:grid;place-items:center}
-.pic figure svg{width:100%}
-.pic figcaption{position:absolute;left:8px;bottom:8px;background:#000;color:#fff;border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.25}
-.pic figure+figure figcaption{background:var(--red)}
-.pb{padding:12px 14px 14px}.pb .tx{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}.pb.only .tx{font-size:20px;font-weight:600}
-.app .cr{font-size:13px;color:var(--grey);margin-bottom:8px}
-.st{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.st span{background:var(--tan);border-radius:14px;padding:8px 13px;font-size:13px;line-height:1.25}.st b{display:block;font-size:17px}
-.app .go{display:block;width:100%;min-height:50px;border-radius:16px;background:var(--red);color:#fff;font-size:16px;margin-top:14px}
-.app .go:disabled{background:var(--tan);color:var(--grey);cursor:default}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.app .grid button{aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--sand);font-size:13px;padding:0;display:grid;place-items:center;overflow-wrap:anywhere}
-.grid .pic{width:100%;height:100%}.grid figcaption{display:none}.grid img{height:100%}.grid span{padding:6px}
-.rank{background:var(--sand);border-radius:22px;padding:16px;margin:14px 0}
-.rank>div:first-child{display:flex;gap:12px;align-items:center}.rank .av{width:44px;height:44px;font-size:20px}
-.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}
+.av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font:600 18px/1 var(--b);flex:none}
+.top{position:sticky;top:0;z-index:2;background:var(--cream);border-bottom:1px solid var(--tan)}
+.hd{display:grid;grid-template-columns:44px 44px 1fr 44px 44px;align-items:center;padding:20px 12px 4px;min-height:68px;text-align:center}
+.hd h4{grid-column:3}.hd>.ex{grid-column:4/6;justify-self:center}.hd.fd{grid-template-columns:44px 1fr;gap:6px}
+.hd .av{width:36px;height:36px;font-size:16px;margin:auto}.hd button{width:44px;height:44px;display:grid;place-items:center}.hd .lgo{width:38px;margin:auto}
+.tabs{display:flex}.app .tabs button{flex:1;min-height:44px;color:var(--grey);position:relative}
+.app .tabs [aria-pressed=true]{color:#000}.tabs [aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:0;width:52px;height:4px;margin-left:-26px;border-radius:4px;background:var(--red)}
+.new{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--tan)}.new>div{flex:1}
+.app .new .wr{display:block;width:100%;min-height:42px;text-align:left;font-weight:400;font-size:17px;color:var(--grey)}
+.app .new .im{width:44px;height:44px;display:grid;place-items:center;color:var(--red)}
+.app .pill{border:1px solid var(--tan);border-radius:20px;min-height:40px;padding:0 14px;font-size:14px}
+.app .pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.post{display:flex;gap:10px;padding:12px 12px 2px;border-bottom:1px solid var(--tan)}.post .in2{flex:1;min-width:0}
+.who{display:flex;align-items:center;gap:5px;min-height:24px;white-space:nowrap}.who span{overflow:hidden;text-overflow:ellipsis;flex:1}
+.app .who button{width:44px;height:44px;margin:-10px -8px -10px 0;display:grid;place-items:center;font-size:18px;letter-spacing:1px}
+.app .tx{overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px}.app .tx button{color:var(--red);font-size:16px;font-weight:600;min-height:24px}
+.post .ph,.card .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-top:8px}
+.app .cr{font-size:12px;color:var(--grey);margin-top:4px}
+.st{display:flex;flex-wrap:wrap;gap:6px 20px;border:1px solid var(--tan);border-radius:16px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.25}.st b{display:block;font-size:19px}
+.qt{border:1px solid var(--tan);border-radius:16px;padding:10px 12px;margin-top:8px;font-size:14px}.app .qt .tx{font-size:14px}.qt .tx b{color:var(--red)}
+.act{display:flex;justify-content:space-between;margin:2px 0 0 -11px;max-width:290px}
+.app .act button{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--grey);font-size:13px}
+.app .act [aria-pressed=true]{color:var(--red)}.act [aria-pressed=true] svg{fill:currentColor}
+.rep{border-left:2px solid var(--tan);padding:4px 0 4px 10px;margin:2px 0 10px;font-size:15px}
+.nav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;background:#1A1A1A;border-radius:34px;padding:7px}
+.app .nav button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}.app .nav .big{background:var(--red)}.app .nav [aria-pressed=true]{background:#fff;color:#000}
+.cover{height:128px;background:linear-gradient(118deg,#000 52%,var(--red) 52% 66%,#000 66% 70%,var(--red) 70% 78%,#000 78% 81%,var(--red) 81% 85%,#000 85%);padding:18px 10px}
+.app .cover button{width:44px;height:44px;color:#fff;display:grid;place-items:center}
+.me{padding:14px 14px 6px;display:flex;gap:14px;align-items:center}.me .av{width:76px;height:76px;font-size:34px}
+.nm{display:flex;gap:20px;padding:6px 14px 8px;font-size:13px}.nm b{display:block;font-size:20px;line-height:1.2}
+.av.o{background:#000}
+.rank{display:flex;gap:12px;padding:12px 14px;align-items:center}.rank.on{background:var(--sand)}.rank>div{margin-right:auto;line-height:1.3}
+.rank i,.pod i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tan);font:600 14px/1 var(--b);flex:none}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 14px 12px;align-items:end;text-align:center;font-size:14px;font-weight:600}.pod i{margin:0 auto 4px}
+.pod span{display:flex;flex-direction:column;justify-content:center;margin-top:6px;border-radius:14px 14px 0 0;background:#1A1A1A;color:#fff}.pod span b{font-size:26px;line-height:1.1}.pod .p0{height:104px;background:var(--red)}.pod .p1{height:80px}.pod .p2{height:64px}
+.ex{border:1px solid var(--tan);border-radius:12px;padding:2px 8px;font:500 12px/1.4 var(--b);color:var(--grey);white-space:nowrap}
+.app .dm{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;text-align:left;font-weight:400}.dm b{font-weight:600;font-size:16px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:16px 14px}.app .chat p{max-width:80%;background:var(--sand);border-radius:18px;padding:10px 14px;font-size:15px}.app .chat .m{align-self:flex-end;background:var(--red);color:#fff}
+.nav[hidden]{display:none}
+.none{padding:22px 14px}
+.app input[type=search]{width:100%;height:46px;border:2px solid var(--red);border-radius:23px;background:var(--sand);color:#000;font:16px/1.4 var(--b);padding:0 16px}
+.sheet{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}
 .sheet>div{background:var(--cream);width:100%;max-height:94%;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px}
 .app .opt{display:flex;width:100%;align-items:center;gap:14px;min-height:52px;font-size:17px;text-align:left}.opt svg{color:var(--red)}
 .sheet textarea{width:100%;height:96px;border:2px solid var(--red);border-radius:16px;background:var(--sand);color:#000;font:16px/1.4 var(--b);padding:12px;margin-top:14px;resize:none}
 .app .sheet .pv{width:100%;height:180px;object-fit:cover;border-radius:16px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.app .go{display:block;width:100%;min-height:50px;border-radius:16px;background:var(--red);color:#fff;font-size:16px;margin-top:14px}
+.app .go:disabled{background:var(--tan);color:var(--grey);cursor:default}
 .app .x{display:block;margin:6px auto 0;min-height:44px;padding:0 20px}
-.seg{display:flex;width:max-content;margin:0 auto 14px;border:1.5px solid var(--red);border-radius:23px;overflow:hidden}
-.app .seg button{min-height:44px;padding:0 20px}.app .seg [aria-pressed=true]{background:var(--red);color:#fff}
-.card{background:var(--sand);width:78%;margin:0 auto;overflow:hidden}.card .lg{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600;font-size:14px}.card .lg svg{width:36px}
-.card.story{background:var(--cream);box-shadow:0 0 0 1px var(--tan);width:62%;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:center}
-.card.story figcaption{font-size:11px;left:4px;bottom:4px;padding:3px 7px;border-radius:9px;white-space:nowrap}.card.story .cr{font-size:11px}
-.card.story .pic{aspect-ratio:auto;height:128px;flex:none}.card.story figure{align-items:start}.card.story figure svg{height:92px}.card.story .lg{padding:8px 12px}.card.story .st span{padding:4px 8px}.card.story .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.card.story .pb{padding:8px 12px}.card.story .st{gap:5px;margin-top:8px}.card.story .st b{font-size:14px}.card.story .st span{font-size:11px;padding:6px 9px}.card .pb .tx{font-size:14px}
-.app .hint{font-size:14px;color:var(--grey);margin-top:12px;text-align:center}
+.card{border:1px solid var(--tan);border-radius:20px;width:86%;margin:0 auto;padding:12px 14px 14px}.card .lg{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:8px}.card .lg svg{width:36px}
 .app :focus-visible{outline-color:#000;outline-offset:2px}
 
 /* Tema */
@@ -211,6 +220,12 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .team .bar button svg{width:24px;margin:0}.bar .pl,.bar.off .pa{display:none}.bar.off .pl{display:inline}
 @keyframes run{to{transform:translateX(-50%)}}
 
+/* Sorular */
+.faq .in>div{margin-top:clamp(24px,3vw,40px);max-width:860px}
+.faq details{border-top:2px solid var(--tan)}.faq details:last-child{border-bottom:2px solid var(--tan)}
+.faq summary{cursor:pointer;font-weight:600;font-size:21px;padding:18px 0;min-height:44px}.faq summary::marker{color:var(--red)}
+.faq details p{padding:0 0 22px}
+
 /* İndir */
 .get{background:var(--ink);color:#fff}
 .get .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,96px);align-items:center}
@@ -251,7 +266,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#oyun">Oyun</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#kamera">Antrenman</a><a href="#ar">AR</a><a href="#yemek">Yemek</a><a href="#tarama">Kamera</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#oyun">Oyun</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
@@ -286,10 +301,10 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <div class="ctl how" id="how" role="group" aria-label="Tekrar türü">
       <button type="button" data-h="1" aria-pressed="true">Tam tekrar</button><button type="button" data-h="0" aria-pressed="false">Yarım tekrar</button><button type="button" id="play" aria-pressed="false">Durdur</button>
     </div>
-    <p class="tiny">Çizim, kameranın izlediği eklemleri gösteren bir canlandırmadır.</p>
+    <p class="tiny">Uygulamadaki 3D karakterle yapılan bir canlandırmadır. Noktalar kameranın izlediği eklemlerdir.</p>
   </div>
   <div class="stage">
-    <svg class="fig" id="fig" viewBox="0 0 100 100" role="img" aria-label="Hareket yapan figür ve izlenen eklemler"></svg>
+    <div class="fgw"><div id="kar"></div><svg class="fig" id="fig" viewBox="0 0 100 100" role="img" aria-label="Hareket yapan 3D karakter ve izlenen eklemler"></svg></div>
     <div class="score"><span class="ok"><b id="ok">0</b>doğru</span><span class="no"><b id="no">0</b>yanlış</span></div>
     <p class="cue" id="cue"></p>
   </div>
@@ -324,6 +339,20 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, patlıcan musakka"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
 </div></section>
 
+<section class="play scan" id="tarama"><div class="in g">
+  <div><h2>Kamera tabağı ve dolabı da okur</h2>
+    <p>Fotoğraf çekmek yeter, bulunanlar düzeltilip onaylanınca güne ya da dolaba yazılır.</p>
+    <ul class="feat">
+      <li><b>Karışık tabak</b> yiyecekleri ayrı ayrı bulur, kalori ve proteini hesaplar</li>
+      <li><b>Buzdolabı</b> raflardaki malzemeleri tanır, yapılabilecek tarifleri çıkarır</li>
+      <li><b>Barkod ve QR</b> paketli ürünün besin değerlerini getirir</li>
+      <li><b>Market fişi</b> alınanları dolaba, tutarı aylık toplama yazar</li>
+    </ul>
+    <p>Gramlar fotoğraftan tahmindir. Ürün bilgisi Open Food Facts'ten gelir, oraya yalnızca barkodun sayısı gider.</p>
+    <p class="tiny">Kamera bölümü 1.6.1 sürümüyle geliyor.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:kamera}}" width="780" height="1688" loading="lazy" alt="Kamera bölümü: tabağını tara, günün kalorisi ve buzdolabı"></div><div class="phone"><img src="{{IMG:fis}}" width="780" height="1688" loading="lazy" alt="Market fişi: okunan ürünler, tutarlar ve market"></div></div>
+</div></section>
+
 <section class="theme"><div class="g">
   <div><h2>Gündüz krem, gece siyah</h2><p>Uygulama krem zeminle açılır. Sen bölümündeki ay simgesi bütün ekranları siyaha çevirir.</p><p>Çizgiyi kaydırınca aynı ekranın iki hali görünür.</p></div>
   <div class="cmp" id="cmp"><div class="phone"><div class="st">
@@ -345,19 +374,21 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 
 <section class="social" id="medya"><div class="in g">
   <div class="t"><h2>Seriler listede, paylaşımlar medyada</h2>
-    <p>Buradaki telefon bir ön izleme, dokununca çalışır. Artıyla yazı ya da fotoğraf eklenebilir, kart ve hikaye boyu denenebilir.</p>
+    <p>Buradaki telefon bir ön izleme, dokununca çalışır. Yazı ve fotoğraf paylaşılabilir, paylaşımlar beğenilip yanıtlanabilir ve alıntılanabilir.</p>
     <ul class="feat">
-      <li><b>Dört fotoğrafa kadar</b> tek paylaşım, akış ya da ızgara görünümü</li>
-      <li><b>Öncesi ve sonrası</b> iki fotoğrafı tarihleriyle yan yana koyar</li>
+      <li><b>Akış</b> antrenman ve yemek sekmeleri, dört fotoğrafa kadar tek paylaşım</li>
+      <li><b>Etkileşim</b> yanıt, alıntı, beğeni, #etiket araması ve mesajlar</li>
+      <li><b>Profil</b> seri, antrenman günü ve set sayısıyla açılır</li>
       <li><b>Her yerden paylaşma</b> tarif, hareket, günün setleri ve yenenler için</li>
       <li><b>Her paylaşımda onay</b> kartta ne olduğunu yazar ve emin misin diye sorar</li>
       <li><b>Sıralama</b> ülke, boy, kilo, antrenman serisi ve su serisini gösterir, girmeden önce onay sorulur</li>
     </ul>
     <p>Uygulamada paylaşımlar telefonda durur, arkadaşlara kart olarak gönderilir.</p>
-    <p class="tiny">Ön izlemedeki paylaşımlar örnektir. Eklenen yazı ve fotoğraf bu sayfadan çıkmaz, sayfa yenilenince silinir.</p>
+    <p class="tiny">Ön izlemedeki kişiler, paylaşımlar, mesajlar ve sıralama örnektir. Eklenen yazı ve fotoğraf bu sayfadan çıkmaz, sayfa yenilenince silinir. Medya'nın bu hali 1.6.1 sürümüyle geliyor.</p>
   </div>
   <div class="phone live"><div class="app" id="app" role="group" aria-label="Medya bölümünün ön izlemesi">
     <div class="scr" id="scr" tabindex="0" aria-label="Ön izleme içeriği"></div>
+    <div class="nav" id="nav"></div>
     <div class="sheet" id="sheet" hidden></div>
     <input type="file" id="pick" accept="image/*" hidden>
   </div></div>
@@ -386,8 +417,8 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <section class="next"><div class="in">
   <h2>Sırada bunlar var</h2>
   <ul>
-    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama</h3><p>Liste internete açılınca başka sporcular da burada sıralanacak.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M17 8h14l3 6h7c2 0 4 2 4 4v20c0 2-2 4-4 4H7c-2 0-4-2-4-4V18c0-2 2-4 4-4h7z"/><circle cx="24" cy="27" r="8" fill="none" stroke="#D30000" stroke-width="3.500"/></svg><h3>Yemek kamerası</h3><p>Tabağın fotoğrafından yemek analizi.</p></li>
+    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama ve mesajlaşma</h3><p>Liste ve mesajlar internete açılınca başka sporcular da burada olacak.</p></li>
+    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M14 20v-6a10 10 0 0120 0v6h4v22H10V20zm5 0h10v-6a5 5 0 00-10 0z"/></svg><h3>Hareket sayfasında yapay zeka</h3><p>Tek başına çalışırken konuşan koç. Düğmesi yerinde, şimdilik kilitli.</p></li>
   </ul>
 </div></section>
 
@@ -416,6 +447,12 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 {{SQUAD_FOOD}}
     </ul>
 {{TRIO_SQUAD_FOOD}}
+    <h3 class="sub">Kamera kadrosu</h3>
+    <p>Sponsor: VitaFit</p>
+    <ul>
+{{SQUAD_CAM}}
+    </ul>
+{{TRIO_SQUAD_CAM}}
     <h3 class="sub">Oyun kadrosu</h3>
     <p>Sponsor: Oyun</p>
     <ul>
@@ -424,6 +461,17 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 {{TRIO_SQUAD_GAME}}
   </div>
 </section>
+
+<section class="faq" id="sorular"><div class="in">
+  <h2>Sık sorulanlar</h2>
+  <div>
+    <details open><summary>İnternet gerekir mi?</summary><p>Antrenman, yemek, oyun ve kayıtlar internetsiz çalışır. İnternet yalnızca yapay zeka modelini indirmek ve barkod aramak için gerekir.</p></details>
+    <details><summary>Kayıtlar nereye gidiyor?</summary><p>Hiçbir yere. Setler, yemekler, fotoğraflar ve sohbet telefonda durur. Bir paylaşım, ancak onay verilince telefondan çıkar.</p></details>
+    <details><summary>Hangi telefonda çalışır?</summary><p>Android 7 ve üzeri, 64 bit telefonlarda. iPhone sürümü yok. AR için telefonun AR desteği, koçun modeli için en az 8 GB bellek gerekir.</p></details>
+    <details><summary>Güncelleyince kayıtlar silinir mi?</summary><p>Hayır. Yeni APK eskisinin üstüne kurulur. Uygulama kaldırılırsa içindeki kayıtlar da silinir.</p></details>
+    <details><summary>Ekipman şart mı?</summary><p>Değil. 164 hareket evde, ekipmansız yapılır. Salon hareketleri ayrı listededir.</p></details>
+  </div>
+</div></section>
 
 <section class="get" id="indir"><div class="in g">
   <div>
@@ -435,38 +483,31 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
 </main>
-<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Ön izlemedeki yemek fotoğrafları: Sara Goldsmith (CC BY 2.0) ve E4024 (CC BY-SA 4.0), Wikimedia Commons, kırpıldı. Musakka fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
+<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Kamera bölümü: <a href="https://github.com/Adaptorium/VitaFit">VitaFit</a>, içindeki örnek fotoğraflar Unsplash. Ön izlemedeki menemen fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0, kırpıldı. Musakka fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
 
 <script>
 {
   const $=id=>document.getElementById(id);
-  // Uygulamadaki figürün başlangıç ve bitiş pozları (exercise_animation.dart).
-  // Sıra: baş, omuz, dirsek, el, kalça, diz, ayak, arka dirsek, arka el, arka diz, arka ayak
-  const M={
-    airsquat:{n:'Squat',j:[4,5,6],a:[[50,13],[50,25],[53,40],[54,54],[50,55],[52,74],[50,92]],b:[[60,36],[56,46],[68,46],[80,45],[36,68],[64,72],[50,92]],g:'Güzel derinlik, şimdi kalk!',w:'Yarım tekrar: uyluklar yere paralel olana kadar in.'},
-    pushup:{n:'Şınav',up:1,j:[1,2,3],a:[[80,47],[71,53],[71,67],[71,82],[42,65],[28,73],[13,82]],b:[[80,68],[71,72],[62,72],[71,82],[42,76],[28,79],[13,82]],g:'Çok iyi, şimdi it!',w:'Yarım tekrar: göğsünü yere daha çok yaklaştır.'},
-    lunge:{n:'Lunge',j:[4,5,6],a:[[50,13],[50,25],[51,40],[50,53],[50,55],[52,74],[52,92],[49,40],[48,53],[48,74],[47,92]],b:[[47,31],[47,43],[48,57],[47,69],[47,71],[65,72],[65,92],[46,57],[45,69],[36,90],[20,92]],g:'Tamam, şimdi geri it!',w:'Yarım tekrar: arka dizini yere yaklaştır.'},
-    jack:{n:'Jumping Jack',j:[4,1,2],a:[[50,13],[50,25],[54,40],[55,54],[50,55],[51,74],[51,92],[46,40],[45,54],[49,74],[49,92]],b:[[50,11],[50,23],[63,14],[68,3],[50,53],[59,72],[66,90],[37,14],[32,3],[41,72],[34,90]],g:'Kollar yukarıda, şimdi kapat!',w:'Yarım tekrar: kollarını başının üstüne kadar kaldır.'}
+  // Uygulamadaki 3D karakterin kareleri: başlangıçtan en derin noktaya 19 kare.
+  // p: kare başına eklemler (sol, sağ: omuz, dirsek, el, kalça, diz, ayak), d: j ekleminin açısı.
+  const N=18,M={
+    airsquat:{n:'Squat',s:"{{IMG:kare-airsquat}}",j:[6,8,10],d:[159,156,149,141,132,123,115,107,99,92,86,80,76,72,68,66,65,64,64],p:[[65.1,21.6,50.2,21.3,58.2,29.9,42.1,29.1,47.3,27.5,36.5,27,61.6,47.8,54.2,47,61,68.9,50.3,67,62.7,87.3,52.5,84.8],[65.1,21.8,50.2,21.5,58.2,30.1,42.1,29.3,47.2,27.7,36.5,27.2,61.7,48,54.2,47.1,60.8,69.1,50,67.1,62.7,87.3,52.5,84.8],[65,22.4,50.1,22.1,58.1,30.7,42,29.9,47.1,28.2,36.4,27.8,61.8,48.5,54.4,47.7,60.5,69.6,49.1,67.4,62.7,87.3,52.5,84.8],[64.8,23.3,49.9,22.9,57.9,31.7,41.8,30.8,47,29.1,36.2,28.6,62.1,49.4,54.7,48.5,60.2,70.2,48.1,67.9,62.7,87.3,52.5,84.8],[64.6,24.6,49.7,24.1,57.7,32.9,41.5,32,46.7,30.3,36,29.7,62.4,50.5,55,49.6,59.9,70.9,47.1,68.5,62.7,87.3,52.5,84.8],[64.4,26.1,49.5,25.6,57.4,34.4,41.2,33.4,46.5,31.6,35.7,31,62.8,51.8,55.4,50.9,59.6,71.6,46.2,69,62.7,87.3,52.5,84.8],[64.1,27.9,49.2,27.3,57.1,36.2,40.9,35.1,46.2,33.2,35.4,32.5,63.2,53.2,55.8,52.3,59.4,72.3,45.4,69.6,62.7,87.3,52.5,84.8],[63.8,29.9,48.9,29.1,56.7,38.1,40.5,36.9,45.8,34.8,35.1,34.1,63.7,54.8,56.3,53.8,59.3,72.9,44.7,70,62.7,87.3,52.5,84.8],[63.5,32,48.6,31.2,56.4,40.2,40.1,38.8,45.5,36.6,34.8,35.8,64.2,56.5,56.8,55.4,59.2,73.4,44.2,70.4,62.7,87.3,52.5,84.8],[63.1,34.3,48.3,33.4,55.9,42.3,39.7,40.8,45.1,38.4,34.4,37.5,64.7,58.1,57.3,57.1,59.2,73.7,43.8,70.7,62.7,87.3,52.5,84.8],[62.8,36.6,48,35.6,55.5,44.5,39.3,42.8,44.8,40.2,34.1,39.2,65.1,59.8,57.8,58.7,59.3,74,43.5,70.8,62.7,87.3,52.5,84.8],[62.5,39,47.8,37.8,55.1,46.5,38.9,44.8,44.4,41.9,33.7,40.9,65.6,61.3,58.3,60.2,59.5,74,43.4,70.8,62.7,87.3,52.5,84.8],[62.2,41.2,47.6,39.9,54.6,48.4,38.6,46.6,44.1,43.5,33.4,42.4,66,62.8,58.8,61.6,59.7,74,43.4,70.7,62.7,87.3,52.5,84.8],[62,43.3,47.4,41.9,54.2,50.1,38.3,48.2,43.8,45,33.1,43.9,66.4,64.1,59.2,62.9,59.9,73.8,43.4,70.5,62.7,87.3,52.5,84.8],[61.8,45.1,47.2,43.7,53.9,51.5,38.1,49.5,43.6,46.3,32.9,45.1,66.8,65.2,59.5,64,60.2,73.6,43.6,70.2,62.7,87.3,52.5,84.8],[61.7,46.6,47.1,45.1,53.6,52.7,37.9,50.6,43.4,47.3,32.7,46,67,66.1,59.8,64.8,60.5,73.3,43.7,70,62.7,87.3,52.5,84.8],[61.6,47.7,47.1,46.1,53.4,53.4,37.8,51.4,43.2,48,32.6,46.7,67.2,66.7,60,65.5,60.8,73.1,43.9,69.8,62.7,87.3,52.5,84.8],[61.5,48.2,47,46.6,53.3,53.8,37.7,51.7,43.2,48.4,32.5,47.1,67.3,67,60.1,65.8,60.9,73,43.9,69.7,62.7,87.3,52.5,84.8],[61.5,48.3,47,46.7,53.3,53.9,37.7,51.8,43.1,48.4,32.5,47.1,67.3,67,60.1,65.8,60.9,73,43.9,69.7,62.7,87.3,52.5,84.8]],g:'Güzel derinlik, şimdi kalk!',w:'Yarım tekrar: uyluklar yere paralel olana kadar in.'},
+    pushup:{n:'Şınav',s:"{{IMG:kare-pushup}}",j:[0,2,4],d:[153,150,143,134,124,114,105,95,87,78,70,63,57,52,47,44,41,40,40],p:[[33.3,46.1,25,44,37.6,60.4,25.2,55.9,35.6,73.5,23.7,67.9,52.5,51.1,47.8,49.9,67.6,56.3,62.9,55.1,81.4,58.5,76.9,57.3],[33.3,46.3,25,44.1,37.9,60.5,25.2,55.9,35.6,73.5,23.7,67.9,52.5,51.2,47.8,50,67.6,56.5,62.9,55.2,81.4,58.5,76.9,57.3],[33.1,46.8,24.9,44.6,38.6,60.7,25.4,55.9,35.6,73.5,23.7,67.9,52.4,51.5,47.7,50.3,67.5,56.8,62.9,55.5,81.4,58.5,76.9,57.3],[33,47.6,24.7,45.4,39.6,61,25.6,56,35.6,73.5,23.7,67.9,52.4,52,47.7,50.7,67.5,57.2,62.8,56,81.4,58.5,76.9,57.3],[32.8,48.6,24.5,46.4,40.5,61.4,25.8,56.1,35.6,73.5,23.7,67.9,52.3,52.6,47.6,51.3,67.4,57.7,62.7,56.4,81.4,58.5,76.9,57.3],[32.5,49.9,24.3,47.5,41.4,61.8,26,56.3,35.6,73.5,23.7,67.9,52.2,53.3,47.5,52,67.3,58.2,62.7,56.9,81.4,58.5,76.9,57.3],[32.3,51.3,24,48.8,42.2,62.3,26.2,56.6,35.6,73.5,23.7,67.9,52,54.1,47.3,52.8,67.3,58.7,62.6,57.4,81.4,58.5,76.9,57.3],[32,52.8,23.8,50.3,42.9,62.9,26.3,56.8,35.6,73.5,23.7,67.9,51.9,55,47.2,53.6,67.2,59.2,62.6,57.9,81.4,58.5,76.9,57.3],[31.8,54.5,23.6,51.8,43.5,63.4,26.4,57.1,35.6,73.5,23.7,67.9,51.7,55.9,47.1,54.5,67.2,59.6,62.6,58.3,81.4,58.5,76.9,57.3],[31.5,56.1,23.3,53.3,44,63.8,26.5,57.4,35.6,73.5,23.7,67.9,51.6,56.8,46.9,55.4,67.2,60,62.6,58.7,81.4,58.5,76.9,57.3],[31.3,57.7,23.1,54.8,44.4,64.2,26.6,57.6,35.6,73.5,23.7,67.9,51.4,57.7,46.8,56.3,67.2,60.2,62.6,58.9,81.4,58.5,76.9,57.3],[31.1,59.3,22.9,56.3,44.7,64.5,26.6,57.8,35.6,73.5,23.7,67.9,51.3,58.6,46.7,57.2,67.2,60.4,62.6,59,81.4,58.5,76.9,57.3],[30.9,60.8,22.8,57.7,44.8,64.7,26.7,58,35.6,73.5,23.7,67.9,51.2,59.4,46.5,58,67.2,60.3,62.6,59,81.4,58.5,76.9,57.3],[30.8,62.1,22.7,58.9,44.9,64.9,26.7,58.1,35.6,73.5,23.7,67.9,51.1,60.2,46.4,58.7,67.2,60,62.6,58.7,81.4,58.5,76.9,57.3],[30.7,63.2,22.6,59.9,45,64.9,26.7,58.1,35.6,73.5,23.7,67.9,50.9,60.8,46.3,59.3,67.1,60.2,62.5,58.8,81.4,58.5,76.9,57.3],[30.6,64.1,22.6,60.8,44.9,64.8,26.7,58,35.6,73.5,23.7,67.9,50.9,61.4,46.2,59.8,67.1,60.4,62.4,59.1,81.3,58.5,76.8,57.3],[30.6,64.7,22.5,61.4,44.9,64.8,26.7,58,35.6,73.5,23.7,67.9,50.8,61.7,46.2,60.2,67,60.6,62.4,59.2,81.3,58.5,76.8,57.3],[30.6,65.1,22.5,61.7,44.8,64.7,26.7,58,35.6,73.5,23.7,67.9,50.8,61.9,46.1,60.4,67,60.7,62.4,59.3,81.3,58.5,76.7,57.3],[30.6,65.1,22.5,61.7,44.8,64.7,26.7,58,35.6,73.5,23.7,67.9,50.8,61.9,46.1,60.4,67,60.7,62.4,59.3,81.3,58.5,76.7,57.3]],g:'Çok iyi, şimdi it!',w:'Yarım tekrar: göğsünü yere daha çok yaklaştır.'},
+    lunge:{n:'Lunge',s:"{{IMG:kare-lunge}}",j:[7,9,11],d:[158,157,153,148,143,137,133,128,124,119,112,105,99,93,88,84,82,80,80],p:[[38.1,22.9,29.4,22.4,40,39,29.2,36.9,38.5,53.4,26.1,49.4,35.5,51,31.2,49.7,32.2,73.7,28,71.4,36.2,93.4,32.5,90.8],[38.2,23.1,29.5,22.5,40.1,39.2,29.3,37,38.6,53.5,26.2,49.5,35.7,51.1,31.3,49.8,31.7,73.7,27.8,71.5,36.9,92.9,32.5,90.8],[38.6,23.4,29.8,22.8,40.4,39.5,29.6,37.3,38.9,53.8,26.5,49.7,36.2,51.4,31.9,50,31.2,73.9,27.4,71.6,38.7,91.7,32.5,90.8],[39.1,23.9,30.3,23.3,40.9,40,30,37.7,39.4,54.3,27,50.2,37,51.9,32.6,50.5,31.3,74.2,26.9,71.8,41.2,90.1,32.5,90.8],[39.7,24.6,30.9,23.9,41.5,40.6,30.6,38.3,40.1,54.9,27.6,50.7,38,52.4,33.6,51,32.1,74.7,26.5,71.9,44.2,88.3,32.5,90.8],[40.4,25.4,31.6,24.7,42.3,41.4,31.3,39,40.8,55.7,28.2,51.4,39.1,53.1,34.6,51.6,33.6,75.3,26.1,72.1,47.4,86.5,32.5,90.8],[41.2,26.3,32.3,25.5,43,42.2,32,39.8,41.5,56.5,28.9,52.1,40.2,53.8,35.7,52.3,35.4,76.1,25.9,72.1,50.5,84.9,32.5,90.8],[41.9,27.2,33,26.4,43.8,43.1,32.7,40.6,42.3,57.3,29.7,52.9,41.2,54.6,36.7,53.1,37.5,76.9,25.7,72.2,53.3,83.7,32.5,90.8],[42.7,28.2,33.7,27.2,44.5,44,33.4,41.4,43.1,58.2,30.3,53.7,42.2,55.4,37.7,53.9,39.5,77.7,25.6,72.3,55.7,83,32.5,90.8],[43.5,29.4,34.5,28.4,45.3,45.2,34.2,42.5,43.9,59.3,31.1,54.7,43.1,56.4,38.6,54.9,41.4,78.7,25.3,72.3,57.9,82.6,32.5,90.8],[44.5,31.1,35.4,30,46.3,46.9,35.1,44,44.8,61,32,56.2,44.2,58,39.7,56.4,43.6,80.1,25,72.5,60.2,82.4,32.5,90.8],[45.5,33.2,36.4,31.9,47.3,48.9,36.1,45.8,45.9,62.9,33,57.9,45.4,59.8,40.9,58.1,46,81.7,24.7,72.6,62.6,82.3,32.5,90.8],[46.6,35.4,37.4,34,48.3,51,37.1,47.8,46.9,65,34,59.8,46.6,61.8,42,60,48.4,83.3,24.7,72.6,65,82.3,32.5,90.8],[47.6,37.6,38.4,36,49.4,53.2,38,49.8,48,67.1,35,61.7,47.8,63.7,43.2,62,50.8,84.8,24.8,72.4,67.2,82.3,32.5,90.8],[48.6,39.7,39.4,38,50.3,55.2,38.9,51.6,48.9,69.1,35.9,63.5,48.8,65.6,44.2,63.8,52.9,86.2,25.1,72.2,69.1,82.4,32.5,90.8],[49.3,41.5,40.1,39.6,51.1,56.9,39.7,53.2,49.7,70.8,36.6,65.1,49.7,67.2,45,65.3,54.8,87.3,25.5,72,70.7,82.6,32.5,90.8],[49.9,42.9,40.7,40.9,51.7,58.2,40.3,54.5,50.3,72.1,37.2,66.3,50.4,68.4,45.7,66.5,56.2,88.2,26,71.8,71.9,82.7,32.5,90.8],[50.3,43.7,41,41.7,52,59,40.6,55.2,50.7,72.8,37.5,66.9,50.7,69.1,46,67.2,57,88.6,26.2,71.6,72.6,82.8,32.5,90.8],[50.3,43.8,41.1,41.8,52.1,59.2,40.6,55.3,50.7,73,37.6,67.1,50.8,69.3,46.1,67.3,57.2,88.7,26.3,71.6,72.7,82.8,32.5,90.8]],g:'Tamam, şimdi geri it!',w:'Yarım tekrar: arka dizini yere yaklaştır.'},
+    jack:{n:'Jumping Jack',s:"{{IMG:kare-jack}}",j:[6,0,2],d:[21,23,28,37,48,60,73,84,93,100,107,115,126,137,148,158,165,170,171],p:[[57.9,36.8,43.1,36.3,60.1,48.7,41,47.8,61.3,59.5,38.5,58.1,54,58.2,46.6,57.7,52.8,76,44.4,75.2,52.8,89.7,47.7,89.1],[57.9,36.7,43.1,36.2,60.5,48.5,40.6,47.6,62,59.3,37.9,57.8,54,58.1,46.6,57.6,52.8,75.9,44.3,75.1,52.9,89.6,47.6,89],[57.9,36.4,43.1,35.9,61.5,48,39.7,47,63.9,58.6,36.1,56.8,54,57.8,46.5,57.3,53,75.6,44,74.8,53.2,89.3,47.2,88.6],[57.9,35.9,43.1,35.5,63,46.9,38.2,45.8,67,57,33.2,55,53.9,57.3,46.5,56.9,53.3,75.1,43.7,74.3,53.7,88.9,46.6,88.1],[57.8,35.3,43,34.9,65,45.2,36.3,44,70.7,54.4,29.8,52.1,53.9,56.8,46.5,56.3,53.6,74.6,43.2,73.7,54.4,88.5,45.9,87.6],[57.8,34.7,43,34.3,66.9,42.9,34.6,41.6,74.5,50.4,26.5,48,53.9,56.2,46.5,55.8,53.9,74,42.8,73.1,55.1,88,45.1,87],[57.8,34.2,43,33.8,68.4,40.1,33.2,38.9,77.4,45.6,23.9,43.4,53.9,55.7,46.5,55.2,54.3,73.5,42.3,72.4,55.9,87.6,44.2,86.4],[57.8,33.6,42.9,33.2,69.3,37.3,32.3,36.2,79.2,40.8,22.4,38.8,53.9,55.2,46.4,54.8,54.7,73,41.9,71.9,56.6,87.3,43.4,85.9],[57.8,32.9,42.9,32.5,69.7,34.7,31.9,33.7,80,36.4,21.7,34.7,53.9,54.9,46.4,54.5,55.1,72.7,41.6,71.5,57.4,87.1,42.6,85.6],[57.8,32.5,42.9,32.1,69.8,32.8,31.8,31.9,80.3,33,21.5,31.6,53.9,54.8,46.4,54.4,55.5,72.5,41.3,71.3,58,87.1,41.9,85.4],[57.8,32.4,42.9,32,69.7,31.2,31.9,30.3,80.1,29.9,21.6,28.7,53.9,55,46.4,54.6,55.8,72.6,41,71.4,58.7,87.3,41.3,85.4],[57.8,32.6,42.9,32.2,69.4,29.4,32.2,28.7,79.4,26.4,22.2,25.5,53.9,55.5,46.4,55,56.2,73.1,40.7,71.8,59.4,87.6,40.7,85.6],[57.8,32.9,43,32.6,68.6,27.6,33,27,77.8,22.6,23.6,22.1,53.9,56.2,46.5,55.7,56.6,73.7,40.3,72.3,60.2,88.1,40.1,86],[57.7,33.4,43.1,33,67.2,26,34.3,25.5,75.2,19,25.9,18.8,53.9,57,46.5,56.5,57,74.4,39.9,72.9,61,88.7,39.5,86.4],[57.7,34,43.2,33.6,65.5,24.8,35.9,24.4,71.9,16.2,28.8,16.1,53.9,57.8,46.5,57.4,57.3,75.2,39.6,73.6,61.7,89.3,38.9,86.8],[57.6,34.6,43.3,34.2,63.8,24.1,37.5,23.8,68.5,14.5,31.8,14.5,53.9,58.7,46.5,58.2,57.6,75.9,39.3,74.3,62.3,89.9,38.4,87.3],[57.6,35.2,43.3,34.8,62.3,24,38.9,23.7,65.8,13.7,34.3,13.8,54,59.4,46.6,58.9,57.9,76.5,39.1,74.9,62.7,90.4,38.1,87.7],[57.6,35.7,43.4,35.3,61.4,24.1,39.7,23.8,64,13.5,36,13.6,54,59.8,46.6,59.3,58,77,39,75.3,63.1,90.7,37.8,88],[57.6,35.8,43.4,35.4,61.1,24.1,40.1,23.9,63.4,13.5,36.6,13.6,54,60,46.6,59.5,58.1,77.1,38.9,75.4,63.2,90.9,37.7,88.1]],g:'Kollar yukarıda, şimdi kapat!',w:'Yarım tekrar: kollarını başının üstüne kadar kaldır.'}
   };
-  for(const m of Object.values(M))for(const k of ['a','b'])if(m[k].length<8)for(const i of [2,3,5,6])m[k].push([m[k][i][0]-2.5,m[k][i][1]]);
   let id='airsquat',full=true,t0=0,at=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,ok=0,no=0,done=false;
-  const ease=x=>(1-Math.cos(Math.min(1,Math.max(0,x))*Math.PI))/2,P=2600,fig=$('fig');
+  const ease=x=>(1-Math.cos(Math.min(1,Math.max(0,x))*Math.PI))/2,P=2600,fig=$('fig'),kar=$('kar');let cur='';
   function draw(v){
-    const m=M[id],k=(v<.5?ease(v/.4):1-ease((v-.5)/.4)),t=k*(full?1:.5);
-    const p=m.a.map((q,i)=>[q[0]+(m.b[i][0]-q[0])*t,q[1]+(m.b[i][1]-q[1])*t]);
-    const top=k>.93,bad=top&&!full,c=bad?'#FF4B4B':top?'#81D68A':'#fff';
-    const L=(a,b,w,o,s)=>`<line x1="${p[a][0].toFixed(2)}" y1="${p[a][1].toFixed(2)}" x2="${p[b][0].toFixed(2)}" y2="${p[b][1].toFixed(2)}" stroke="${s||'#fff'}" stroke-width="${w}" opacity="${o}"/>`;
-    const [x,y,z]=m.j,u=[p[x][0]-p[y][0],p[x][1]-p[y][1]],r=[p[z][0]-p[y][0],p[z][1]-p[y][1]];
-    const deg=Math.round(Math.acos(Math.max(-1,Math.min(1,(u[0]*r[0]+u[1]*r[1])/(Math.hypot(...u)*Math.hypot(...r)))))*180/Math.PI);
-    // açı yazısı, eklemin iç açısının karşısında durur
-    const n=[u[0]/Math.hypot(...u)+r[0]/Math.hypot(...r),u[1]/Math.hypot(...u)+r[1]/Math.hypot(...r)],side=n[0]>0.05?-1:1;
-    const hit=new Set(m.j);
-    fig.innerHTML=`<line x1="6" y1="96" x2="94" y2="96" stroke="#383838" stroke-width="2.500" stroke-linecap="round"/><g stroke-linecap="round">`
-      +L(4,9,4.5,.28)+L(9,10,4.5,.28)+L(1,7,4.5,.28)+L(7,8,4.5,.28)
-      +L(1,4,6.5,1)+L(4,5,4.5,1)+L(5,6,4.5,1)+L(1,2,4.5,1)+L(2,3,4.5,1)
-      +L(x,y,4.5,1,c)+L(y,z,4.5,1,c)+`</g><circle cx="${p[0][0]}" cy="${p[0][1]}" r="5.500" fill="#fff"/>`
-      +[1,2,3,4,5,6].map(i=>`<circle cx="${p[i][0]}" cy="${p[i][1]}" r="${hit.has(i)?2.2:1.7}" fill="${hit.has(i)?(bad?'#fff':'#D30000'):'#000'}"/>`).join('')
-      +`<text x="${m.up?p[y][0]-4:p[y][0]+side*8}" y="${m.up?p[1][1]-9:p[y][1]+2}" text-anchor="${m.up?'middle':side>0?'start':'end'}" fill="${c}" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="8">${deg}°</text>`;
+    const m=M[id],k=(v<.5?ease(v/.4):1-ease((v-.5)/.4)),f=Math.round(k*(full?1:.5)*N),q=m.p[f];
+    if(cur!==id){cur=id;kar.style.backgroundImage=`url(${m.s})`}
+    kar.style.backgroundPositionX=f/N*100+'%';
+    const top=k>.93,bad=top&&!full,c=bad?'#FF4B4B':top?'#81D68A':'#fff',X=i=>q[i*2],Y=i=>q[i*2+1];
+    const L=(a,b,w,o,s)=>`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="${s||'#fff'}" stroke-width="${w}" opacity="${o}"/>`;
+    const [x,y,z]=m.j,side=id==='lunge'?-1:1,hit=new Set(m.j);
+    fig.innerHTML='<g stroke-linecap="round">'+[[0,1],[6,7],[0,6],[1,7],[0,2],[2,4],[1,3],[3,5],[6,8],[8,10],[7,9],[9,11]].map(e=>L(e[0],e[1],.7,.75)).join('')+L(x,y,1.8,1,c)+L(y,z,1.8,1,c)+'</g>'
+      +[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<circle cx="${X(i)}" cy="${Y(i)}" r="${hit.has(i)?1.7:1.1}" fill="${hit.has(i)?'#D30000':'#fff'}" stroke="#fff" stroke-width=".5"/>`).join('')
+      +`<text x="${X(y)+side*7}" y="${Y(y)+2}" text-anchor="${side>0?'start':'end'}" fill="${c}" stroke="#1A1A1A" stroke-width="1.4" paint-order="stroke" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="7.5">${m.d[f]}°</text>`;
     if(top&&!done){done=true;full?ok++:no++;$('ok').textContent=ok;$('no').textContent=no;const q=$('cue');q.textContent=full?m.g:m.w;q.className='cue '+(full?'good':'warn')}
     if(v<.05)done=false;
   }
@@ -484,63 +525,77 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 }
 {
   // Medya bölümünün ön izlemesi. Her şey bellekte durur, hiçbir yere gönderilmez.
-  const $=id=>document.getElementById(id),app=$('app'),scr=$('scr'),sheet=$('sheet'),pick=$('pick');
+  const $=id=>document.getElementById(id),app=$('app'),scr=$('scr'),sheet=$('sheet'),nav=$('nav'),pick=$('pick');
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  const I={rank:'M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z',plus:'M10.700 4h2.600v6.700H20v2.600h-6.700V20h-2.600v-6.700H4v-2.600h6.700z',media:'M7 3h14v14H7zM3 7h2v12h12v2H3zM9 15h10l-3.500-5-2.500 3.500-1.500-2z',feed:'M4 4h16v7H4zM4 13h16v7H4z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',del:'M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z',cam:'M9 4h6l1.500 2.500H21V20H3V6.500h4.500zM12 9a4 4 0 100 8 4 4 0 000-8z',pen:'M4 16.500V20h3.500L18 9.500 14.500 6zM16 4.500L19.500 8 21 6.500 17.500 3z'};
-  const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${I[n]}"/></svg>`;
-  const fig=p=>{const l=(a,b,w)=>`<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}" stroke-width="${w}"/>`;return `<svg viewBox="14 4 76 96" aria-hidden="true"><g stroke="#000" stroke-linecap="round">${l(1,4,7)+l(4,5,5)+l(5,6,5)+l(1,2,5)+l(2,3,5)}</g><circle cx="${p[0][0]}" cy="${p[0][1]}" r="6"/></svg>`};
-  const A=[[55,24.5],[53,35.5],[60.5,43],[67,49.5],[43,61.5],[58,73],[50,92]],B=[[60,36],[56,46],[68,46],[80,45],[36,68],[64,72],[50,92]];
-  let n=3,posts=[
-    {id:1,tag:'yemek',day:'Bugün, 16.02',img:"{{IMG:yemek-bezelye}}",alt:'Bezelye çorbası',cr:'Fotoğraf: Sara Goldsmith, Wikimedia Commons, CC BY 2.0',tx:'Bezelye çorbası yaptım, çok beğendim.',st:[['153 kcal','Kalori'],['6 g','Protein'],['29 dk','Hazırlama']]},
-    {id:2,tag:'antrenman',day:'Dün, 19.40',cmp:1,tx:'Squat derinliği dört haftada buraya geldi.',st:[['12 gün','Antrenman serisi']]},
-    {id:3,tag:'yemek',day:'28 Aralık 2026, 10.15',img:"{{IMG:yemek-menemen}}",alt:'Menemen',cr:'Fotoğraf: E4024, Wikimedia Commons, CC BY-SA 4.0',tx:'Pazar menemeni.',st:[['5 gün','Su serisi']]}
-  ],page='media',grid=false,tag='',photo='',ret=null;
-  const pic=p=>p.cmp?`<div class="pic"><figure>${fig(A)}<figcaption><b>Öncesi</b><br>1 Aralık 2026</figcaption></figure><figure>${fig(B)}<figcaption><b>Sonrası</b><br>29 Aralık 2026</figcaption></figure></div>`:p.img?`<div class="pic"><img src="${p.img}" alt="${esc(p.alt||'Eklenen fotoğraf')}"></div>`:'';
-  const body=p=>`<div class="pb${p.img||p.cmp?'':' only'}">${p.cr?`<p class="cr">${p.cr}</p>`:''}${p.tx?`<p class="tx">${esc(p.tx)}</p>`:''}${p.st.length?`<div class="st">${p.st.map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}</div>`:''}</div>`;
-  const pr=(v)=>`aria-pressed="${v}"`;
+  const I={mail:'M3 6h18v13H3zM3 7l9 7 9-7',rank:'M5 12v8M12 4v16M19 9v11',plus:'M12 5v14M5 12h14',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',find:'M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L21 21',pic:'M4 4h16v16H4zM4 17l5-6 4 4 3-3 4 4',re:'M4 5h16v12H9l-5 4z',qt:'M7 4L4 7l3 3M4 7h14v5M17 20l3-3-3-3M20 17H6v-5',like:'M12 20S4 15 4 9.300C4 6.500 6 5 8 5s3.300 1.200 4 2.600C12.700 6.200 14 5 16 5s4 1.500 4 4.300C20 15 12 20 12 20z',send:'M12 15V3M8 7l4-4 4 4M5 11v10h14V11',back:'M20 12H4M11 5l-7 7 7 7',del:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',pen:'M4 20h4L19 9l-4-4L4 16z'};
+  const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+  const pr=v=>`aria-pressed="${!!v}"`,P={me:['Sporcu','sporcu'],de:['Deniz','ornek_deniz'],ec:['Ece','ornek_ece'],ka:['Kaan','ornek_kaan']},av=k=>`<span class="av${k==='me'?'':' o'}" aria-hidden="true">${P[k][0][0]}</span>`,AV=av('me'),TAG=/(#[\p{L}\p{N}_]+)/u;
+  const chats={ec:[['ec','İlk haftayı bitirdim, bacaklarım hâlâ ağrıyor.'],['me','Normal, bugün üst vücut yap.'],['ec','İlk hafta en zoru. Her gün tek set bile olsa gir.']],de:[['me','Cumartesi koşuya var mısın?'],['de','Varım, 8.00 iyi mi?'],['me','Olur, 5 km.'],['de','Not aldım. Bitince skorları paylaşalım.']],ka:[['ka','Mercimek tarifini nereden buldun?'],['me','Uygulamadaki tariflerden, 29 dakikada oluyor.']]},
+    ranks={gun:[['Almanya','DE','176 cm, 71 kg',64],['Türkiye','TR','168 cm, 60 kg',58],['Brezilya','BR','181 cm, 79 kg',47],['Japonya','JP','169 cm, 63 kg',39],['Fransa','FR','165 cm, 57 kg',21],['Sen, Türkiye','TR','178 cm, 76 kg',13]],su:[['Japonya','JP','169 cm, 63 kg',52],['Türkiye','TR','168 cm, 60 kg',40],['Fransa','FR','165 cm, 57 kg',33],['Almanya','DE','176 cm, 71 kg',18],['Brezilya','BR','181 cm, 79 kg',9],['Sen, Türkiye','TR','178 cm, 76 kg',6]]};
+  let rk='gun',who='',n=6,posts=[
+    {id:6,by:'ec',tag:'antrenman',ago:'4 dk',tx:'Barfikste ilk kez 8 tekrar! Üç ay önce bir tane bile çıkmıyordu #barfiks',st:[['4','Set'],['8','Tekrar']],re:[['me','Helal olsun, programı paylaşır mısın?'],['ec','Haftada iki gün lastikle başladım, listeyi akşam atarım.']],lk:14},
+    {id:3,by:'me',tag:'antrenman',ago:'12 dk',tx:'Bacak günü bitti, merdiven çıkamıyorum #bacak #squat',st:[['12','Set'],['4.200 kg','Kaldırılan']],re:[['ka','Yarın daha kötü olacak, bol su iç.']],lk:9},
+    {id:2,by:'me',tag:'yemek',ago:'5 sa',img:"{{IMG:yemek-menemen}}",alt:'Menemen',cr:'Fotoğraf: E4024, Wikimedia Commons, CC BY-SA 4.0',tx:'Antrenman sonrası menemen #protein',st:[],re:[],lk:21,like:1},
+    {id:5,by:'de',tag:'antrenman',ago:'8 sa',tx:'Sabah koşusu tamam, sahil bomboştu #kosu',st:[['5,2 km','Mesafe'],['31 dk','Süre']],re:[],lk:6},
+    {id:4,by:'ka',tag:'yemek',ago:'1 g',tx:'Mercimek çorbası, bulgur ve yoğurt. Bugünün proteini tamam #ogun',st:[['112 g','Protein']],re:[],lk:11},
+    {id:1,by:'me',tag:'antrenman',ago:'21 Ara',tx:'Sezona başladım. Hedef 3 ay kesintisiz! #seri',st:[['1 gün','Antrenman serisi']],re:[],lk:5}
+  ],page='feed',tab='',me='',word='',photo='',ret=null,wait=null,quote=0;
+  const byId=v=>posts.find(p=>p.id===+v);
+  const text=(t,on)=>t.split(TAG).map((x,i)=>i%2?(on?`<button type="button" data-a="word" data-v="${esc(x)}">${esc(x)}</button>`:`<b>${esc(x)}</b>`):esc(x)).join('');
+  const inner=(p,on)=>(p.tx?`<p class="tx">${text(p.tx,on)}</p>`:'')+(p.img?`<img class="ph" src="${p.img}" alt="${esc(p.alt||'Eklenen fotoğraf')}">`:'')+(p.cr?`<p class="cr">${p.cr}</p>`:'')+(p.st.length?`<div class="st">${p.st.map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}</div>`:'')+(p.q?`<div class="qt"><b>${P[p.q.by][0]}</b> <span class="soft">${p.q.ago}</span>${p.q.tx?`<p class="tx">${text(p.q.tx)}</p>`:'<p>Fotoğraf</p>'}</div>`:'');
+  const post=p=>`<article class="post" id="po${p.id}">${av(p.by)}<div class="in2"><div class="who"><b>${P[p.by][0]}</b><span class="soft">@${P[p.by][1]} · ${p.ago}</span>${p.by==='me'?'':'<i class="ex">Örnek</i>'}<button type="button" data-a="more" data-v="${p.id}" aria-label="Diğer seçenekler">•••</button></div>${inner(p,true)}<div class="act"><button type="button" data-a="reply" data-v="${p.id}" aria-label="Yanıtla">${ic('re')}${p.re.length||''}</button><button type="button" data-a="quote" data-v="${p.id}" aria-label="Alıntıla">${ic('qt')}${posts.filter(x=>x.q===p).length||''}</button><button type="button" data-a="like" data-v="${p.id}" aria-label="Beğen" ${pr(p.like)}>${ic('like')}${(p.lk||0)+(p.like?1:0)||''}</button><button type="button" data-a="send" data-v="${p.id}" aria-label="Paylaş">${ic('send')}</button></div>${p.re.map(r=>`<div class="rep"><b>${P[r[0]][0]}</b> <span class="soft">@${P[r[0]][1]}</span><p class="tx">${text(r[1],true)}</p></div>`).join('')}</div></article>`;
+  const feed=(l,none)=>l.length?l.map(post).join(''):`<p class="soft none">${none}</p>`;
+  const tabs=(a,l,cur)=>`<div class="tabs">${l.map(t=>`<button type="button" data-a="${a}" data-v="${t[0]}" ${pr(cur===t[0])}>${t[1]}</button>`).join('')}</div>`;
+  const head=t=>`<div class="hd"><button type="button" data-a="me" data-v="" aria-label="Profil">${AV}</button><span></span>${t}<button type="button" data-a="find" aria-label="Ara">${ic('find')}</button><button type="button" data-a="dm" data-v="" aria-label="Mesajlar">${ic('mail')}</button></div>`;
+  const hits=()=>{const w=word.trim().toLocaleLowerCase('tr');return w?feed(posts.filter(p=>(P[p.by].join(' ')+' '+p.tx+' '+p.re.map(r=>r[1]).join(' ')).toLocaleLowerCase('tr').includes(w)),'Bu kelimeyle paylaşım yok.'):'<p class="soft none">Kelime ya da #etiket yazınca paylaşımlar burada çıkar.</p>'};
   function render(){
-    if(tag&&!posts.some(p=>p.tag===tag))tag='';
-    const list=posts.filter(p=>!tag||p.tag===tag),rank=page==='rank';
-    scr.innerHTML=`<div class="rings"><button type="button" data-a="rank" ${pr(rank)}><i>${ic('rank')}</i>Sıralama</button><button type="button" class="big" data-a="add"><i>${ic('plus')}</i>Ekle</button><button type="button" data-a="media" ${pr(!rank)}><i>${ic('media')}</i>Medya</button></div>`
-    +(rank?`<h4>Sıralama</h4><div class="rank"><div><span class="av">1</span><p><b>Sen</b><br>Türkiye<br><span class="soft">178 cm, 76 kg</span></p></div><div class="st"><span><b>13 gün</b>Antrenman serisi</span><span><b>6 gün</b>Su serisi</span></div></div><p class="soft">Listede şimdilik yalnızca telefonun sahibi görünür. Başka sporcular, liste internete açıldığında burada sıralanacak.</p>`
-    :`<div class="mh"><div><h4>Medya</h4><span class="soft">${posts.length} paylaşım</span></div><button type="button" data-a="feed" aria-label="Akış görünümü" ${pr(!grid)}>${ic('feed')}</button><button type="button" data-a="grid" aria-label="Izgara görünümü" ${pr(grid)}>${ic('grid')}</button></div>`
-      +(posts.some(p=>p.tag)?`<div class="chips">${[['','Tümü'],['yemek','Yemek'],['antrenman','Antrenman']].filter(t=>!t[0]||posts.some(p=>p.tag===t[0])).map(t=>`<button type="button" data-a="tag" data-v="${t[0]}" ${pr(tag===t[0])}>${t[1]}</button>`).join('')}</div>`:'')
-      +(!posts.length?'<p class="soft">Henüz paylaşım yok. Ortadaki artıyla eklenebilir.</p>':grid?`<div class="grid">${list.map(p=>`<button type="button" data-a="open" data-v="${p.id}" aria-label="${esc(p.tx||'Paylaşım')}">${pic(p)||`<span>${esc(p.tx.slice(0,40))}</span>`}</button>`).join('')}</div>`
-      :list.map(p=>`<article class="post" id="po${p.id}"><div class="ph"><span class="av">S</span><div><b>Sporcu</b><br><span class="soft">${p.day}</span></div><button type="button" data-a="del" data-v="${p.id}" aria-label="Paylaşımı sil">${ic('del')}</button></div>${pic(p)}${body(p)}<div style="padding:0 14px 14px"><button type="button" class="go" style="margin:0" data-a="send" data-v="${p.id}">Arkadaşlara gönder</button></div></article>`).join('')));
+    nav.hidden=page==='dm'&&!!who;nav.innerHTML=`<button type="button" data-a="rank" aria-label="Sıralama" ${pr(page==='rank')}>${ic('rank')}</button><button type="button" class="big" data-a="add" aria-label="Yeni paylaşım">${ic('plus')}</button><button type="button" data-a="home" aria-label="Akış" ${pr(page==='feed')}>${ic('home')}</button>`;
+    scr.innerHTML=page==='rank'?`<div class="top">${head('<h4>Sıralama</h4>')}${tabs('rk',[['gun','Antrenman serisi'],['su','Su serisi']],rk)}</div><p class="none"><span class="ex">Örnek</span></p><div class="pod">${[1,0,2].map(i=>{const r=ranks[rk][i];return `<div><i>${r[1]}</i>${r[0]}<span class="p${i}"><b>${i+1}</b>${r[3]} gün</span></div>`}).join('')}</div>${ranks[rk].slice(3).map((r,i)=>`<div class="rank${r[0].startsWith('Sen')?' on':''}"><span>${i+4}</span><i>${r[1]}</i><div><b>${r[0]}</b><br><span class="soft">${r[2]}</span></div><b>${r[3]} gün</b></div>`).join('')}<p class="soft none">Listede yalnızca ülke, boy, kilo ve seriler görünür. İnternete açılınca gerçek sporcular burada sıralanacak.</p>`
+    :page==='me'?`<div class="cover"><button type="button" data-a="home" aria-label="Akışa dön">${ic('back')}</button></div><div class="me">${AV}<div><h4>Sporcu</h4><span class="soft">@sporcu</span><br>Kas kazanmak</div></div><div class="nm"><span><b>${posts.filter(p=>p.by==='me').length}</b>Paylaşım</span><span><b>13 gün</b>Seri</span><span><b>39</b>Set</span></div><div class="top">${tabs('me',[['','Paylaşımlar'],['img','Fotoğraflar'],['like','Beğeniler']],me)}</div>${feed(posts.filter(p=>me==='like'?p.like:p.by==='me'&&(!me||p[me])),'Burada henüz paylaşım yok.')}`
+    :page==='dm'?`<div class="top"><div class="hd"><button type="button" data-a="${who?'dm':'home'}" data-v="" aria-label="Geri dön">${ic('back')}</button><h4>${who?P[who][0]:'Mesajlar'}</h4><span class="ex">Örnek</span></div></div>${who?`<div class="chat">${chats[who].map(m=>`<p${m[0]==='me'?' class="m"':''}>${esc(m[1])}</p>`).join('')}</div>`:Object.keys(chats).map(k=>`<button type="button" class="dm" data-a="dm" data-v="${k}">${av(k)}<span><b>${P[k][0]}</b><br><span class="soft">${esc(chats[k][chats[k].length-1][1])}</span></span></button>`).join('')}`
+    :page==='find'?`<div class="top"><div class="hd fd"><button type="button" data-a="home" aria-label="Akışa dön">${ic('back')}</button><input type="search" id="q" aria-label="Paylaşımlarda ara" placeholder="Ara" value="${esc(word)}"></div></div><div id="hits">${hits()}</div>`
+    :`<div class="top">${head('<span class="lgo">{{LOGO_CARD}}</span>')}${tabs('tab',[['','Sana özel'],['antrenman','Antrenman'],['yemek','Yemek']],tab)}</div><div class="new">${AV}<div><button type="button" class="wr" data-a="add">Bugün ne çalıştın?</button><button type="button" class="pill" data-a="sets">Bugünkü 3 seti paylaş</button></div><button type="button" class="im" data-a="photo" aria-label="Fotoğraf ekle">${ic('pic')}</button></div>${feed(posts.filter(p=>!tab||p.tag===tab),'Henüz paylaşım yok. Ortadaki artıyla eklenebilir.')}`;
+    if(page==='find')$('q').oninput=e=>{word=e.target.value;$('hits').innerHTML=hits()};
   }
-  function open(html,label){if(sheet.hidden)ret=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.a:null;sheet.innerHTML=`<div role="dialog" aria-label="${label}">${html}</div>`;sheet.hidden=false;scr.inert=true;const f=sheet.querySelector('textarea,button');if(f)f.focus({preventScroll:true})}
-  function close(){sheet.hidden=true;sheet.innerHTML='';scr.inert=false;const b=ret&&scr.querySelector(`[data-a="${ret}"]`);if(b)b.focus({preventScroll:true})}
+  function open(html,label){if(sheet.hidden)ret=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset:null;sheet.innerHTML=`<div role="dialog" aria-label="${label}">${html}</div>`;sheet.hidden=false;scr.inert=nav.inert=true;const f=sheet.querySelector('textarea,button');if(f)f.focus({preventScroll:true})}
+  const refocus=(a,v)=>{const q=[...app.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v);if(q)q.focus({preventScroll:true})};
+  function close(){sheet.hidden=true;sheet.innerHTML='';scr.inert=nav.inert=false;quote=0;if(ret&&ret.a)refocus(ret.a,ret.v)}
   function drop(){if(photo){URL.revokeObjectURL(photo);photo=''}}
-  function compose(){
-    open(`<h4>Yeni paylaşım</h4>${photo?`<img class="pv" src="${photo}" alt="Seçilen fotoğraf">`:''}<textarea id="ptx" maxlength="500" aria-label="Paylaşım yazısı" placeholder="Bugün nasıl geçti?"></textarea><p style="margin:12px 0 8px"><b>Karta eklensin</b></p><div class="chips"><button type="button" data-a="st" data-v="13 gün|Antrenman serisi" ${pr(true)}>Antrenman serisi: 13 gün</button><button type="button" data-a="st" data-v="6 gün|Su serisi" ${pr(true)}>Su serisi: 6 gün</button></div><button type="button" class="go" data-a="save" ${photo?'':'disabled'}>Medyaya ekle</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Yeni paylaşım');
+  const X='<button type="button" class="x" data-a="close">Vazgeç</button>';
+  function compose(sets){
+    const q=byId(quote),s=(v,t,on)=>`<button type="button" class="pill" data-a="st" data-v="${v}" ${pr(on)}>${t}</button>`;
+    open(`<h4>${q?'Alıntıla':'Yeni paylaşım'}</h4>${photo?`<img class="pv" src="${photo}" alt="Seçilen fotoğraf">`:''}<textarea id="ptx" maxlength="500" aria-label="Paylaşım yazısı" placeholder="Bugün ne çalıştın?">${sets?'Bugünkü antrenman tamam #antrenman':''}</textarea>${q?`<div class="qt"><b>${P[q.by][0]}</b> <span class="soft">${q.ago}</span><p class="tx">${text(q.tx)}</p></div>`:`<div class="chips">${s('3|Set','Bugün: 3 set',sets)}${s('13 gün|Antrenman serisi','Seri: 13 gün')}${s('6 gün|Su serisi','Su serisi: 6 gün')}</div>`}<button type="button" class="go" data-a="save" ${photo||sets?'':'disabled'}>Paylaş</button>${X}`,'Yeni paylaşım');
     $('ptx').oninput=e=>{sheet.querySelector('[data-a=save]').disabled=!photo&&!e.target.value.trim()};
   }
-  function send(p,story){open(`<div class="seg"><button type="button" data-a="size" data-v="${p.id}|0" ${pr(!story)}>Kart</button><button type="button" data-a="size" data-v="${p.id}|1" ${pr(story)}>Hikaye</button></div><div class="card${story?' story':''}"><div class="lg">{{LOGO_CARD}}MENTALITY FIT</div>${pic(p)}${body(p)}</div><button type="button" class="go" data-a="ask" data-v="${p.id}">Gönder</button><button type="button" class="x" data-a="close">Kapat</button>`,'Gönderilecek kart')}
-  const has=p=>{const l=[p.cmp?'2 fotoğraf':p.img?'fotoğraf':'',p.tx?'yazı':'',...p.st.map(x=>x[1][0].toLocaleLowerCase('tr')+x[1].slice(1))].filter(Boolean);return 'Kartta '+(l.length>1?l.slice(0,-1).join(', ')+' ve ':'')+l[l.length-1]+' var.'};
-  const ask=(p,t,a,y)=>open(`<h4>Paylaşmak istediğine emin misin?</h4><p style="margin-top:12px">${has(p)} ${t}</p><button type="button" class="go" data-a="${a}">${y}</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Paylaşım onayı');
-  let wait=null;
-  const byId=v=>posts.find(p=>p.id===+v);
+  const has=p=>{const l=[p.img?'fotoğraf':'',p.tx?'yazı':'',p.q?'alıntı':'',...p.st.map(x=>x[1][0].toLocaleLowerCase('tr')+x[1].slice(1)+' bilgisi')].filter(Boolean);return 'Paylaşımda '+(l.length>1?l.slice(0,-1).join(', ')+' ve ':'')+l[l.length-1]+' var.'};
+  const ask=(p,t,a,y)=>open(`<h4>Paylaşmak istediğine emin misin?</h4><p style="margin-top:12px">${has(p)} ${t}</p><button type="button" class="go" data-a="${a}">${y}</button>${X}`,'Paylaşım onayı');
+  const go=(p)=>{page=p;render();scr.scrollTop=0};
   app.onclick=e=>{
     if(e.target===sheet){drop();close();return}
     const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,a=b.dataset.a;
-    const again=()=>{render();const q=[...scr.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v);if(q)q.focus({preventScroll:true})};
-    if(a==='rank'||a==='media'){page=a;again();scr.scrollTop=0}
-    else if(a==='feed'||a==='grid'){grid=a==='grid';again()}
-    else if(a==='tag'){tag=v;again()}
-    else if(a==='open'){grid=false;render();const q=$('po'+v);scr.scrollTop=q.offsetTop-12;scr.focus({preventScroll:true})}
-    else if(a==='del'){const p=byId(v);if(p.own&&p.img)URL.revokeObjectURL(p.img);posts=posts.filter(x=>x!==p);render();scr.focus({preventScroll:true})}
-    else if(a==='add')open(`<h4 style="margin-bottom:10px">Ne paylaşmak istersin?</h4><button type="button" class="opt" data-a="photo">${ic('cam')}Fotoğraf</button><button type="button" class="opt" data-a="text">${ic('pen')}Yazı</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Ne paylaşmak istersin?');
+    if(a==='home'||a==='rank'){tab='';go(a==='home'?'feed':a);refocus(a)}
+    else if(a==='rk'){rk=v;go('rank');refocus(a,v)}
+    else if(a==='dm'){who=v;go('dm');scr.querySelector('button').focus({preventScroll:true})}
+    else if(a==='tab'){tab=v;go('feed');refocus(a,v)}
+    else if(a==='me'){me=v;const y=page==='me'?scr.scrollTop:0;page='me';render();scr.scrollTop=y;refocus(a,v)}
+    else if(a==='find'){word='';go('find');$('q').focus({preventScroll:true})}
+    else if(a==='word'){word=v;go('find')}
+    else if(a==='like'){const p=byId(v),y=scr.scrollTop;p.like=p.like?0:1;render();scr.scrollTop=y;refocus(a,v)}
+    else if(a==='more')open(`<button type="button" class="opt" data-a="del" data-v="${v}">${ic('del')}${byId(v).by==='me'?'Paylaşımı sil':'Bunu gösterme'}</button>${X}`,'Diğer seçenekler');
+    else if(a==='del'){const p=byId(v);if(p.own&&p.img)URL.revokeObjectURL(p.img);posts=posts.filter(x=>x!==p);const y=scr.scrollTop;close();render();scr.scrollTop=y;scr.focus({preventScroll:true})}
+    else if(a==='add'){drop();compose()}
+    else if(a==='sets'){drop();compose(true)}
     else if(a==='photo'){pick.value='';pick.click()}
-    else if(a==='text')compose();
+    else if(a==='quote'){drop();quote=+v;compose()}
+    else if(a==='reply'){open(`<h4>Yanıtla</h4><textarea id="ptx" maxlength="300" aria-label="Yanıt" placeholder="Yanıtını yaz"></textarea><button type="button" class="go" data-a="answer" data-v="${v}" disabled>Yanıtla</button>${X}`,'Yanıt');$('ptx').oninput=e=>{sheet.querySelector('.go').disabled=!e.target.value.trim()}}
+    else if(a==='answer'){byId(v).re.push(['me',$('ptx').value.trim()]);const y=scr.scrollTop;render();scr.scrollTop=y;close()}
     else if(a==='st')b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
     else if(a==='save'){const st=[...sheet.querySelectorAll('[data-a=st][aria-pressed=true]')].map(x=>x.dataset.v.split('|'));
-      wait={own:1,tag:'',img:photo,tx:$('ptx').value.trim(),st};ask(wait,'Medya bölümüne eklenir ve bu telefonda durur.','yes','Evet, paylaş')}
-    else if(a==='yes'){const t=new Date();
-      posts.unshift({...wait,id:++n,day:`Bugün, ${String(t.getHours()).padStart(2,'0')}.${String(t.getMinutes()).padStart(2,'0')}`});photo='';page='media';grid=false;tag='';render();close();scr.scrollTop=0}
+      wait={own:1,by:'me',tag:st.length?'antrenman':'',img:photo,tx:$('ptx').value.trim(),st,re:[],q:byId(quote)};ask(wait,'Akışa eklenir ve bu telefonda durur.','yes','Evet, paylaş')}
+    else if(a==='yes'){posts.unshift({...wait,id:++n,ago:'şimdi'});photo='';tab='';close();go('feed')}
+    else if(a==='send'){const p=byId(v);open(`<div class="card"><div class="lg">{{LOGO_CARD}}MENTALITY FIT</div>${inner(p).replace(/<b>#/g,'<b style="color:var(--red)">#')}</div><button type="button" class="go" data-a="ask" data-v="${v}">Gönder</button>${X}`,'Gönderilecek kart')}
     else if(a==='ask')ask(byId(v),'Bu telefondan çıkar ve seçtiğin kişiye ya da uygulamaya gider.','sent','Evet, gönder');
     else if(a==='sent')open('<h4>Ön izlemede gönderme kapalı</h4><p style="margin-top:12px">Uygulamada burada telefonun paylaşım ekranı açılır ve kartın kime gideceği seçilir.</p><button type="button" class="x" data-a="close">Kapat</button>','Gönderme kapalı');
-    else if(a==='send')send(byId(v),false);
-    else if(a==='size'){const q=v.split('|');send(byId(q[0]),q[1]==='1');sheet.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
     else if(a==='close'){drop();close()}
   };
   app.onkeydown=e=>{if(e.key==='Escape'&&!sheet.hidden){drop();close()}};
