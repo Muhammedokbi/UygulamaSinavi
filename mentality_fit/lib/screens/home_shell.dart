@@ -1,14 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/store.dart';
 import '../theme.dart';
-import 'ai_program_tab.dart';
+import '../widgets/avatar.dart';
+import 'coach_tab.dart';
 import 'food_scan_tab.dart';
+import 'game_tab.dart';
+import 'guide.dart';
 import 'meal_tab.dart';
+import 'media_list_tab.dart';
 import 'profile_tab.dart';
 import 'workout_tab.dart';
 
-/// Alt menü. Sekmeler sağdan sola numaralı:
-/// 1 Antrenman (en sağ), 2 AI Program, 3 Profil (orta), 4 Yemek, 5 Kamera (en sol).
+/// Alt menü, soldan sağa: Medya ve Liste, Kamera, Yemek, Sen,
+/// AI Koç, Oyun, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
   @override
@@ -24,31 +29,52 @@ class _Tab {
 }
 
 const _tabs = [
+  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste'),
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
-  _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek', locked: true),
+  _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
-  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Program', locked: true),
+  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Koç'),
+  _Tab(Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyun', locked: true),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
 ];
 
 class _HomeShellState extends State<HomeShell> {
-  int _index = 4; // açılışta Antrenman
+  int _index = 6; // açılışta Antrenman
 
-  static const _pages = <Widget>[
-    FoodScanTab(),
-    MealTab(),
-    ProfileTab(),
-    AiProgramTab(),
-    WorkoutTab(),
-  ];
+  static const _meal = 2, _coach = 4;
+
+  void _go(int i) {
+    setState(() => _index = i);
+    showGuideOnce(context, _tabs[i].label);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showGuideOnce(context, _tabs[_index].label);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final meal = _index == _meal;
+    // Yemek sekmesi klavyeyi kendisi yönetir; o sırada alt menü gizlenir.
+    final typing = meal && MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
-      body: IndexedStack(index: _index, children: _pages),
-      bottomNavigationBar: _NavBar(
+      resizeToAvoidBottomInset: !meal,
+      body: IndexedStack(index: _index, children: [
+        const MediaListTab(),
+        const FoodScanTab(),
+        MealTab(active: meal),
+        const ProfileTab(),
+        CoachTab(active: _index == _coach),
+        const GameTab(),
+        WorkoutTab(onOpenMeals: () => _go(_meal)),
+      ]),
+      bottomNavigationBar: typing ? null : _NavBar(
         index: _index,
-        onTap: (i) => setState(() => _index = i),
+        onTap: _go,
       ),
     );
   }
@@ -63,8 +89,8 @@ class _NavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Container(
-      decoration: const BoxDecoration(
-        color: MFColors.paper,
+      decoration: BoxDecoration(
+        color: MFColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       padding: EdgeInsets.fromLTRB(6, 8, 6, bottom + 8),
@@ -73,7 +99,7 @@ class _NavBar extends StatelessWidget {
         children: [
           for (var i = 0; i < _tabs.length; i++)
             Expanded(
-              child: i == 2
+              child: i == 3
                   ? _CenterItem(tab: _tabs[i], selected: index == i, onTap: () => onTap(i))
                   : _Item(tab: _tabs[i], selected: index == i, onTap: () => onTap(i)),
             ),
@@ -90,7 +116,7 @@ class _Item extends StatelessWidget {
   const _Item({required this.tab, required this.selected, required this.onTap});
   @override
   Widget build(BuildContext context) {
-    final color = selected ? MFColors.blaze : MFColors.inkSoft;
+    final color = selected ? MFColors.text : MFColors.textSoft;
     return Semantics(
       button: true,
       selected: selected,
@@ -102,26 +128,35 @@ class _Item extends StatelessWidget {
           height: 58,
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Stack(clipBehavior: Clip.none, children: [
-              Icon(selected ? tab.activeIcon : tab.icon, color: color, size: 26),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+                decoration: BoxDecoration(
+                    color: selected ? MFColors.accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(14)),
+                child: Icon(selected ? tab.activeIcon : tab.icon,
+                    color: selected ? MFColors.onAccent : color, size: 24),
+              ),
               if (tab.locked)
-                const Positioned(
-                  right: -7,
+                Positioned(
+                  right: 0,
                   top: -4,
                   child: CircleAvatar(
                     radius: 7,
-                    backgroundColor: MFColors.cream,
-                    child: Icon(Icons.lock_rounded, size: 9, color: MFColors.inkSoft),
+                    backgroundColor: MFColors.bg,
+                    child: Icon(Icons.lock_rounded, size: 9, color: MFColors.textSoft),
                   ),
                 ),
             ]),
             const SizedBox(height: 4),
-            Text(tab.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 11,
-                    color: color,
-                    fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(tab.label,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: color,
+                      fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+            ),
           ]),
         ),
       ),
@@ -148,17 +183,19 @@ class _CenterItem extends StatelessWidget {
             width: 60,
             height: 60,
             decoration: BoxDecoration(
-              color: selected ? MFColors.blaze : MFColors.ink,
+              color: MFColors.accent,
               shape: BoxShape.circle,
-              border: Border.all(color: MFColors.cream, width: 4),
+              border: Border.all(color: selected ? MFColors.text : MFColors.bg, width: selected ? 3 : 4),
             ),
-            child: Icon(tab.activeIcon, color: MFColors.paper, size: 28),
+            child: StoreScope.of(context).photo == null
+                ? Icon(tab.activeIcon, color: MFColors.onAccent, size: 28)
+                : const Avatar(size: 54),
           ),
           const SizedBox(height: 2),
           Text(tab.label,
               style: TextStyle(
                   fontSize: 11,
-                  color: selected ? MFColors.blaze : MFColors.inkSoft,
+                  color: selected ? MFColors.text : MFColors.textSoft,
                   fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
         ]),
       ),

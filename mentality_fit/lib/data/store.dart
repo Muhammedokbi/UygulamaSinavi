@@ -1,12 +1,16 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'auth.dart';
+import '../theme.dart' show MFColors;
+import 'accounts.dart';
 import 'coach.dart';
-export 'auth.dart' show AuthUser;
+import 'movement_guides.dart';
+import 'sohbet.dart';
+import 'topluluk.dart';
 export 'coach.dart' show BodyProfile;
 
 /// Basit JSON anahtar-değer kaydı; dosya Android'in uygulama klasöründe durur.
@@ -29,18 +33,27 @@ class _Prefs {
     }
   }
 
+  Directory? get dir => _file?.parent;
+
+  Object? operator [](String k) => _data[k];
   bool? getBool(String k) => _data[k] as bool?;
   String? getString(String k) => _data[k] as String?;
-  Future<void> setBool(String k, bool v) => _set(k, v);
-  Future<void> setString(String k, String v) => _set(k, v);
-  Future<void> remove(String k) async {
-    _data.remove(k);
-    await _file?.writeAsString(jsonEncode(_data));
+
+  /// Verilen anahtarları birlikte yazar; null değer anahtarı siler.
+  Future<void> put(Map<String, Object?> values) {
+    values.forEach((k, v) => v == null ? _data.remove(k) : _data[k] = v);
+    final text = jsonEncode(_data);
+    // Yazmalar sıraya girer; yarım kalan yazma eski dosyayı bozmaz.
+    return _pending = _pending.then((_) async {
+      final f = _file;
+      if (f == null) return;
+      final tmp = File('${f.path}.tmp');
+      await tmp.writeAsString(text, flush: true);
+      await tmp.rename(f.path);
+    }).catchError((Object e) => debugPrint('Kayıt yazılamadı: $e'));
   }
-  Future<void> _set(String k, Object v) async {
-    _data[k] = v;
-    await _file?.writeAsString(jsonEncode(_data));
-  }
+
+  Future<void> _pending = Future.value();
 }
 
 class Exercise {
@@ -53,18 +66,63 @@ class Exercise {
   final bool bodyweight;
   final bool home; // ekipmansız, evde yapılabilir
   final bool timed; // tekrar yerine saniye
+  final String? _pattern; // figür ve kamera kalıbı
+  final String? gear; // 'b' halter, 'd' dambıl, '' yok; null: figürün kendi ekipmanı
+  final String equipment;
+  final String level;
   const Exercise(this.id, this.name, this.muscle, this.icon,
       {required this.steps,
       required this.tip,
       this.bodyweight = false,
       this.home = false,
-      this.timed = false});
+      this.timed = false,
+      this._pattern,
+      this.gear,
+      this.equipment = '',
+      this.level = ''});
+
+  String get pattern => _pattern ?? id;
+
+  /// Kalıbın Türkçe adı, ör. "Yana açış".
+  String get kind =>
+      movementGuides[pattern]?.title ??
+      _basics.where((e) => e.id == pattern).firstOrNull?.name ??
+      '';
+
+  factory Exercise.fromCatalog(Map<String, dynamic> j) {
+    final p = j['p'] as String;
+    final guide = movementGuides[p];
+    final basic = _basics.where((e) => e.id == p).firstOrNull;
+    return Exercise(j['id'] as String, j['n'] as String, j['m'] as String, Icons.fitness_center,
+        steps: guide?.steps ?? basic!.steps,
+        tip: guide?.tip ?? basic!.tip,
+        bodyweight: j['b'] == 1,
+        home: j['h'] == 1,
+        timed: j['t'] == 1,
+        pattern: p,
+        gear: j['g'] as String,
+        equipment: j['e'] as String,
+        level: j['l'] as String);
+  }
 }
+
+/// Büyük hareket listesini (assets/egzersiz) kataloğa ekler.
+Future<void> loadExerciseCatalog() async {
+  if (exerciseCatalog.length > _basics.length) return;
+  final raw = jsonDecode(await rootBundle.loadString('assets/egzersiz/hareketler.json')) as List;
+  exerciseCatalog.addAll(raw.map((e) => Exercise.fromCatalog(e as Map<String, dynamic>)));
+  _byId = {for (final e in exerciseCatalog) e.id: e};
+}
+
+/// Kataloğun kas grupları, listedeki sırayla.
+List<String> musclesOf(List<Exercise> l) => {for (final e in l) e.muscle}.toList();
 
 List<Exercise> get homeExercises => exerciseCatalog.where((e) => e.home).toList();
 List<Exercise> get gymExercises => exerciseCatalog.where((e) => !e.home).toList();
 
-const exerciseCatalog = <Exercise>[
+final exerciseCatalog = <Exercise>[..._basics];
+
+const _basics = <Exercise>[
   Exercise('ohp', 'Omuz Press', 'Omuz', Icons.sports_martial_arts, steps: [
     'Barı köprücük kemiğinin hemen üstünde, avuçlar omuz genişliğinde tut.',
     'Karnını sık, kalçanı kilitle ve barı düz bir çizgide yukarı it.',
@@ -157,8 +215,8 @@ const exerciseCatalog = <Exercise>[
   ], tip: 'Hızdan önce düzgün form gelir.', bodyweight: true, home: true, timed: true),
 ];
 
-Exercise exerciseById(String id) =>
-    exerciseCatalog.firstWhere((e) => e.id == id, orElse: () => exerciseCatalog.first);
+var _byId = {for (final e in _basics) e.id: e};
+Exercise exerciseById(String id) => _byId[id] ?? _basics.first;
 
 class WorkoutSet {
   final String exerciseId;
@@ -180,34 +238,115 @@ class UserProfile {
   UserProfile({this.name = 'Sporcu', this.goal = 'Kas kazanmak'});
 }
 
-/// Uygulamanın tek durum deposu: profil, antrenman setleri, seri ve XP.
+/// Güne eklenen yemek (Yemek bölümünden gelir).
+class MealEntry {
+  final String name;
+  final int kcal;
+  final int protein;
+  final DateTime at;
+  const MealEntry(this.name, this.kcal, this.protein, this.at);
+  Map<String, dynamic> toJson() =>
+      {'n': name, 'k': kcal, 'p': protein, 't': at.millisecondsSinceEpoch};
+  factory MealEntry.fromJson(Map<String, dynamic> j) => MealEntry(j['n'] as String, j['k'] as int,
+      j['p'] as int, DateTime.fromMillisecondsSinceEpoch(j['t'] as int));
+}
+
+class WeightEntry {
+  final double kg;
+  final DateTime at;
+  const WeightEntry(this.kg, this.at);
+  Map<String, dynamic> toJson() => {'k': kg, 't': at.millisecondsSinceEpoch};
+  factory WeightEntry.fromJson(Map<String, dynamic> j) => WeightEntry(
+      (j['k'] as num).toDouble(), DateTime.fromMillisecondsSinceEpoch(j['t'] as int));
+}
+
+/// Uygulamanın tek durum deposu: hesap, profil, setler, su, yemek ve kilo.
+/// Her şey cihazda saklanır. Hesapların kayıtları birbirinden ayrıdır.
 class AppStore extends ChangeNotifier {
   static const xpPerSet = 10;
+  static const xpPerMeal = 5;
   static const dailyGoalSets = 5;
+  static const glassMl = 250;
+  static const _guest = 'misafir';
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu'];
 
-  late _Prefs _prefs;
+  _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
+
+  /// Öğreticisi gösterilmiş bölümler.
+  Set<String> seenGuides = {};
   UserProfile profile = UserProfile();
   final List<WorkoutSet> sets = [];
+  final List<MealEntry> meals = [];
+  final List<WeightEntry> weights = [];
 
-  /// Giriş yapan kullanıcı. null ise misafir: setler sadece bu oturumda kalır.
-  AuthUser? user;
-  bool signingIn = false;
-  bool _askedToSignIn = false;
+  /// Profil fotoğrafı (küçültülmüş JPEG); yoksa null.
+  Uint8List? photo;
 
-  bool get isGuest => user == null;
+  /// Medya bölümündeki paylaşımlar, eskiden yeniye.
+  final List<Post> posts = [];
 
-  /// "Sizi biraz tanıyalım" bilgileri (boy, kilo...). Cihazda saklanır.
+  /// Sıralamada görünmeye onay verildiyse seçilen ülkenin kodu, yoksa null.
+  /// Onay yalnızca bu telefondaki liste içindir; liste internete açılırsa yeniden sorulmalı.
+  String? listCountry;
+
+  /// Koçla sohbet, eskiden yeniye.
+  final List<KocMesaji> chat = [];
+
+  /// Kullanıcının koça kendisi hakkında söyledikleri; her satır ayrı bilgi.
+  String coachNote = '';
+
+  /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafları.
+  List<Uint8List> draftPhotos = [];
+
+  /// Gün (yyyy-aa-gg) başına bardak sayısı.
+  final Map<String, int> water = {};
+  bool waterReminder = false;
+
+  List<LocalAccount> _accounts = [];
+  String? _session; // hesap kimliği, 'misafir' ya da null (giriş yapılmadı)
+
+  bool get signedIn => _session != null;
+  bool get isGuest => _session == _guest;
+  bool get hasAccounts => _accounts.isNotEmpty;
+  LocalAccount? get account => _accounts.where((a) => a.id == _session).firstOrNull;
+
+  /// Yemek bölümünün hesaba özel kayıtları için ek; misafirde boş.
+  String get ownerId => account?.id ?? '';
+
+  // Misafir kayıtları eski sürümün anahtarlarını kullanır, böylece veri kaybolmaz.
+  String _k(String k, [String? session]) {
+    final s = session ?? _session;
+    return s == null || s == _guest ? k : '$s.$k';
+  }
+
+  /// "Sizi biraz tanıyalım" bilgileri (boy, kilo...).
   BodyProfile? body;
 
   Future<void> saveBody(BodyProfile b) async {
+    final changed = body?.weightKg != b.weightKg || weights.isEmpty;
     body = b;
     profile = UserProfile(name: b.name, goal: b.goal);
-    await _prefs.setString('body', jsonEncode(b.toJson()));
-    await _prefs.setString('name', b.name);
-    await _prefs.setString('goal', b.goal);
+    if (changed) _logWeight(b.weightKg);
+    await _prefs.put({
+      _k('body'): jsonEncode(b.toJson()),
+      _k('name'): b.name,
+      _k('goal'): b.goal,
+      _k('weights'): _encode(weights.map((e) => e.toJson())),
+    });
     notifyListeners();
   }
+
+  void _logWeight(double kg) {
+    final now = DateTime.now();
+    weights.removeWhere((w) => _day(w.at) == _day(now) && weights.length > 1);
+    weights.add(WeightEntry(kg, now));
+  }
+
+  Future<void> addWeight(double kg) => saveBody(body!.withWeight(kg));
+
+  /// İlk kayıttan bu yana değişim; eksi değer verilen kilodur.
+  double get weightChange => weights.length < 2 ? 0 : weights.last.kg - weights.first.kg;
 
   /// Dün çalışılan bölgeler (koç bugün bunları dinlendirir).
   Set<String> get yesterdayMuscles {
@@ -218,36 +357,299 @@ class AppStore extends ChangeNotifier {
         .toSet();
   }
 
-  /// Misafir ilk setini girdiğinde bir kez "Google ile giriş yap" sorulur.
-  bool get shouldAskToSignIn => isGuest && !_askedToSignIn;
-  void markAskedToSignIn() => _askedToSignIn = true;
-
   Future<void> load() async {
     _prefs = await _Prefs.open();
     onboarded = _prefs.getBool('onboarded') ?? false;
+    MFColors.dark = _prefs.getBool('dark') ?? false;
+    seenGuides = {...?(_prefs['ogretici'] as List?)?.cast<String>()};
+    final raw = _prefs.getString('accounts');
+    if (raw != null) {
+      _accounts = (jsonDecode(raw) as List)
+          .map((e) => LocalAccount.fromJson(e as Map<String, dynamic>))
+          .toList();
+    }
+    final s = _prefs.getString('session');
+    _session = s == _guest || _accounts.any((a) => a.id == s) ? s : null;
+    _loadUser();
+    await pullWater();
+  }
+
+  void _loadUser() {
+    List<T> list<T>(String key, T Function(Map<String, dynamic>) f) {
+      final raw = _prefs.getString(_k(key));
+      if (raw == null || !signedIn) return [];
+      return (jsonDecode(raw) as List).map((e) => f(e as Map<String, dynamic>)).toList();
+    }
+
     profile = UserProfile(
-      name: _prefs.getString('name') ?? 'Sporcu',
-      goal: _prefs.getString('goal') ?? 'Kas kazanmak',
+      name: _prefs.getString(_k('name')) ?? 'Sporcu',
+      goal: _prefs.getString(_k('goal')) ?? 'Kas kazanmak',
     );
-    final b = _prefs.getString('body');
-    if (b != null) body = BodyProfile.fromJson(jsonDecode(b) as Map<String, dynamic>);
-    final u = _prefs.getString('user');
-    if (u != null) {
-      user = AuthUser.fromJson(jsonDecode(u) as Map<String, dynamic>);
-      final raw = _prefs.getString('sets');
-      if (raw != null) {
-        sets.addAll((jsonDecode(raw) as List)
-            .map((e) => WorkoutSet.fromJson(e as Map<String, dynamic>)));
+    final b = signedIn ? _prefs.getString(_k('body')) : null;
+    body = b == null ? null : BodyProfile.fromJson(jsonDecode(b) as Map<String, dynamic>);
+    sets
+      ..clear()
+      ..addAll(list('sets', WorkoutSet.fromJson));
+    meals
+      ..clear()
+      ..addAll(list('meals', MealEntry.fromJson));
+    weights
+      ..clear()
+      ..addAll(list('weights', WeightEntry.fromJson));
+    if (weights.isEmpty && body != null) weights.add(WeightEntry(body!.weightKg, DateTime.now()));
+    final w = signedIn ? _prefs.getString(_k('water')) : null;
+    water
+      ..clear()
+      ..addAll(w == null ? {} : Map<String, int>.from(jsonDecode(w) as Map));
+    posts
+      ..clear()
+      ..addAll(list('posts', Post.fromJson));
+    listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
+    chat
+      ..clear()
+      ..addAll(list('sohbet', KocMesaji.fromJson));
+    coachNote = (signedIn ? _prefs.getString(_k('kocNotu')) : null) ?? '';
+    draftPhotos = [];
+    photo = null;
+    unawaited(_loadPhoto());
+    waterReminder = signedIn && (_prefs.getBool('waterReminder') ?? false);
+  }
+
+  Future<void> _loadPhoto() async {
+    final name = signedIn ? _prefs.getString(_k('photo')) : null;
+    final dir = _prefs.dir;
+    if (name == null || dir == null) return;
+    try {
+      final bytes = await File('${dir.path}/$name').readAsBytes();
+      // Okunurken hesap ya da fotoğraf değişmiş olabilir.
+      if (_prefs.getString(_k('photo')) != name) return;
+      photo = bytes;
+      notifyListeners();
+    } on FileSystemException catch (e) {
+      debugPrint('Profil fotoğrafı okunamadı: $e');
+    }
+  }
+
+  /// Fotoğrafı uygulamanın kendi klasörüne koyar; null fotoğrafı kaldırır.
+  Future<void> setPhoto(Uint8List? bytes) async {
+    final dir = _prefs.dir, old = _prefs.getString(_k('photo'));
+    String? name;
+    if (bytes != null && dir != null) {
+      name = 'profil_${DateTime.now().microsecondsSinceEpoch}.jpg';
+      await File('${dir.path}/$name').writeAsBytes(bytes, flush: true);
+    }
+    photo = bytes;
+    await _prefs.put({_k('photo'): name});
+    notifyListeners();
+    if (dir != null && old != null) {
+      try {
+        await File('${dir.path}/$old').delete();
+      } on FileSystemException {
+        // zaten silinmiş
       }
     }
   }
 
-  /// Her değişiklikte ana ekran widget'ını da güncelle.
+  /// Açılan fotoğraf seçicinin neresi için olduğu ('profil' ya da 'medya').
+  bool get pickingForMedia => _prefs.getString('fotoYeri') == 'medya';
+  Future<void> markPicking({required bool media}) =>
+      _prefs.put({'fotoYeri': media ? 'medya' : 'profil'});
+
+  // ---------------- Medya ve Liste ----------------
+
+  Future<void> setListCountry(String? code) async {
+    listCountry = code;
+    await _prefs.put({_k('liste'): code});
+    notifyListeners();
+  }
+
+  /// Paylaşımın fotoğrafları; dosya sistemi yoksa boş (bkz. [Post.bytes]).
+  List<File> postFiles(Post p) {
+    final dir = _prefs.dir;
+    return dir == null ? const [] : [for (final f in p.files) File('${dir.path}/$f')];
+  }
+
+  Future<List<Uint8List>> postBytes(Post p) async =>
+      [...p.bytes, for (final f in postFiles(p)) await f.readAsBytes()];
+
+  Future<Post> addPost(
+      {String text = '',
+      List<Uint8List> photos = const [],
+      List<(String, String)> stats = const [],
+      List<String> dates = const [],
+      String tag = '',
+      String credit = ''}) async {
+    final now = DateTime.now();
+    final dir = _prefs.dir;
+    final files = <String>[];
+    if (dir != null) {
+      try {
+        for (final (i, bytes) in photos.indexed) {
+          files.add('medya_${now.microsecondsSinceEpoch}_$i.jpg');
+          await File('${dir.path}/${files.last}').writeAsBytes(bytes, flush: true);
+        }
+      } catch (_) {
+        await _deleteFiles(dir, files); // yer bittiyse yarım dosya bırakma
+        rethrow;
+      }
+    }
+    final post = Post(
+        at: now,
+        text: text.trim(),
+        files: files,
+        bytes: dir == null ? photos : const [],
+        stats: stats,
+        dates: dates,
+        tag: tag,
+        credit: credit);
+    posts.add(post);
+    draftPhotos = [];
+    await _savePosts();
+    return post;
+  }
+
+  Future<void> editPost(Post p,
+      {required String text, required List<(String, String)> stats}) async {
+    final i = posts.indexOf(p);
+    if (i < 0) return;
+    posts[i] = p.edited(text: text.trim(), stats: stats);
+    await _savePosts();
+  }
+
+  Future<void> removePost(Post p) async {
+    posts.remove(p);
+    await _savePosts();
+    final dir = _prefs.dir;
+    if (dir != null) await _deleteFiles(dir, p.files);
+  }
+
+  static Future<void> _deleteFiles(Directory dir, List<String> names) async {
+    for (final n in names) {
+      try {
+        await File('${dir.path}/$n').delete();
+      } on FileSystemException {
+        // zaten yok
+      }
+    }
+  }
+
+  void setDraftPhotos(List<Uint8List> photos) {
+    draftPhotos = photos;
+    notifyListeners();
+  }
+
+  /// O gün bilinen kilo: o güne kadarki son kayıt, yoksa ilk kayıt.
+  double? weightOn(DateTime d) {
+    if (weights.isEmpty) return null;
+    final day = _day(d);
+    return (weights.where((w) => !_day(w.at).isAfter(day)).lastOrNull ?? weights.first).kg;
+  }
+
+  Future<void> _savePosts() async {
+    await _prefs.put({_k('posts'): _encode(posts.map((e) => e.toJson()))});
+    notifyListeners();
+  }
+
+  // ---------------- Koç ----------------
+
+  static const _maxChat = 60;
+
+  Future<void> addChat(KocMesaji m) async {
+    chat.add(m);
+    if (chat.length > _maxChat) chat.removeRange(0, chat.length - _maxChat);
+    notifyListeners();
+    await _prefs.put({_k('sohbet'): _encode(chat.map((e) => e.toJson()))});
+  }
+
+  Future<void> clearChat() async {
+    chat.clear();
+    notifyListeners();
+    await _prefs.put({_k('sohbet'): null});
+  }
+
+  Future<void> setCoachNote(String text) async {
+    coachNote = text.trim();
+    notifyListeners();
+    await _prefs.put({_k('kocNotu'): coachNote.isEmpty ? null : coachNote});
+  }
+
+  // ---------------- Tema ----------------
+
+  Future<void> setDark(bool on) async {
+    if (MFColors.dark == on) return;
+    MFColors.dark = on;
+    await _prefs.put({'dark': on});
+    notifyListeners();
+    // Renkler InheritedWidget'tan gelmiyor, açık olan bütün ekranlar yeniden çizilir.
+    void redraw(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(redraw);
+    }
+
+    WidgetsBinding.instance.rootElement?.visitChildren(redraw);
+  }
+
+  // ---------------- Hesap ----------------
+
+  /// Hata varsa Türkçe açıklama döner, yoksa null.
+  /// [onCarry]: misafir kayıtları hesaba taşınırken, ekran yenilenmeden önce çalışır.
+  Future<String?> register(String username, String password,
+      {Future<void> Function(String accountId)? onCarry}) async {
+    final u = username.trim();
+    if (u.length < 3) return 'Kullanıcı adı en az 3 harf olsun.';
+    if (password.length < 6) return 'Şifre en az 6 karakter olsun.';
+    if (_find(u) != null) return 'Bu kullanıcı adı bu cihazda zaten var.';
+    final a = LocalAccount.create(u, password);
+    final carry = isGuest || (!signedIn && _accounts.isEmpty);
+    _accounts = [..._accounts, a];
+    _session = a.id;
+    await _prefs.put({
+      'accounts': jsonEncode(_accounts.map((e) => e.toJson()).toList()),
+      'session': a.id,
+      'user': null, // eski sürümün deneme girişi
+      // Misafirken girilenler yeni hesaba taşınır.
+      if (carry)
+        for (final k in _perUser) ...{_k(k): _prefs[k], k: null},
+    });
+    if (carry) await onCarry?.call(a.id);
+    _loadUser();
+    notifyListeners();
+    return null;
+  }
+
+  Future<String?> signIn(String username, String password) async {
+    final a = _find(username.trim());
+    if (a == null || !a.accepts(password)) return 'Kullanıcı adı ya da şifre yanlış.';
+    await _open(a.id);
+    return null;
+  }
+
+  Future<void> continueAsGuest() => _open(_guest);
+
+  /// Çıkışta kayıtlar silinmez, hesaba yeniden girince geri gelir.
+  Future<void> signOut() => _open(null);
+
+  Future<void> _open(String? session) async {
+    _session = session;
+    await _prefs.put({'session': session});
+    _loadUser();
+    notifyListeners();
+  }
+
+  LocalAccount? _find(String username) => _accounts
+      .where((a) => a.username.toLowerCase() == username.toLowerCase())
+      .firstOrNull;
+
+  // ---------------- Widget ve hatırlatma ----------------
+
+  /// Her değişiklikte ana ekran widget'larını da güncelle.
   @override
   void notifyListeners() {
     super.notifyListeners();
     pushWidget();
   }
+
+  static const _widget = MethodChannel('mentality_fit/widget');
 
   static int _epochDay(DateTime d) =>
       DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000;
@@ -257,7 +659,8 @@ class AppStore extends ChangeNotifier {
       final last = sets.isEmpty
           ? -1 << 40
           : _epochDay(sets.map((s) => s.at).reduce((a, b) => a.isAfter(b) ? a : b));
-      await const MethodChannel('mentality_fit/widget').invokeMethod('update', {
+      final now = DateTime.now();
+      await _widget.invokeMethod('update', {
         'streak': streak,
         'lastWorkoutDay': last,
         'todaySets': todaySets.length,
@@ -265,51 +668,110 @@ class AppStore extends ChangeNotifier {
         'level': level,
         'xp': xp,
         'name': profile.name == 'Sporcu' ? '' : profile.name.split(' ').first,
+        'signedIn': signedIn,
+        'dark': MFColors.dark,
+        'water': waterToday,
+        'waterGoal': waterGoal,
+        'weekDays': weekWorkouts,
+        'weekStart': _epochDay(now) - (now.weekday - 1),
+        'kg': weights.isEmpty ? 0.0 : weights.last.kg,
+        'kgChange': weightChange,
+        'kcal': kcalToday,
+        'kcalGoal': targets?.calories ?? 0,
+        'protein': proteinToday,
+        'proteinGoal': targets?.proteinGrams ?? 0,
       });
     } catch (_) {
       // widget yoksa (ör. testler) sessizce geç
     }
   }
 
-  Future<bool> signInWithGoogle() async {
-    signingIn = true;
-    notifyListeners();
+  /// Uygulama kapalıyken widget'tan ya da bildirimden eklenen bardakları alır.
+  Future<void> pullWater() async {
+    if (!signedIn) return;
     try {
-      final u = await authService.signInWithGoogle(suggestedName: profile.name);
-      if (u == null) return false;
-      user = u;
-      await _prefs.setString('user', jsonEncode(u.toJson()));
-      await _save(); // misafirken girilen setler de kaydedilir
-      return true;
-    } finally {
-      signingIn = false;
+      final m = await _widget.invokeMapMethod<String, int>('takeWater');
+      if (m == null || m.isEmpty) return;
+      m.forEach((day, n) => water[day] = (water[day] ?? 0) + n);
+      await _saveWater();
       notifyListeners();
-    }
+    } catch (_) {}
   }
 
-  Future<void> signOut() async {
-    await authService.signOut();
-    user = null;
-    _askedToSignIn = false;
-    sets.clear();
-    await _prefs.remove('user');
-    await _prefs.remove('sets');
+  void refresh() => notifyListeners();
+
+  /// false: bildirim izni verilmedi.
+  Future<bool> setWaterReminder(bool on) async {
+    var ok = false;
+    try {
+      ok = await _widget.invokeMethod<bool>('reminder', on) ?? false;
+    } catch (_) {}
+    waterReminder = on && ok;
+    await _prefs.put({'waterReminder': waterReminder});
+    notifyListeners();
+    return ok || !on;
+  }
+
+  // ---------------- Su, yemek, set ----------------
+
+  static String dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  DailyTargets? get targets => body == null ? null : DailyTargets.of(body!);
+  int get waterToday => water[dayKey(DateTime.now())] ?? 0;
+  int get waterGoal =>
+      targets == null ? 8 : (targets!.waterLiters * 1000 / glassMl).round().clamp(4, 20);
+
+  Future<void> addWater(int glasses) async {
+    final k = dayKey(DateTime.now());
+    water[k] = ((water[k] ?? 0) + glasses).clamp(0, 40);
+    await _saveWater();
     notifyListeners();
   }
 
-  Future<void> completeOnboarding(String name, String goal) async {
-    profile = UserProfile(name: name.trim().isEmpty ? 'Sporcu' : name.trim(), goal: goal);
+  Future<void> _saveWater() => _prefs.put({_k('water'): jsonEncode(water)});
+
+  List<MealEntry> get todayMeals {
+    final t = _day(DateTime.now());
+    return meals.where((m) => _day(m.at) == t).toList();
+  }
+
+  int get kcalToday => todayMeals.fold(0, (s, m) => s + m.kcal);
+  int get proteinToday => todayMeals.fold(0, (s, m) => s + m.protein);
+
+  Future<void> addMeal(MealEntry m) async {
+    meals.add(m);
+    await _saveMeals();
+  }
+
+  Future<void> removeMeal(MealEntry m) async {
+    meals.remove(m);
+    await _saveMeals();
+  }
+
+  Future<void> _saveMeals() async {
+    await _prefs.put({_k('meals'): _encode(meals.map((e) => e.toJson()))});
+    notifyListeners();
+  }
+
+  static String _encode(Iterable<Map<String, dynamic>> l) => jsonEncode(l.toList());
+
+  Future<void> completeOnboarding() async {
     onboarded = true;
-    await _prefs.setBool('onboarded', true);
-    await _prefs.setString('name', profile.name);
-    await _prefs.setString('goal', profile.goal);
+    await _prefs.put({'onboarded': true});
     notifyListeners();
   }
 
   Future<void> resetOnboarding() async {
     onboarded = false;
-    await _prefs.setBool('onboarded', false);
+    seenGuides = {};
+    await _prefs.put({'onboarded': false, 'ogretici': null});
     notifyListeners();
+  }
+
+  Future<void> markGuideSeen(String section) {
+    seenGuides.add(section);
+    return _prefs.put({'ogretici': seenGuides.toList()});
   }
 
   Future<void> addSet(WorkoutSet s) async {
@@ -324,10 +786,7 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _save() async {
-    if (isGuest) return; // misafir verisi kalıcı değil
-    await _prefs.setString('sets', jsonEncode(sets.map((e) => e.toJson()).toList()));
-  }
+  Future<void> _save() => _prefs.put({_k('sets'): _encode(sets.map((e) => e.toJson()))});
 
   List<WorkoutSet> setsFor(String exerciseId) =>
       sets.where((s) => s.exerciseId == exerciseId).toList().reversed.toList();
@@ -339,7 +798,7 @@ class AppStore extends ChangeNotifier {
     return sets.where((s) => _day(s.at) == t).toList().reversed.toList();
   }
 
-  int get xp => sets.length * xpPerSet;
+  int get xp => sets.length * xpPerSet + meals.length * xpPerMeal;
   int get level => xp ~/ 100 + 1;
   double get levelProgress => (xp % 100) / 100;
   double get dailyProgress => (todaySets.length / dailyGoalSets).clamp(0, 1).toDouble();
@@ -357,11 +816,30 @@ class AppStore extends ChangeNotifier {
     return count;
   }
 
+  /// Arka arkaya günlük su hedefinin tutulduğu gün sayısı (bugün veya dünden geriye).
+  int get waterStreak {
+    bool full(DateTime d) => (water[dayKey(d)] ?? 0) >= waterGoal;
+    final now = DateTime.now();
+    var back = full(now) ? 0 : 1, count = 0;
+    while (full(DateTime(now.year, now.month, now.day - back))) {
+      count++;
+      back++;
+    }
+    return count;
+  }
+
   /// Son 7 günden hangilerinde antrenman yapıldı (eskiden yeniye).
   List<bool> get last7Days {
     final days = sets.map((s) => _day(s.at)).toSet();
     final today = _day(DateTime.now());
     return List.generate(7, (i) => days.contains(today.subtract(Duration(days: 6 - i))));
+  }
+
+  /// Bu hafta (pazartesiden bugüne) antrenman yapılan gün sayısı.
+  int get weekWorkouts {
+    final now = _day(DateTime.now());
+    final start = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+    return sets.map((s) => _day(s.at)).where((d) => !d.isBefore(start)).toSet().length;
   }
 
   double bestWeight(String exerciseId) => sets

@@ -29,13 +29,17 @@ android {
         versionName = flutter.versionName
     }
 
+    // Vücut takip modeli APK içinden doğrudan okunur.
+    androidResources {
+        noCompress += "task"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
-            // R8 küçültmesi ML Kit'in kullandığı WorkManager/Room sınıflarını siliyor
-            // ve uygulama açılışta çöküyordu; demo için kapalı.
+            // R8 küçültmesi kapalı: MediaPipe sınıflarına native taraftan adıyla ulaşılıyor.
             isMinifyEnabled = false
             isShrinkResources = false
         }
@@ -46,6 +50,11 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    // 1.0.0: Android 7 destekleyen son sürümlerden; 1.4 ve sonrası Android 9 istiyor.
+    implementation("com.google.mediapipe:tasks-vision:1.0.0")
 }
 
 flutter {

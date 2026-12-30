@@ -6,7 +6,7 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
-import 'exercise_screen.dart';
+import 'mode_sheet.dart';
 import 'onboarding.dart' show goals;
 
 /// "Sizi biraz tanıyalım" formu: isim, boy, kilo, yaş, cinsiyet, yer, hedef.
@@ -87,12 +87,12 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
                 selected: value == o,
                 onSelected: (_) => onPick(o),
                 showCheckmark: false,
-                selectedColor: MFColors.blaze,
-                backgroundColor: MFColors.paper,
+                selectedColor: MFColors.accent,
+                backgroundColor: MFColors.surface,
                 side: BorderSide.none,
                 labelStyle: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: value == o ? MFColors.paper : MFColors.ink),
+                    color: value == o ? MFColors.onAccent : MFColors.text),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
           ],
@@ -107,13 +107,13 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
           if (widget.onCancel != null)
             TextButton(
                 onPressed: widget.onCancel,
-                style: TextButton.styleFrom(foregroundColor: MFColors.inkSoft),
+                style: TextButton.styleFrom(foregroundColor: MFColors.textSoft),
                 child: const Text('Vazgeç', style: TextStyle(fontWeight: FontWeight.w800))),
         ]),
         const SizedBox(height: 14),
-        const Text('Sizi biraz tanıyalım', style: MFText.display),
+        Text('Sizi biraz tanıyalım', style: MFText.display),
         const SizedBox(height: 10),
-        const Text(
+        Text(
             'Boyuna, kilona ve hedefine bakıp her gün sana ne yapman gerektiğini önereceğim.',
             style: MFText.muted),
         const SizedBox(height: 24),
@@ -157,27 +157,27 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
           ),
         ]),
         const SizedBox(height: 22),
-        const Text('Cinsiyet', style: MFText.heading),
+        Text('Cinsiyet', style: MFText.heading),
         const SizedBox(height: 4),
-        const Text('Kalori hesabını daha doğru yapmak için.', style: MFText.small),
+        Text('Kalori hesabını daha doğru yapmak için.', style: MFText.small),
         const SizedBox(height: 10),
         chips(const ['Kadın', 'Erkek', 'Belirtmek istemiyorum'], _sex, (v) => setState(() => _sex = v)),
         const SizedBox(height: 22),
-        const Text('Nerede çalışıyorsun?', style: MFText.heading),
+        Text('Nerede çalışıyorsun?', style: MFText.heading),
         const SizedBox(height: 10),
         chips(const ['Evde', 'Salonda'], _home ? 'Evde' : 'Salonda',
             (v) => setState(() => _home = v == 'Evde')),
         const SizedBox(height: 22),
-        const Text('Hedefin', style: MFText.heading),
+        Text('Hedefin', style: MFText.heading),
         const SizedBox(height: 10),
         chips(goals, _goal, (v) => setState(() => _goal = v)),
         const SizedBox(height: 28),
         FilledButton(
           onPressed: _saving ? null : _submit,
-          child: Text(_saving ? 'Kaydediliyor…' : 'Önerilerimi göster'),
+          child: Text(_saving ? 'Kaydediliyor…' : 'Kaydet ve devam et'),
         ),
         const SizedBox(height: 10),
-        const Text('Bilgilerin sadece bu cihazda saklanır.',
+        Text('Bilgilerin sadece bu cihazda saklanır.',
             textAlign: TextAlign.center, style: MFText.small),
       ]),
     );
@@ -197,31 +197,31 @@ class CoachPlanView extends StatelessWidget {
       builder: (context, snap) {
         final plan = snap.data;
         if (plan == null) {
-          return const MFCard(
+          return MFCard(
               child: SizedBox(
                   height: 120,
-                  child: Center(child: CircularProgressIndicator(color: MFColors.blaze))));
+                  child: Center(child: CircularProgressIndicator(color: MFColors.bright))));
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Container(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
             decoration: BoxDecoration(
-                color: MFColors.blaze, borderRadius: BorderRadius.circular(26)),
+                color: MFColors.accent, borderRadius: BorderRadius.circular(26)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Icon(Icons.auto_awesome_rounded, color: MFColors.cream, size: 18),
+                const Icon(Icons.auto_awesome_rounded, color: MFColors.onAccent, size: 18),
                 const SizedBox(width: 6),
                 Text('Bugün için önerim',
                     style: TextStyle(
-                        color: MFColors.paper.withValues(alpha: .85),
+                        color: MFColors.onAccent.withValues(alpha: .85),
                         fontWeight: FontWeight.w700)),
               ]),
               const SizedBox(height: 8),
               Text(plan.headline,
-                  style: MFText.title.copyWith(color: MFColors.paper)),
+                  style: MFText.title.copyWith(color: MFColors.onAccent)),
               const SizedBox(height: 8),
               Text(plan.reason,
-                  style: const TextStyle(color: MFColors.paper, height: 1.4, fontSize: 14)),
+                  style: const TextStyle(color: MFColors.onAccent, height: 1.4, fontSize: 14)),
               const SizedBox(height: 18),
               Row(children: [
                 _Metric('${plan.calories}', 'kcal'),
@@ -232,13 +232,13 @@ class CoachPlanView extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 14),
-          const Text('Bugün bunları yap', style: MFText.heading),
+          Text('Bugün bunları yap', style: MFText.heading),
           const SizedBox(height: 10),
           MFCard(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [
               for (var i = 0; i < plan.workout.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 82, color: MFColors.line),
+                if (i > 0) Divider(height: 1, indent: 82, color: MFColors.line),
                 _PlanRow(item: plan.workout[i]),
               ],
             ]),
@@ -251,7 +251,7 @@ class CoachPlanView extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 2),
-                    child: Icon(Icons.check_circle_rounded, size: 18, color: MFColors.blaze),
+                    child: Icon(Icons.check_circle_rounded, size: 18, color: MFColors.bright),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(t, style: MFText.body)),
@@ -259,7 +259,7 @@ class CoachPlanView extends StatelessWidget {
               ),
           ],
           const SizedBox(height: 4),
-          const Text(
+          Text(
               'Öneriler genel bilgilendirme içindir; sağlık sorunun varsa önce doktoruna danış.',
               style: MFText.small),
         ]);
@@ -278,11 +278,11 @@ class _Metric extends StatelessWidget {
           FittedBox(
             child: Text(value,
                 style: const TextStyle(
-                    color: MFColors.paper, fontSize: 19, fontWeight: FontWeight.w900)),
+                    color: MFColors.onAccent, fontSize: 19, fontWeight: FontWeight.w900)),
           ),
           Text(label,
               style: TextStyle(
-                  color: MFColors.paper.withValues(alpha: .8),
+                  color: MFColors.onAccent.withValues(alpha: .8),
                   fontSize: 12,
                   fontWeight: FontWeight.w700)),
         ]),
@@ -296,8 +296,7 @@ class _PlanRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final e = exerciseById(item.exerciseId);
     return InkWell(
-      onTap: () =>
-          Navigator.of(context).push(MaterialPageRoute(builder: (_) => ExerciseScreen(exercise: e))),
+      onTap: () => openExercise(context, e),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(children: [
@@ -306,7 +305,7 @@ class _PlanRow extends StatelessWidget {
             height: 54,
             padding: const EdgeInsets.all(3),
             decoration:
-                BoxDecoration(color: MFColors.peach, borderRadius: BorderRadius.circular(14)),
+                BoxDecoration(color: MFColors.tile, borderRadius: BorderRadius.circular(14)),
             child: ExerciseAnimation(exerciseId: e.id, playing: false, strokeScale: 1.15),
           ),
           const SizedBox(width: 14),
@@ -316,7 +315,7 @@ class _PlanRow extends StatelessWidget {
               Text(item.prescription, style: MFText.muted),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: MFColors.inkSoft),
+          Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
         ]),
       ),
     );

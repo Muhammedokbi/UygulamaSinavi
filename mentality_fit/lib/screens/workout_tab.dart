@@ -1,83 +1,159 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../data/topluluk.dart' show foldTr;
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'compose_screen.dart';
 import '../widgets/exercise_animation.dart';
-import 'exercise_screen.dart';
+import 'auth_screen.dart';
 import 'live_coach_screen.dart';
+import 'mode_sheet.dart';
+import 'today_card.dart';
 
 class WorkoutTab extends StatefulWidget {
-  const WorkoutTab({super.key});
+  final VoidCallback? onOpenMeals;
+  const WorkoutTab({super.key, this.onOpenMeals});
   @override
   State<WorkoutTab> createState() => _WorkoutTabState();
 }
 
 class _WorkoutTabState extends State<WorkoutTab> {
   bool? _home; // null: profildeki tercihe göre
+  String? _muscle;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  List<Exercise> _filter(List<Exercise> all) {
+    final words = foldTr(_search.text).split(' ').where((w) => w.isNotEmpty).toList();
+    return all.where((e) {
+      if (_muscle != null && e.muscle != _muscle) return false;
+      if (words.isEmpty) return true;
+      final text = foldTr('${e.name} ${e.kind} ${e.muscle} ${e.equipment}');
+      return words.every(text.contains);
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
     final today = store.todaySets;
     final home = _home ?? store.body?.trainsAtHome ?? false;
-    final list = home ? homeExercises : gymExercises;
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: [
-        _Hero(store: store),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-          child: _Week(store: store),
-        ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 22, 20, 0),
-          child: _TogetherCard(),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
-          child: Row(children: [
-            const Expanded(child: Text('Bugün ne çalışıyoruz?', style: MFText.heading)),
-            _PlaceSwitch(home: home, onChanged: (v) => setState(() => _home = v)),
-          ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: MFCard(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+    final all = home ? homeExercises : gymExercises;
+    final muscles = musclesOf(all);
+    if (_muscle != null && !muscles.contains(_muscle)) _muscle = null;
+    final list = _filter(all);
+    Widget box(Widget child, {double top = 0, double bottom = 0}) => SliverToBoxAdapter(
+        child: Padding(padding: EdgeInsets.fromLTRB(20, top, 20, bottom), child: child));
+
+    return CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      slivers: [
+        SliverToBoxAdapter(child: _Hero(store: store)),
+        box(_Week(store: store), top: 22),
+        box(TodayCard(onOpenMeals: widget.onOpenMeals), top: 22),
+        box(const _TogetherCard(), top: 14),
+        if (today.isNotEmpty) ...[
+          box(
+              Row(children: [
+                Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
+                TextButton.icon(
+                  onPressed: () => shareToMedia(context,
+                      tag: 'antrenman',
+                      text: 'Bugün çalıştıklarım: '
+                          '${{for (final s in today.reversed) exerciseById(s.exerciseId).name}.join(', ')}',
+                      stats: [
+                        ('Bugünkü antrenman', '${today.length} set'),
+                        ('Antrenman serisi', '${store.streak} gün'),
+                      ]),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text('Medyada paylaş'),
+                ),
+              ]),
+              top: 26,
+              bottom: 4),
+          box(MFCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [
-              for (var i = 0; i < list.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 92, color: MFColors.line),
-                _ExerciseRow(exercise: list[i], store: store),
+              for (var i = 0; i < today.length; i++) ...[
+                if (i > 0) Divider(height: 1, indent: 18, color: MFColors.line),
+                SetTile(set: today[i]),
               ],
+            ]),
+          )),
+        ],
+        box(
+            Row(children: [
+              Expanded(child: Text('Hareketler', style: MFText.heading)),
+              _PlaceSwitch(home: home, onChanged: (v) => setState(() => _home = v)),
+            ]),
+            top: 26,
+            bottom: 12),
+        box(TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: 'Hareket ara',
+            prefixIcon: Icon(Icons.search_rounded, color: MFColors.textSoft),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Aramayı temizle',
+                    onPressed: () => setState(_search.clear),
+                    icon: const Icon(Icons.close_rounded)),
+          ),
+        )),
+        SliverToBoxAdapter(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+            child: Row(children: [
+              for (final m in [null, ...muscles])
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(m ?? 'Tümü'),
+                    selected: _muscle == m,
+                    onSelected: (_) => setState(() => _muscle = m),
+                    showCheckmark: false,
+                    selectedColor: MFColors.accent,
+                    backgroundColor: MFColors.surface,
+                    side: BorderSide.none,
+                    labelStyle: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: _muscle == m ? MFColors.onAccent : MFColors.text),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
             ]),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 10),
-          child: Row(children: [
-            const Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
-            if (today.isNotEmpty)
-              Text('${today.length} set', style: MFText.small),
-          ]),
-        ),
-        Padding(
+        box(Text('${list.length} hareket', style: MFText.small), top: 4, bottom: 8),
+        if (list.isEmpty)
+          box(MFCard(
+              child: Text('Bu aramaya uyan hareket yok. Diğer listeye ya da başka bir ada bak.',
+                  style: MFText.muted))),
+        SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-          child: today.isEmpty
-              ? const MFCard(
-                  child: Text(
-                      'Yukarıdan bir hareket seç, nasıl yapıldığını izle ve ilk setini kaydet.',
-                      style: MFText.muted),
-                )
-              : MFCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(children: [
-                    for (var i = 0; i < today.length; i++) ...[
-                      if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
-                      SetTile(set: today[i]),
-                    ],
-                  ]),
-                ),
+          sliver: SliverList.builder(
+            itemCount: list.length,
+            itemBuilder: (_, i) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: MFColors.surface,
+                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                child: _ExerciseRow(exercise: list[i], store: store),
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -101,14 +177,14 @@ class _PlaceSwitch extends StatelessWidget {
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: sel ? MFColors.ink : Colors.transparent,
+              color: sel ? MFColors.accent : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(label,
                 style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
-                    color: sel ? MFColors.paper : MFColors.inkSoft)),
+                    color: sel ? MFColors.onAccent : MFColors.textSoft)),
           ),
         ),
       );
@@ -117,10 +193,10 @@ class _PlaceSwitch extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration:
-          BoxDecoration(color: MFColors.paper, borderRadius: BorderRadius.circular(15)),
+          BoxDecoration(color: MFColors.surface, borderRadius: BorderRadius.circular(15)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        seg('Salonda', false),
-        seg('Evde', true),
+        seg('Ev', true),
+        seg('Salon', false),
       ]),
     );
   }
@@ -132,7 +208,7 @@ class _TogetherCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: MFColors.ink,
+      color: MFColors.accent,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
@@ -145,21 +221,21 @@ class _TogetherCard extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                  color: MFColors.blaze, borderRadius: BorderRadius.circular(18)),
-              child: const Icon(Icons.videocam_rounded, color: MFColors.paper, size: 30),
+                  color: MFColors.bg, borderRadius: BorderRadius.circular(18)),
+              child: Icon(Icons.videocam_rounded, color: MFColors.text, size: 30),
             ),
             const SizedBox(width: 14),
             const Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Birlikte yapalım',
                     style: TextStyle(
-                        color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
+                        color: MFColors.onAccent, fontSize: 18, fontWeight: FontWeight.w900)),
                 SizedBox(height: 2),
                 Text('Kamerayı aç, hareketini izleyip doğru tekrarları sayayım.',
-                    style: TextStyle(color: MFColors.apricot, fontSize: 13, height: 1.35)),
+                    style: TextStyle(color: MFColors.onAccent, fontSize: 13, height: 1.35)),
               ]),
             ),
-            const Icon(Icons.chevron_right_rounded, color: MFColors.paper),
+            const Icon(Icons.chevron_right_rounded, color: MFColors.onAccent),
           ]),
         ),
       ),
@@ -176,28 +252,35 @@ class _Hero extends StatelessWidget {
     final goalDone = done >= AppStore.dailyGoalSets;
     return Container(
       decoration: const BoxDecoration(
-        color: MFColors.blaze,
+        color: MFColors.accent,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(34)),
       ),
       padding: EdgeInsets.fromLTRB(22, MediaQuery.paddingOf(context).top + 14, 22, 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Image.asset('assets/logo.png', width: 40, height: 40, semanticLabel: 'MENTALITY FIT'),
+          Container(
+            width: 42,
+            height: 42,
+            padding: const EdgeInsets.all(4),
+            decoration:
+                BoxDecoration(color: MFColors.bg, borderRadius: BorderRadius.circular(13)),
+            child: const MFLogo(),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text('Merhaba ${store.profile.name}',
                 style: const TextStyle(
-                    color: MFColors.paper, fontSize: 17, fontWeight: FontWeight.w700)),
+                    color: MFColors.onAccent, fontSize: 17, fontWeight: FontWeight.w700)),
           ),
-          const DemoBadge(onOrange: true),
+          const DemoBadge(onAccent: true),
         ]),
         const SizedBox(height: 18),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          const Icon(Icons.local_fire_department_rounded, color: MFColors.cream, size: 64),
+          const Icon(Icons.local_fire_department_rounded, color: MFColors.onAccent, size: 64),
           const SizedBox(width: 4),
           Text('${store.streak}',
               style: const TextStyle(
-                  color: MFColors.paper,
+                  color: MFColors.onAccent,
                   fontSize: 76,
                   height: .9,
                   fontWeight: FontWeight.w900,
@@ -207,7 +290,7 @@ class _Hero extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text('gün\nseri',
                 style: const TextStyle(
-                    color: MFColors.paper, fontSize: 16, height: 1.1, fontWeight: FontWeight.w800)),
+                    color: MFColors.onAccent, fontSize: 16, height: 1.1, fontWeight: FontWeight.w800)),
           ),
           const Spacer(),
           Padding(
@@ -215,10 +298,10 @@ class _Hero extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text('Seviye ${store.level}',
                   style: const TextStyle(
-                      color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
+                      color: MFColors.onAccent, fontSize: 18, fontWeight: FontWeight.w900)),
               Text('${store.xp} XP',
                   style: TextStyle(
-                      color: MFColors.paper.withValues(alpha: .8),
+                      color: MFColors.onAccent.withValues(alpha: .8),
                       fontWeight: FontWeight.w700)),
             ]),
           ),
@@ -228,22 +311,23 @@ class _Hero extends StatelessWidget {
           Expanded(
             child: Text(
                 goalDone ? 'Günlük hedef tamam, harika iş!' : 'Günlük hedef: $done / ${AppStore.dailyGoalSets} set',
-                style: const TextStyle(color: MFColors.paper, fontWeight: FontWeight.w800)),
+                style: const TextStyle(color: MFColors.onAccent, fontWeight: FontWeight.w800)),
           ),
           if (store.isGuest)
             GestureDetector(
-              onTap: () => showSaveProgressSheet(context),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const AuthScreen())),
               child: Row(children: [
-                Icon(Icons.cloud_off_rounded,
-                    size: 16, color: MFColors.paper.withValues(alpha: .85)),
+                Icon(Icons.person_add_alt_1_rounded,
+                    size: 16, color: MFColors.onAccent.withValues(alpha: .85)),
                 const SizedBox(width: 4),
-                Text('Kaydedilmiyor',
+                Text('Hesap aç',
                     style: TextStyle(
-                        color: MFColors.paper.withValues(alpha: .85),
+                        color: MFColors.onAccent.withValues(alpha: .85),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         decoration: TextDecoration.underline,
-                        decorationColor: MFColors.paper)),
+                        decorationColor: MFColors.onAccent)),
               ]),
             ),
         ]),
@@ -256,7 +340,7 @@ class _Hero extends StatelessWidget {
                 duration: const Duration(milliseconds: 300),
                 height: 12,
                 decoration: BoxDecoration(
-                  color: i < done ? MFColors.paper : MFColors.ember.withValues(alpha: .45),
+                  color: i < done ? MFColors.onAccent : Colors.black.withValues(alpha: .35),
                   borderRadius: BorderRadius.circular(6),
                 ),
               ),
@@ -287,12 +371,12 @@ class _Week extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: active ? MFColors.blaze : MFColors.paper,
+              color: active ? MFColors.accent : MFColors.surface,
               shape: BoxShape.circle,
-              border: isToday && !active ? Border.all(color: MFColors.blaze, width: 2.5) : null,
+              border: isToday && !active ? Border.all(color: MFColors.bright, width: 2.5) : null,
             ),
             child: active
-                ? const Icon(Icons.local_fire_department_rounded, color: MFColors.paper, size: 20)
+                ? const Icon(Icons.local_fire_department_rounded, color: MFColors.onAccent, size: 20)
                 : null,
           ),
           const SizedBox(height: 6),
@@ -300,7 +384,7 @@ class _Week extends StatelessWidget {
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
-                  color: isToday ? MFColors.ink : MFColors.inkSoft)),
+                  color: isToday ? MFColors.text : MFColors.textSoft)),
         ]);
       }),
     );
@@ -316,8 +400,7 @@ class _ExerciseRow extends StatelessWidget {
     final best = store.bestWeight(exercise.id);
     final count = store.todaySets.where((s) => s.exerciseId == exercise.id).length;
     return InkWell(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ExerciseScreen(exercise: exercise))),
+      onTap: () => openExercise(context, exercise),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(children: [
@@ -325,7 +408,7 @@ class _ExerciseRow extends StatelessWidget {
             width: 62,
             height: 62,
             decoration: BoxDecoration(
-                color: MFColors.peach, borderRadius: BorderRadius.circular(16)),
+                color: MFColors.tile, borderRadius: BorderRadius.circular(16)),
             padding: const EdgeInsets.all(4),
             child: ExerciseAnimation(exerciseId: exercise.id, playing: false, strokeScale: 1.15),
           ),
@@ -338,7 +421,8 @@ class _ExerciseRow extends StatelessWidget {
               Text(
                   best > 0 && !exercise.bodyweight
                       ? '${exercise.muscle}, rekor ${fmtKg(best)} kg'
-                      : exercise.muscle,
+                      : [exercise.muscle, if (exercise.kind != exercise.name) exercise.kind]
+                          .join(', '),
                   style: MFText.muted),
             ]),
           ),
@@ -346,13 +430,13 @@ class _ExerciseRow extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
-                  color: MFColors.blaze, borderRadius: BorderRadius.circular(12)),
+                  color: MFColors.accent, borderRadius: BorderRadius.circular(12)),
               child: Text('$count set',
                   style: const TextStyle(
-                      color: MFColors.paper, fontSize: 12, fontWeight: FontWeight.w800)),
+                      color: MFColors.onAccent, fontSize: 12, fontWeight: FontWeight.w800)),
             ),
           const SizedBox(width: 4),
-          const Icon(Icons.chevron_right_rounded, color: MFColors.inkSoft),
+          Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
         ]),
       ),
     );
@@ -383,11 +467,11 @@ class SetTile extends StatelessWidget {
             Text(showName ? '$what, saat $t' : 'saat $t', style: MFText.muted),
           ]),
         ),
-        const Text('+10 XP',
-            style: TextStyle(color: MFColors.blaze, fontWeight: FontWeight.w900)),
+        Text('+10 XP',
+            style: TextStyle(color: MFColors.text, fontWeight: FontWeight.w900)),
         IconButton(
           tooltip: 'Seti sil',
-          icon: const Icon(Icons.close_rounded, size: 20, color: MFColors.inkSoft),
+          icon: Icon(Icons.close_rounded, size: 20, color: MFColors.textSoft),
           onPressed: () => StoreScope.of(context).removeSet(set),
         ),
       ]),

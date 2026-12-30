@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0
@@ -30,13 +30,24 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   material_ui: ^1.1.0
+  cupertino_ui: ^1.1.7
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   camera: ^0.12.2
-  google_mlkit_pose_detection: ^1.0.3
+  # Tarif Kutusu (Yemek sekmesi)
+  shared_preferences: ^2.5.3
+  crypto: ^3.0.0
+  flutter_svg: ^2.2.0
+  image_picker: ^1.2.4
+  share_plus: ^13.3.1
+  # Koç: Bilge modelini telefonun içinde çalıştırır.
+  llamadart: ^0.38.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -47,6 +58,16 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+
+# Yalnızca GGUF çalıştıran işlemci sürümü pakete girsin.
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+      llamadart_native_backends:
+        platforms:
+          android-arm64:
+            backends: [cpu]
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -60,6 +81,25 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/logo_acik.png
+    - assets/egzersiz/
+    - assets/tarif_kutusu/data/
+    - assets/tarif_kutusu/images/
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/tarif_kutusu/fonts/manrope_400.ttf
+        - asset: assets/tarif_kutusu/fonts/manrope_600.ttf
+          weight: 600
+        - asset: assets/tarif_kutusu/fonts/manrope_700.ttf
+          weight: 700
+    - family: Newsreader
+      fonts:
+        - asset: assets/tarif_kutusu/fonts/newsreader_500.ttf
+          weight: 500
+        - asset: assets/tarif_kutusu/fonts/newsreader_italic.ttf
+          weight: 500
+          style: italic
 
   # To add assets to your application, add an assets section, like this:
   # assets:

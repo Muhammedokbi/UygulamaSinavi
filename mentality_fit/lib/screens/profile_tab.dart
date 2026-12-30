@@ -1,10 +1,14 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
 import '../theme.dart';
+import '../widgets/avatar.dart';
 import '../widgets/common.dart';
+import 'auth_screen.dart';
 import 'get_to_know.dart';
+import 'guide.dart';
+import 'today_card.dart' show askWeight;
+import 'widget_gallery.dart';
 import 'workout_tab.dart' show fmtKg;
 
 class ProfileTab extends StatefulWidget {
@@ -47,14 +51,27 @@ class _ProfileView extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     return ListView(padding: EdgeInsets.fromLTRB(20, top + 16, 20, 28), children: [
       Row(children: [
-        Container(
-          width: 76,
-          height: 76,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(color: MFColors.blaze, shape: BoxShape.circle),
-          child: Text(p.name.characters.first.toUpperCase(),
-              style: const TextStyle(
-                  fontSize: 34, fontWeight: FontWeight.w900, color: MFColors.paper)),
+        Semantics(
+          button: true,
+          label: store.photo == null ? 'Profil fotoğrafı ekle' : 'Profil fotoğrafını değiştir',
+          child: GestureDetector(
+            onTap: () => changePhoto(context),
+            child: Stack(clipBehavior: Clip.none, children: [
+              const Avatar(size: 84),
+              Positioned(
+                right: -4,
+                bottom: -2,
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                      color: MFColors.text,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: MFColors.bg, width: 2)),
+                  child: Icon(Icons.photo_camera_rounded, size: 16, color: MFColors.bg),
+                ),
+              ),
+            ]),
+          ),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -66,9 +83,15 @@ class _ProfileView extends StatelessWidget {
           ]),
         ),
         IconButton(
+          tooltip: MFColors.dark ? 'Açık temaya geç' : 'Karanlık temaya geç',
+          onPressed: () => store.setDark(!MFColors.dark),
+          icon: Icon(MFColors.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              color: MFColors.text),
+        ),
+        IconButton(
           tooltip: 'Bilgilerimi düzenle',
           onPressed: onEdit,
-          icon: const Icon(Icons.edit_rounded, color: MFColors.ink),
+          icon: Icon(Icons.edit_rounded, color: MFColors.text),
         ),
       ]),
       const SizedBox(height: 22),
@@ -89,7 +112,7 @@ class _ProfileView extends StatelessWidget {
         ]),
       ),
       const SizedBox(height: 26),
-      const Text('Rozetler', style: MFText.heading),
+      Text('Rozetler', style: MFText.heading),
       const SizedBox(height: 12),
       GridView.count(
         crossAxisCount: 4,
@@ -110,37 +133,62 @@ class _ProfileView extends StatelessWidget {
       MFCard(
         padding: EdgeInsets.zero,
         child: Column(children: [
+          SwitchListTile(
+            secondary: Icon(MFColors.dark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                color: MFColors.bright),
+            title: const Text('Karanlık tema', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(MFColors.dark ? 'Siyah zemin açık.' : 'Krem zemin açık.'),
+            activeTrackColor: MFColors.accent,
+            activeThumbColor: MFColors.onAccent,
+            value: MFColors.dark,
+            onChanged: store.setDark,
+          ),
+          Divider(height: 1, color: MFColors.line),
           ListTile(
-            leading: const Icon(Icons.widgets_rounded, color: MFColors.blaze),
-            title: const Text('Ana ekrana widget ekle',
+            leading: const Icon(Icons.widgets_rounded, color: MFColors.bright),
+            title: const Text('Widget\'lar ve su hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: const Text('Serin ve günlük hedefin telefonunun ana ekranında görünsün.'),
+            subtitle: const Text('Su, haftalık antrenman, seri, yemek ve kilo telefonun ana ekranında.'),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => const WidgetGallery())),
+          ),
+          Divider(height: 1, color: MFColors.line),
+          ListTile(
+            leading: const Icon(Icons.monitor_weight_rounded, color: MFColors.bright),
+            title:
+                const Text('Bugünkü kiloyu gir', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(store.weightChange == 0
+                ? 'Kilo değişimi buradan izlenir.'
+                : 'Başlangıçtan beri ${store.weightChange > 0 ? '+' : '−'}'
+                    '${fmtKg(store.weightChange.abs())} kg'),
+            onTap: () => askWeight(context),
+          ),
+          Divider(height: 1, color: MFColors.line),
+          ListTile(
+            leading: const Icon(Icons.school_rounded, color: MFColors.bright),
+            title: const Text('Öğreticiler', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: const Text('Bir bölümün nasıl kullanıldığına bak.'),
             onTap: () async {
-              bool ok = false;
-              try {
-                ok = await const MethodChannel('mentality_fit/widget').invokeMethod<bool>('pin') ??
-                    false;
-              } catch (_) {}
-              if (!ok && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text(
-                        'Ana ekrana basılı tut, Widget\'lar menüsünden MENTALITY FIT\'i seç.')));
-              }
+              final section = await askOption(context, title: 'Hangi bölüm?', options: [
+                for (final MapEntry(:key, :value) in guides.entries) (value.first.$1, key, key),
+              ]);
+              if (section != null && context.mounted) await showGuide(context, section);
             },
           ),
-          const Divider(height: 1, color: MFColors.line),
+          Divider(height: 1, color: MFColors.line),
           ListTile(
-            leading: const Icon(Icons.replay_rounded, color: MFColors.ink),
+            leading: Icon(Icons.replay_rounded, color: MFColors.text),
             title: const Text('Tanıtımı tekrar göster',
                 style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: const Text('Bölümlerin öğreticileri de yeniden açılır.'),
             onTap: store.resetOnboarding,
           ),
           if (!store.isGuest) ...[
-            const Divider(height: 1, color: MFColors.line),
+            Divider(height: 1, color: MFColors.line),
             ListTile(
-              leading: const Icon(Icons.logout_rounded, color: MFColors.ember),
-              title: const Text('Çıkış yap',
-                  style: TextStyle(fontWeight: FontWeight.w700, color: MFColors.ember)),
+              leading: Icon(Icons.logout_rounded, color: MFColors.textSoft),
+              title: Text('Çıkış yap',
+                  style: TextStyle(fontWeight: FontWeight.w700, color: MFColors.textSoft)),
               onTap: () => _confirmSignOut(context, store),
             ),
           ],
@@ -155,22 +203,11 @@ class _ProfileView extends StatelessWidget {
       kg >= 1000 ? '${(kg / 1000).toStringAsFixed(1)} t' : '${kg.toStringAsFixed(0)} kg';
 
   Future<void> _confirmSignOut(BuildContext context, AppStore store) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: MFColors.cream,
-        title: const Text('Çıkış yapılsın mı?'),
-        content: const Text('Bu cihazdaki kayıtlı setlerin silinir.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              style: TextButton.styleFrom(foregroundColor: MFColors.ember),
-              child: const Text('Çıkış yap')),
-        ],
-      ),
-    );
-    if (ok == true) await store.signOut();
+    final ok = await confirm(context,
+        title: 'Çıkış yapılsın mı?',
+        text: 'Kayıtların bu telefonda kalır, aynı hesapla girince geri gelir.',
+        action: 'Çıkış yap');
+    if (ok) await store.signOut();
   }
 }
 
@@ -179,41 +216,35 @@ class _AccountCard extends StatelessWidget {
   const _AccountCard({required this.store});
   @override
   Widget build(BuildContext context) {
-    final u = store.user;
-    if (u != null) {
+    final a = store.account;
+    if (a != null) {
       return MFCard(
         child: Row(children: [
-          const Icon(Icons.cloud_done_rounded, color: MFColors.blaze, size: 30),
+          const Icon(Icons.verified_user_rounded, color: MFColors.bright, size: 30),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Google hesabıyla giriş yapıldı',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              Text('${u.displayName} (${u.email}). Setlerin kaydediliyor.',
-                  style: MFText.muted),
+              Text('${a.username} hesabı açık',
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+              Text('Tüm kayıtlar bu telefonda saklanıyor.', style: MFText.muted),
             ]),
           ),
         ]),
       );
     }
     return MFCard(
-      color: MFColors.ink,
+      color: MFColors.surface,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Misafir olarak kullanıyorsun',
-            style: TextStyle(color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
+        Text('Hesapsız kullanım',
+            style: TextStyle(color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
-        Text('Setlerini ve serini kaybetmemek için Google ile giriş yap.',
-            style: MFText.muted.copyWith(color: MFColors.apricot)),
+        Text('Kayıtlar bu telefonda duruyor. Hesap açınca hepsi hesaba taşınır.',
+            style: MFText.muted.copyWith(color: MFColors.textSoft)),
         const SizedBox(height: 16),
-        GoogleSignInButton(
-          busy: store.signingIn,
-          onPressed: () async {
-            final ok = await store.signInWithGoogle();
-            if (ok && context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Giriş yapıldı. Setlerin artık kaydediliyor.')));
-            }
-          },
+        FilledButton(
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const AuthScreen())),
+          child: const Text('Hesap aç ya da giriş yap'),
         ),
       ]),
     );
@@ -257,10 +288,10 @@ class _Badge extends StatelessWidget {
         aspectRatio: 1,
         child: Container(
           decoration: BoxDecoration(
-            color: earned ? MFColors.blaze : MFColors.paper,
+            color: earned ? MFColors.accent : MFColors.surface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Icon(icon, size: 32, color: earned ? MFColors.paper : MFColors.line),
+          child: Icon(icon, size: 32, color: earned ? MFColors.onAccent : MFColors.line),
         ),
       ),
       const SizedBox(height: 6),
@@ -271,7 +302,7 @@ class _Badge extends StatelessWidget {
           style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: earned ? MFColors.ink : MFColors.inkSoft)),
+              color: earned ? MFColors.text : MFColors.textSoft)),
     ]);
   }
 }

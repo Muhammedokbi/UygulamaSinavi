@@ -4,8 +4,7 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
-import '../data/rep_counter.dart' show trackSpecs;
-import 'live_coach_screen.dart';
+import 'compose_screen.dart';
 import 'workout_tab.dart' show SetTile, fmtKg;
 
 /// Hareket sayfası: canlı gösterim, nasıl yapılır adımları ve set girişi.
@@ -36,7 +35,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Set kaydedildi, +${AppStore.xpPerSet} XP'),
         duration: const Duration(seconds: 2)));
-    if (store.shouldAskToSignIn) await showSaveProgressSheet(context);
   }
 
   @override
@@ -49,21 +47,21 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
       body: ListView(padding: EdgeInsets.zero, children: [
         // Canlı gösterim
         Container(
-          color: MFColors.blaze,
+          color: MFColors.accent,
           padding: EdgeInsets.fromLTRB(8, top + 4, 8, 0),
           child: Column(children: [
             Row(children: [
               IconButton(
                 tooltip: 'Geri',
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.paper),
+                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.onAccent),
               ),
               const Spacer(),
               IconButton(
                 tooltip: _playing ? 'Durdur' : 'Oynat',
                 onPressed: () => setState(() => _playing = !_playing),
                 icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: MFColors.paper),
+                    color: MFColors.onAccent),
               ),
             ]),
             SizedBox(
@@ -71,8 +69,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               child: ExerciseAnimation(
                 exerciseId: e.id,
                 playing: _playing,
-                figure: MFColors.paper,
-                accent: MFColors.ink,
+                figure: MFColors.onAccent,
+                accent: Colors.black,
               ),
             ),
             const SizedBox(height: 18),
@@ -84,6 +82,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             Text(e.name, style: MFText.display.copyWith(fontSize: 38)),
             const SizedBox(height: 4),
             Text('Çalışan bölge: ${e.muscle}', style: MFText.muted),
+            if (e.equipment.isNotEmpty)
+              Text('Ekipman: ${e.equipment}, seviye: ${e.level}', style: MFText.muted),
+            const SizedBox(height: 14),
+            const FutureBadge(text: 'Yapay zeka koçu kapalı, gelecekte'),
             const SizedBox(height: 22),
             // Set girişi
             MFCard(
@@ -96,7 +98,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                     onMinus: () => setState(() => _weight = (_weight - 2.5).clamp(0, 500)),
                     onPlus: () => setState(() => _weight = (_weight + 2.5).clamp(0, 500)),
                   ),
-                  const Divider(height: 22, color: MFColors.line),
+                  Divider(height: 22, color: MFColors.line),
                 ],
                 _Stepper(
                   label: e.timed ? 'Süre' : 'Tekrar',
@@ -107,40 +109,39 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                 ),
                 const SizedBox(height: 18),
                 FilledButton(onPressed: _save, child: const Text('Seti kaydet')),
-                if (trackSpecs.containsKey(e.id)) ...[
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => LiveCoachScreen(initialExerciseId: e.id))),
-                    icon: const Icon(Icons.videocam_rounded),
-                    label: const Text('Kamerayla birlikte yapalım'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: MFColors.ink,
-                      minimumSize: const Size.fromHeight(54),
-                      side: const BorderSide(color: MFColors.ink, width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
-                    ),
-                  ),
-                ],
               ]),
             ),
             if (history.isNotEmpty) ...[
               const SizedBox(height: 26),
-              const Text('Son setlerin', style: MFText.heading),
-              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: Text('Son setlerin', style: MFText.heading)),
+                TextButton.icon(
+                  onPressed: () => shareToMedia(context,
+                      tag: 'antrenman',
+                      text: '${e.name} yaptım.',
+                      stats: [
+                        ('Set', '${store.todaySets.where((s) => s.exerciseId == e.id).length}'),
+                        if (store.bestWeight(e.id) > 0)
+                          ('En iyi ağırlık', '${fmtKg(store.bestWeight(e.id))} kg'),
+                        ('Antrenman serisi', '${store.streak} gün'),
+                      ].where((s) => s != const ('Set', '0')).toList()),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text('Medyada paylaş'),
+                ),
+              ]),
+              const SizedBox(height: 4),
               MFCard(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Column(children: [
                   for (var i = 0; i < history.length; i++) ...[
-                    if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
+                    if (i > 0) Divider(height: 1, indent: 18, color: MFColors.line),
                     SetTile(set: history[i], showName: false),
                   ],
                 ]),
               ),
             ],
             const SizedBox(height: 26),
-            const Text('Nasıl yapılır', style: MFText.heading),
+            Text('Nasıl yapılır', style: MFText.heading),
             const SizedBox(height: 12),
             for (var i = 0; i < e.steps.length; i++)
               Padding(
@@ -151,10 +152,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                     height: 28,
                     alignment: Alignment.center,
                     decoration:
-                        const BoxDecoration(color: MFColors.ink, shape: BoxShape.circle),
+                        const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
                     child: Text('${i + 1}',
                         style: const TextStyle(
-                            color: MFColors.paper, fontWeight: FontWeight.w900, fontSize: 13)),
+                            color: MFColors.onAccent, fontWeight: FontWeight.w900, fontSize: 13)),
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Text(e.steps[i], style: MFText.body)),
@@ -164,16 +165,16 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               margin: const EdgeInsets.only(top: 4, bottom: 32),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: MFColors.peach,
+                color: MFColors.tile,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.tips_and_updates_rounded, color: MFColors.ember),
+                Icon(Icons.tips_and_updates_rounded, color: MFColors.textSoft),
                 const SizedBox(width: 12),
                 Expanded(
                     child: Text(e.tip,
                         style: MFText.body.copyWith(
-                            color: MFColors.ember, fontWeight: FontWeight.w700))),
+                            color: MFColors.textSoft, fontWeight: FontWeight.w700))),
               ]),
             ),
           ]),
@@ -199,7 +200,7 @@ class _Stepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget btn(IconData icon, VoidCallback f, bool primary, String tip) => Material(
-          color: primary ? MFColors.blaze : MFColors.peach,
+          color: primary ? MFColors.accent : MFColors.tile,
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),
@@ -209,7 +210,7 @@ class _Stepper extends StatelessWidget {
               child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(icon, color: primary ? MFColors.paper : MFColors.ember)),
+                  child: Icon(icon, color: primary ? MFColors.onAccent : MFColors.textSoft)),
             ),
           ),
         );

@@ -5,8 +5,14 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var tarif: TarifKutusuBridge? = null
+    private var pose: PoseBridge? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        tarif = TarifKutusuBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        ModelBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "mentality_fit/storage")
             .setMethodCallHandler { call, result ->
@@ -18,16 +24,28 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "update" -> {
-                        StreakWidgetProvider.save(applicationContext, call.arguments as Map<*, *>)
+                        WidgetData.save(applicationContext, call.arguments as Map<*, *>)
                         result.success(null)
                     }
+                    // Widget'tan ya da bildirimden eklenen bardaklar.
+                    "takeWater" -> result.success(WidgetData.takeWater(applicationContext))
+                    "reminder" -> setReminder(call.arguments as Boolean, result)
                     // Sistemin "ana ekrana ekle" penceresini açar (Android 8+).
                     "pin" -> {
                         val mgr = android.appwidget.AppWidgetManager.getInstance(this)
                         val ok = android.os.Build.VERSION.SDK_INT >= 26 &&
                             mgr.isRequestPinAppWidgetSupported &&
                             mgr.requestPinAppWidget(
-                                android.content.ComponentName(this, StreakWidgetProvider::class.java),
+                                android.content.ComponentName(
+                                    this,
+                                    when (call.arguments as? String) {
+                                        "water" -> WaterWidget::class.java
+                                        "week" -> WeekWidget::class.java
+                                        "weight" -> WeightWidget::class.java
+                                        "meal" -> MealWidget::class.java
+                                        else -> StreakWidgetProvider::class.java
+                                    }
+                                ),
                                 null, null
                             )
                         result.success(ok)
@@ -35,5 +53,62 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private var reminderResult: MethodChannel.Result? = null
+
+    /** Android 13 ve sonrasında önce bildirim izni istenir. */
+    private fun setReminder(on: Boolean, result: MethodChannel.Result) {
+        val ask = on && android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (ask) {
+            reminderResult?.success(false)
+            reminderResult = result
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REMINDER_REQUEST)
+            return
+        }
+        val ok = !on || WaterReceiver.allowed(this)
+        WaterReceiver.set(applicationContext, on && ok)
+        result.success(ok)
+    }
+
+    companion object {
+        private const val REMINDER_REQUEST = 7301
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tarif?.onResume()
+    }
+
+    override fun onPause() {
+        tarif?.onPause()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        tarif?.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        tarif?.onDestroy()
+        tarif = null
+        pose?.onDestroy()
+        pose = null
+        super.onDestroy()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REMINDER_REQUEST) {
+            val ok = WaterReceiver.allowed(this)
+            WaterReceiver.set(applicationContext, ok)
+            reminderResult?.success(ok)
+            reminderResult = null
+            return
+        }
+        tarif?.onRequestPermissionsResult(requestCode, grantResults)
     }
 }
