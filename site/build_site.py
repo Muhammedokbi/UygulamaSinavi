@@ -85,8 +85,7 @@ def cook(i, name):
     )
 
 
-BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Alperen'in tayfası</span>" + "".join(
-    f"<span>{n}</span>" for n in FOOD)
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span>" * 10
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
@@ -102,7 +101,7 @@ for key, value in {
         f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
         f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
-    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "BAR": BAR * 2,
+    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
     html = html.replace("{{" + key + "}}", value)
