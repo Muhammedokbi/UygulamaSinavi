@@ -2,29 +2,13 @@ import 'dart:async';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/pose_engine.dart';
 import '../data/rep_counter.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/exercise_animation.dart';
-
-const _lmMap = <PoseLandmarkType, J>{
-  PoseLandmarkType.nose: J.nose,
-  PoseLandmarkType.leftShoulder: J.lShoulder,
-  PoseLandmarkType.rightShoulder: J.rShoulder,
-  PoseLandmarkType.leftElbow: J.lElbow,
-  PoseLandmarkType.rightElbow: J.rElbow,
-  PoseLandmarkType.leftWrist: J.lWrist,
-  PoseLandmarkType.rightWrist: J.rWrist,
-  PoseLandmarkType.leftHip: J.lHip,
-  PoseLandmarkType.rightHip: J.rHip,
-  PoseLandmarkType.leftKnee: J.lKnee,
-  PoseLandmarkType.rightKnee: J.rKnee,
-  PoseLandmarkType.leftAnkle: J.lAnkle,
-  PoseLandmarkType.rightAnkle: J.rAnkle,
-};
 
 const _bones = [
   [J.lShoulder, J.rShoulder],
@@ -52,9 +36,9 @@ class LiveCoachScreen extends StatefulWidget {
 class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingObserver {
   CameraController? _camera;
   CameraDescription? _desc;
-  final _detector = PoseDetector(
-      options: PoseDetectorOptions(mode: PoseDetectionMode.stream, model: PoseDetectionModel.base));
+  final _engine = PoseEngine();
   bool _busy = false;
+  int _failed = 0; // üst üste işlenemeyen kare
   String? _error;
 
   late String _exerciseId =
@@ -120,7 +104,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
     }
   }
 
-  InputImageRotation _rotation() {
+  int _rotation() {
     final sensor = _desc!.sensorOrientation;
     const orientations = {
       DeviceOrientation.portraitUp: 0,
@@ -128,47 +112,31 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
       DeviceOrientation.portraitDown: 180,
       DeviceOrientation.landscapeRight: 270,
     };
-    var comp = orientations[_camera?.value.deviceOrientation ?? DeviceOrientation.portraitUp] ?? 0;
-    comp = _desc!.lensDirection == CameraLensDirection.front
+    final comp = orientations[_camera?.value.deviceOrientation ?? DeviceOrientation.portraitUp] ?? 0;
+    return _desc!.lensDirection == CameraLensDirection.front
         ? (sensor + comp) % 360
         : (sensor - comp + 360) % 360;
-    return InputImageRotationValue.fromRawValue(comp) ?? InputImageRotation.rotation0deg;
   }
 
   Future<void> _onFrame(CameraImage img) async {
     if (_busy || _desc == null) return;
     _busy = true;
     try {
-      final rotation = _rotation();
-      final input = InputImage.fromBytes(
-        bytes: img.planes.first.bytes,
-        metadata: InputImageMetadata(
-          size: Size(img.width.toDouble(), img.height.toDouble()),
-          rotation: rotation,
-          format: InputImageFormat.nv21,
-          bytesPerRow: img.planes.first.bytesPerRow,
-        ),
-      );
-      final poses = await _detector.processImage(input);
-      final m = <J, Lm>{};
-      if (poses.isNotEmpty) {
-        for (final e in poses.first.landmarks.entries) {
-          final j = _lmMap[e.key];
-          if (j != null) m[j] = Lm(e.value.x, e.value.y, e.value.likelihood);
-        }
-      }
-      final upright = rotation == InputImageRotation.rotation90deg ||
-          rotation == InputImageRotation.rotation270deg;
+      final plane = img.planes.first;
+      final frame = await _engine.detect(plane.bytes,
+          width: img.width, height: img.height, stride: plane.bytesPerRow, rotation: _rotation());
+      _failed = 0;
       if (!mounted) return;
       setState(() {
-        _imageSize = upright
-            ? Size(img.height.toDouble(), img.width.toDouble())
-            : Size(img.width.toDouble(), img.height.toDouble());
-        _points = m;
-        _state = _counter.update(m, at: DateTime.now());
+        _imageSize = frame.imageSize;
+        _points = frame.points;
+        _state = _counter.update(frame.points, at: DateTime.now());
       });
     } catch (_) {
-      // tek kare kaçırılabilir
+      // Tek kare kaçabilir; hiçbiri işlenemiyorsa söylenir.
+      if (++_failed == 10 && mounted) {
+        setState(() => _error = 'Vücut takibi bu telefonda başlatılamadı.');
+      }
     } finally {
       _busy = false;
     }
@@ -198,7 +166,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _camera?.dispose();
-    _detector.close();
+    _engine.close();
     super.dispose();
   }
 
@@ -349,7 +317,9 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
             const SizedBox(height: 16),
             TextButton(
                 onPressed: () {
+                  _failed = 0;
                   setState(() => _error = null);
+                  if (_camera != null) return;
                   _startCamera();
                 },
                 child: const Text('Tekrar dene', style: TextStyle(color: MFColors.textSoft))),

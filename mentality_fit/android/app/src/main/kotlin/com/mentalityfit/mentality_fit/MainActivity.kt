@@ -6,10 +6,12 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var tarif: TarifKutusuBridge? = null
+    private var pose: PoseBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         tarif = TarifKutusuBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "mentality_fit/storage")
             .setMethodCallHandler { call, result ->
@@ -92,6 +94,8 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         tarif?.onDestroy()
         tarif = null
+        pose?.onDestroy()
+        pose = null
         super.onDestroy()
     }
 

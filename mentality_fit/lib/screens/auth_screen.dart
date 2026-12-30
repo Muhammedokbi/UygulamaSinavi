@@ -99,7 +99,7 @@ class _AuthScreenState extends State<AuthScreen> {
               height: 64,
               padding: const EdgeInsets.all(8),
               decoration:
-                  BoxDecoration(color: MFColors.accent, borderRadius: BorderRadius.circular(20)),
+                  BoxDecoration(color: MFColors.surface, borderRadius: BorderRadius.circular(20)),
               child: Image.asset('assets/logo.png', semanticLabel: 'MENTALITY FIT'),
             ),
           ]),
