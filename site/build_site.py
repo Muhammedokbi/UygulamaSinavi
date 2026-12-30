@@ -1,72 +1,126 @@
-# template.html + ekran görüntüleri -> tek dosya index.html (resimler gömülü)
-import base64, io, os, sys
-from PIL import Image
+"""template.html + ekran/ + yazitipi/ -> tek dosya index.html (her şey gömülü).
+
+Kullanım: pip install segno && python3 site/build_site.py
+"""
+import base64
+import os
+import re
+import urllib.parse
+
+import segno
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-APP = os.path.join(HERE, "..", "mentality_fit")
-SHOTS = os.path.join(APP, "ekran")
+APK_LINK = "https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentality_fit.apk"
 
-
-def b64(path, width=540, fmt="JPEG"):
-    im = Image.open(path)
-    if fmt == "JPEG":
-        im = im.convert("RGB")
-    if im.width > width:
-        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, fmt, quality=82, optimize=True)
-    mime = "image/jpeg" if fmt == "JPEG" else "image/png"
-    return f"data:{mime};base64," + base64.b64encode(buf.getvalue()).decode()
-
-
-def shot(name, width=540):
-    return b64(os.path.join(SHOTS, name), width)
-
-
-gallery = [
-    ("v3_home.png", "Antrenman"),
-    ("v2_hareket.png", "Hareket sayfası"),
-    ("v3_birlikte.png", "Birlikte yapalım"),
-    ("v3_tanisalim.png", "Sizi biraz tanıyalım"),
-    ("v3_oneriler.png", "Bugün bunları yap"),
-    ("v5_widget.png", "Ana ekran widget'ı"),
-    ("v2_kilitli_sekme.png", "Yakında gelecekler"),
+GALLERY = [
+    ("antrenman", "Antrenman"),
+    ("hareketler", "Ev ve salon hareketleri"),
+    ("hareket", "Hareket sayfası"),
+    ("sen", "Sen"),
+    ("birlikte-mi", "Birlikte mi, tek başına mı?"),
+    ("yemek", "Yemek"),
+    ("tarifler", "Tarifler"),
+    ("mutfagim", "Mutfağım"),
+    ("widgetlar", "Ana ekran widget'ları"),
+    ("antrenman-karanlik", "Karanlık tema"),
 ]
-gallery_html = "\n".join(
-    f'      <figure><img src="{shot(f, 460)}" alt="{c} ekranı" loading="lazy"><figcaption>{c}</figcaption></figure>'
-    for f, c in gallery
+SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
+FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
+GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
+TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
+
+
+def b64(*path):
+    with open(os.path.join(HERE, *path), "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+
+def font(family, name, weight, style):
+    def face(sub, rng):
+        return (
+            f'@font-face{{font-family:"{family}";font-weight:{weight};font-style:{style};font-display:swap;'
+            f'src:url(data:font/woff2;base64,{b64("yazitipi", f"{name}-{sub}-{weight}-{style}.woff2")}) format("woff2"){rng}}}'
+        )
+    return face("latin", "") + "\n" + face("latin-ext", f";unicode-range:{TR}")
+
+
+def logo(m, f):
+    return (
+        '<svg viewBox="0 118 512 276" aria-hidden="true">'
+        f'<path fill="{m}" d="M6.0 387.3L71.5 124.7L133.3 124.7L170.5 230.9L260.7 124.7L322.5 124.7L235.2 227.0L145.0 333.2L106.3 225.1L65.9 387.3Z"/>'
+        f'<path fill="{f}" d="M208.8 387.3L248.3 229.0L338.0 124.7L506.0 124.7L468.9 180.7L353.0 180.7L310.1 229.0L420.1 229.0L385.4 283.0L296.6 283.0L270.6 387.3Z"/></svg>'
+    )
+
+
+ICON = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112"/>'
+    '<path d="M51.0 363.7L104.7 148.3L155.4 148.3L185.9 235.4L259.9 148.3L310.6 148.3L239.0 232.2L165.0 319.3L133.3 230.7L100.1 363.7Z" fill="#fff"/>'
+    '<path d="M217.3 363.7L249.7 233.8L323.2 148.3L461.0 148.3L430.5 194.2L335.5 194.2L300.3 233.8L390.6 233.8L362.1 278.2L289.3 278.2L267.9 363.7Z" fill="#D30000"/></svg>'
 )
+DL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" '
+      'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>')
 
-squad = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
 
-
-def initials(name):
+def player(i, name):
     parts = name.split()
-    return (parts[0][0] + parts[-1][0]).upper()
+    first, last = " ".join(parts[:-1]), parts[-1]
+    body, trim = (("#D30000", "#000"), ("#000", "#D30000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 190" aria-hidden="true">'
+        f'<path fill="{body}" d="M66 8 28 24 4 74l34 18 12-20v112h100V72l12 20 34-18-24-50-38-16c-6 14-20 20-34 20S72 22 66 8z"/>'
+        f'<path fill="{trim}" d="M4 74l34 18 5-9L9 64zM196 74l-34 18-5-9 34-19zM66 8c6 14 20 20 34 20s28-6 34-20l-8-3c-5 10-15 15-26 15S79 15 74 5z"/>'
+        f'<text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">{first[0]}{last[0]}</text>'
+        f'</svg><h3>{first}<br>{last}</h3></li>'
+    )
 
 
-squad_html = "\n".join(
-    f'        <div class="player"><div class="avatar" aria-hidden="true">{initials(n)}</div>'
-    f"<h3>{n}</h3><p>Ekip üyesi</p></div>"
-    for n in squad
-)
+def cook(i, name):
+    body, trim = (("#000", "#D30000"), ("#D30000", "#000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 190" aria-hidden="true">'
+        f'<path fill="none" stroke="{trim}" stroke-width="8" d="M74 44V28a26 22 0 0 1 52 0v16M50 92 22 104M150 92l28 12"/>'
+        f'<path fill="{body}" d="M70 40h60c0 26 8 42 26 50v84c0 6-4 10-10 10H54c-6 0-10-4-10-10V90c18-8 26-24 26-50z"/>'
+        f'<path fill="none" stroke="{trim}" stroke-width="5" d="M66 146h68v24H66z"/>'
+        f'<text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
+    )
 
-apk = os.path.join(HERE, "mentality_fit.apk")
-size = f"{os.path.getsize(apk) / 1024 / 1024:.0f} MB" if os.path.exists(apk) else "APK"
 
-html = open(os.path.join(HERE, "template.html"), encoding="utf-8-sig").read()
-html = (
-    html.replace("{{LOGO}}", b64(os.path.join(APP, "assets", "logo.png"), 128, "PNG"))
-    .replace("{{IMG_HOME}}", shot("v4_logo_ana.png", 600))
-    .replace("{{IMG_EXERCISE}}", shot("v2_hareket.png"))
-    .replace("{{IMG_CAMERA}}", shot("v3_birlikte.png"))
-    .replace("{{IMG_PLAN}}", shot("v3_oneriler.png"))
-    .replace("{{IMG_WIDGET}}", shot("v5_widget.png"))
-    .replace("{{GALLERY}}", gallery_html)
-    .replace("{{SQUAD}}", squad_html)
-    .replace("{{APK_SIZE}}", size)
-    .replace("{{APK_LINK}}", sys.argv[1] if len(sys.argv) > 1 else "")
-)
-open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
+def gamer(i, name):
+    body, trim = (("#D30000", "#000"), ("#000", "#D30000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 150" aria-hidden="true">'
+        f'<path fill="{trim}" d="M46 22h32v16H46zM122 22h32v16h-32z"/>'
+        f'<path fill="{body}" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/>'
+        '<path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/>'
+        '<g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g>'
+        f'<text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
+    )
+
+
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span>" * 5
+qr = segno.make(APK_LINK, error="m", micro=False)
+qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
+    "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
+size = f"{os.path.getsize(os.path.join(HERE, 'mentality_fit.apk')) / 1024 / 1024:.0f} MB"
+
+html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+for key, value in {
+    "FONTS": "\n".join([font("Kanit", "kanit", 800, "italic"), font("Barlow", "barlow", 400, "normal"),
+                        font("Barlow", "barlow", 600, "normal")]),
+    "ICON": "data:image/svg+xml," + urllib.parse.quote(ICON),
+    "LOGO_RED": logo("#fff", "#000"),
+    "GALLERY": "\n".join(
+        f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
+        f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
+    "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
+    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
+    "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
+}.items():
+    html = html.replace("{{" + key + "}}", value)
+html = re.sub(r"\{\{IMG:([\w-]+)\}\}", lambda m: "data:image/webp;base64," + b64("ekran", m[1] + ".webp"), html)
+assert "{{" not in html, "doldurulmamış alan var"
+with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
+    f.write(html)
 print("index.html", round(len(html) / 1024), "KB, apk", size)
-
