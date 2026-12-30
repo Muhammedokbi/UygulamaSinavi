@@ -20,7 +20,7 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 
 | Bölüm | Ne yapar |
 |---|---|
-| **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. Set kaydı, günlük seri, su, yemek ve kilo özeti. İstenirse her gün "Hadi antrenmana" bildirimi. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
+| **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. "Odanda göster" karakteri telefonun AR desteğiyle odanın zeminine koyar. Set kaydı, günlük seri, su, yemek ve kilo özeti. İstenirse her gün "Hadi antrenmana" bildirimi. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
 | **Yemek** | Tarif Kutusu: 48 tarif, evdeki malzemeye göre arama, adım adım pişirme. Yenen porsiyon günlük kalori ve protein hedefine işlenir. |
 | **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. |
 | **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |

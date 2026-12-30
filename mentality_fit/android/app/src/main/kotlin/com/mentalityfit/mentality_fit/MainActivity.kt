@@ -7,11 +7,13 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var tarif: TarifKutusuBridge? = null
     private var pose: PoseBridge? = null
+    private var ar: ArBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         tarif = TarifKutusuBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        ar = ArBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         ModelBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "mentality_fit/storage")
@@ -108,6 +110,12 @@ class MainActivity : FlutterActivity() {
         pose?.onDestroy()
         pose = null
         super.onDestroy()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        ar?.onActivityResult(requestCode, data)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

@@ -5,6 +5,7 @@ import '../hareket/bilgi.dart';
 import '../hareket/canli_karakter.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'ar_screen.dart';
 import 'compose_screen.dart';
 import 'workout_tab.dart' show SetTile, fmtKg;
 
@@ -154,6 +155,14 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                     Text(ad, style: MFText.small),
                   ]),
               ]),
+            ],
+            if (_bilgi != null) ...[
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () => odandaGoster(context, e, _bilgi),
+                icon: const Icon(Icons.view_in_ar_rounded),
+                label: const Text('Nasıl yapılıyor? Odanda göster'),
+              ),
             ],
             const SizedBox(height: 14),
             const FutureBadge(text: 'Yapay zeka koçu kapalı, gelecekte'),

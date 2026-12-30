@@ -55,7 +55,7 @@ const guides = <String, List<GuideStep>>{
     (Icons.water_drop_rounded, 'Günün özeti',
         'Suyunu artı düğmesiyle ekle. Yediklerin ve kilon da aynı kartta görünür.'),
     (Icons.fitness_center_rounded, 'Hareketini seç',
-        'Ev ya da Salon\'u seç, listeden harekete dokun. Tek başına yaparsan figür gösterir, setini kaydedersin.'),
+        'Ev ya da Salon\'u seç, listeden harekete dokun. Tek başına yaparsan 3D karakter gösterir, istersen odana da gelir.'),
     (Icons.videocam_rounded, 'Birlikte yapalım',
         'Kamera hareketini izler, doğru ve yanlış tekrarları sayar. Her gün bir set girince serin uzar.'),
   ],

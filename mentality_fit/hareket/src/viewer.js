@@ -151,7 +151,7 @@ void main() { o = vec4(lit(lin(vCol), normalize(vNor), vPos, 1., shade(vSh), vCo
   const FS_FLOOR = `#version 300 es
 precision highp float;
 in vec3 vPos, vNor, vCol; in vec4 vSh; out vec4 o;
-uniform vec3 uBg; uniform float uMat;
+uniform vec3 uBg; uniform float uMat, uAr;
 ${LIGHT}
 float line(float d, float w) { float f = fwidth(d); return 1. - smoothstep(w - f, w + f, abs(d)); }
 void main() {
@@ -167,6 +167,8 @@ void main() {
   float sh = shade(vSh);
   c *= mix(vec3(.62, .66, .68), vec3(1.), sh);
   o = vec4(mix(c, uBg, smoothstep(1.9, 3.6, r)), 1.);
+  // In AR the real floor shows through; only the mat and the shadow are drawn.
+  if (uAr > .5) o = mix(vec4(0., 0., 0., (1. - shade(vSh)) * .42 * (1. - smoothstep(1.6, 2.6, r))), vec4(c, 1.), inMat);
 }`;
   const VS_DEPTH = `#version 300 es
 precision highp float;
@@ -536,6 +538,7 @@ precision mediump float; out vec4 o; void main() { o = vec4(1.); }`;
     _drawParts() { const gl = this.gl; this.parts.forEach(p => { gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0); }); }
 
     _viewProj(aspect, cssH, c) {
+      if (this.ar) { this.eye = this.ar.eye; return this.ar.vp; }
       const y = c.yaw * RAD, p = c.pitch * RAD, d = c.dist / this.zoom;
       this.eye = V.add(c.target, [Math.sin(y) * Math.cos(p) * d, Math.sin(p) * d, Math.cos(y) * Math.cos(p) * d]);
       const f = 1 / Math.tan(FOV / 2), n = 0.3, r = 30, off = this.aspect ? 0 : (this.insets.bottom - this.insets.top) / cssH;
@@ -617,7 +620,8 @@ precision mediump float; out vec4 o; void main() { o = vec4(1.); }`;
       const vp = this._viewProj(cv.width / cv.height, chh, this.cam);
       gl.useProgram(this.pFloor.p); this._common(this.pFloor.u, vp); gl.uniformMatrix4fv(this.pFloor.u.uModel, false, IDENT);
       gl.uniform3fv(this.pFloor.u.uBg, this.bg); gl.uniform1f(this.pFloor.u.uMat, this.props.includes('mat') ? 1 : this.props.includes('mat-side') ? 2 : 0);
-      if (!this.bare) { gl.bindVertexArray(this.meshFloor.vao); gl.drawArrays(gl.TRIANGLES, 0, this.meshFloor.n); }
+      gl.uniform1f(this.pFloor.u.uAr, this.ar ? 1 : 0);
+      if (!this.bare || this.ar) { gl.bindVertexArray(this.meshFloor.vao); gl.drawArrays(gl.TRIANGLES, 0, this.meshFloor.n); }
       gl.useProgram(this.pProp.p); this._common(this.pProp.u, vp);
       models.forEach(([m, mat]) => { gl.uniformMatrix4fv(this.pProp.u.uModel, false, mat); gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); });
       gl.enable(gl.CULL_FACE);
