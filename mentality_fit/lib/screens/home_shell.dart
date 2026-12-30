@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
-import 'ai_program_tab.dart';
+import 'coach_tab.dart';
 import 'food_scan_tab.dart';
 import 'game_tab.dart';
 import 'guide.dart';
@@ -13,7 +13,7 @@ import 'profile_tab.dart';
 import 'workout_tab.dart';
 
 /// Alt menü, soldan sağa: Medya ve Liste, Kamera, Yemek, Sen,
-/// AI Program, Oyun, Antrenman.
+/// AI Koç, Oyun, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
   @override
@@ -33,7 +33,7 @@ const _tabs = [
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
-  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Program', locked: true),
+  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Koç'),
   _Tab(Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyun', locked: true),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
 ];
@@ -41,7 +41,7 @@ const _tabs = [
 class _HomeShellState extends State<HomeShell> {
   int _index = 6; // açılışta Antrenman
 
-  static const _meal = 2;
+  static const _meal = 2, _coach = 4;
 
   void _go(int i) {
     setState(() => _index = i);
@@ -68,7 +68,7 @@ class _HomeShellState extends State<HomeShell> {
         const FoodScanTab(),
         MealTab(active: meal),
         const ProfileTab(),
-        const AiProgramTab(),
+        CoachTab(active: _index == _coach),
         const GameTab(),
         WorkoutTab(onOpenMeals: () => _go(_meal)),
       ]),

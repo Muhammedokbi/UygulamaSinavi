@@ -143,3 +143,36 @@ Widget dayCard(Book b, AppStore s, void Function(Recipe) details) {
     },
   );
 }
+
+/// Koçun kullandığı özet: favori tarifler ve hedefe uygun olanlar, bir
+/// porsiyonun gerçek değerleriyle.
+({List<String> favoriler, List<String> oneriler}) yemekOzeti(
+  Book b,
+  SharedPreferences prefs,
+  String owner,
+  SporBaglantisi spor,
+) {
+  final s = AppStore(
+    prefs,
+    profileId: owner.isEmpty ? AppStore.primary : owner,
+    spor: spor,
+  );
+  String line(Recipe r) {
+    final v = _portion(b, s, r);
+    return v == null
+        ? r.name
+        : '${r.name} (${v.kcal} kcal, ${v.protein} g protein)';
+  }
+
+  final result = (
+    favoriler: [
+      for (final r in b.recipes)
+        if (s.favorites.contains(r.id)) line(r),
+    ].take(5).toList(),
+    oneriler: spor.kcalGoal == 0
+        ? <String>[]
+        : [for (final r in goalRecipes(b, s)) line(r)],
+  );
+  s.dispose();
+  return result;
+}

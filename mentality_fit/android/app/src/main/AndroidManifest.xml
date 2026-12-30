@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Uygulama internete çıkmaz. İzni MediaPipe'ın Google'a kullanım istatistiği
-         gönderen parçası getiriyor; ikisi birlikte kapatılır. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <!-- İnternet yalnızca koçun modelini bir kez indirmek için (ModelBridge).
+         Kayıtlar telefondan çıkmaz; MediaPipe'ın istatistik gönderen parçası aşağıda kapalı. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

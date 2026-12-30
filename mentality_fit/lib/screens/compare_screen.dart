@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/store.dart';
 import '../data/topluluk.dart';
 import '../theme.dart';
+import 'compose_screen.dart' show confirmMedia;
 import 'post_card.dart';
 import 'workout_tab.dart' show fmtKg;
 
@@ -25,6 +26,7 @@ class _CompareScreenState extends State<CompareScreen> {
       });
 
   Future<void> _save(AppStore store, Post preview) async {
+    if (!await confirmMedia(context, preview) || !mounted) return;
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
     try {

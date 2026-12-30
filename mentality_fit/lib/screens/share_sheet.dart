@@ -6,7 +6,20 @@ import 'package:share_plus/share_plus.dart';
 
 import '../data/topluluk.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 import 'post_card.dart';
+
+/// Onay sorusunda gösterilen içerik: "Kartta fotoğraf, yazı, boy ve kilo var."
+String sharedContent(Post p) {
+  final parts = [
+    if (p.photoCount == 1) 'fotoğraf',
+    if (p.photoCount > 1) '${p.photoCount} fotoğraf',
+    if (p.text.isNotEmpty) 'yazı',
+    for (final (k, _) in p.stats) k[0].toLowerCase() + k.substring(1),
+  ];
+  if (parts.length < 2) return 'Kartta ${parts.join()} var.';
+  return 'Kartta ${parts.take(parts.length - 1).join(', ')} ve ${parts.last} var.';
+}
 
 /// Gönderilecek resmi önce gösterir, sonra telefonun paylaşım ekranını açar.
 Future<void> sharePost(BuildContext context, Post post) async {
@@ -39,6 +52,11 @@ class _ShareSheetState extends State<_ShareSheet> {
   String? _error;
 
   Future<void> _send() async {
+    final ok = await confirm(context,
+        title: 'Paylaşmak istediğine emin misin?',
+        text: '${sharedContent(widget.post)} Bu telefondan çıkar ve seçtiğin kişiye ya da uygulamaya gider.',
+        action: 'Evet, gönder');
+    if (!ok || !mounted) return;
     setState(() {
       _busy = true;
       _error = null;

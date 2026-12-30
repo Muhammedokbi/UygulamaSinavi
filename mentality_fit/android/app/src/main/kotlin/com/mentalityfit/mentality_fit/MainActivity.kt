@@ -12,6 +12,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         tarif = TarifKutusuBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        ModelBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "mentality_fit/storage")
             .setMethodCallHandler { call, result ->

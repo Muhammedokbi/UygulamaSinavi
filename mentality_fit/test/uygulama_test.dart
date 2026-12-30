@@ -391,7 +391,16 @@ void main() {
     await t.pumpAndSettle();
     await t.enterText(find.byType(TextField).last, 'İlk gün tamam');
     await t.pumpAndSettle();
+    // Her paylaşımda onay istenir; vazgeçince eklenmez.
     await t.tap(find.text('Medyaya ekle'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Kartta yazı, antrenman serisi ve su serisi var.'), findsOneWidget);
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    expect(s.posts, isEmpty);
+    await t.tap(find.text('Medyaya ekle'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Evet, paylaş'));
     await t.pumpAndSettle();
     expect(find.text('İlk gün tamam'), findsOneWidget);
     // Boy ve kilo elle seçilmedikçe karta girmez.

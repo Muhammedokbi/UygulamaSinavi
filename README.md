@@ -1,0 +1,74 @@
+<p align="center"><img src="mentality_fit/assets/logo_acik.png" alt="MENTALITY FIT logosu" width="180"></p>
+
+# MENTALITY FIT
+
+Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Flutter ile yazıldı. Kayıtlar telefonda durur.
+
+**[Son APK'yı indir](https://github.com/muhammedokbi/uygulamasinavi/releases/latest)**
+
+<p>
+<img src="docs/ekran/antrenman.webp" alt="Antrenman ekranı" width="200">
+<img src="docs/ekran/sen.webp" alt="Sen ekranı" width="200">
+<img src="docs/ekran/tarifler.webp" alt="Tarifler ekranı" width="200">
+<img src="docs/ekran/koc.webp" alt="MF Koç sohbeti" width="200">
+</p>
+
+## Bölümler
+
+| Bölüm | Ne yapar |
+|---|---|
+| **Antrenman** | Ev ve salon için 820 hareket. Set kaydı, günlük seri, su, yemek ve kilo özeti. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
+| **Yemek** | Tarif Kutusu: 48 tarif, evdeki malzemeye göre arama, adım adım pişirme. Yenen porsiyon günlük kalori ve protein hedefine işlenir. |
+| **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. |
+| **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |
+| **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, ana ekran widget'ları. |
+| **Kamera, Oyun** | Hazırlanıyor. |
+
+## Kurulum
+
+1. [Releases](https://github.com/muhammedokbi/uygulamasinavi/releases/latest) sayfasından `.apk` dosyasını indir.
+2. Dosyayı aç. Android sorarsa bu kaynaktan yüklemeye izin ver.
+
+Android 7 ve üstü, 64 bit (arm64) telefon gerekir.
+
+## Yapay zeka
+
+MF Koç, TÜBİTAK BİLGEM'in Bilge 9B modelinden geliştirilen [OpenZeka-Bilge-9B](https://huggingface.co/bartowski/OPENZEKA_OpenZeka-Bilge-9B-V1.0-GGUF) ile **telefonun içinde** çalışır. Sohbet hiçbir sunucuya gitmez.
+
+- Model APK'nın içinde değildir. AI Koç bölümündeki "İndir" düğmesiyle bir kez, Wi-Fi üzerinden iner (yaklaşık 4,2 GB).
+- En az 8 GB bellekli telefon ister. Model yokken koç, kayıtlardan hazır cevap verir ve bunu ekranda belirtir.
+- Yapay zekanın cevapları yanlış olabilir, tıbbi tavsiye yerine geçmez.
+
+[Bilge ile geliştirilmiştir (Built with Bilge)](https://bilge.gov.tr/license). MENTALITY FIT, TÜBİTAK'ın ürünü değildir.
+
+## Gizlilik
+
+Hesap, kayıtlar, fotoğraflar ve sohbet telefonda saklanır. İnternet izni modeli indirmek içindir. Bir paylaşım ancak "Gönder" denip onaylanınca telefondan çıkar.
+
+## Geliştirme
+
+Flutter 3.50 ve Android SDK gerekir.
+
+```bash
+cd mentality_fit
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release --split-per-abi --target-platform android-arm64
+```
+
+| Klasör | İçerik |
+|---|---|
+| `mentality_fit/lib/screens` | Ekranlar |
+| `mentality_fit/lib/data` | Kayıtlar, hareketler, tekrar sayacı |
+| `mentality_fit/lib/koc` | Yapay zeka koçu |
+| `mentality_fit/lib/tarif_kutusu` | Yemek bölümü |
+| `mentality_fit/lib/kopru` | Yemek ile spor arasındaki bağlantı |
+| `site` | Tanıtım sitesi |
+
+## Kaynaklar
+
+- [Tarif Kutusu](https://github.com/Alp-a-max/tarif_kutusu_flutter): Yemek bölümü. Fotoğraf, tarif ve yazı tipi atıfları [`lib/tarif_kutusu/licenses`](mentality_fit/lib/tarif_kutusu/licenses) klasöründe.
+- [free-exercise-db](https://github.com/yuhonas/free-exercise-db): hareket listesi.
+- [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker): kamerayla vücut takibi.
+- [llamadart](https://pub.dev/packages/llamadart): modeli telefonda çalıştırma.

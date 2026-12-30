@@ -9,6 +9,7 @@ import '../theme.dart' show MFColors;
 import 'accounts.dart';
 import 'coach.dart';
 import 'movement_guides.dart';
+import 'sohbet.dart';
 import 'topluluk.dart';
 export 'coach.dart' show BodyProfile;
 
@@ -267,7 +268,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -288,6 +289,12 @@ class AppStore extends ChangeNotifier {
   /// Sıralamada görünmeye onay verildiyse seçilen ülkenin kodu, yoksa null.
   /// Onay yalnızca bu telefondaki liste içindir; liste internete açılırsa yeniden sorulmalı.
   String? listCountry;
+
+  /// Koçla sohbet, eskiden yeniye.
+  final List<KocMesaji> chat = [];
+
+  /// Kullanıcının koça kendisi hakkında söyledikleri; her satır ayrı bilgi.
+  String coachNote = '';
 
   /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafları.
   List<Uint8List> draftPhotos = [];
@@ -398,6 +405,10 @@ class AppStore extends ChangeNotifier {
       ..clear()
       ..addAll(list('posts', Post.fromJson));
     listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
+    chat
+      ..clear()
+      ..addAll(list('sohbet', KocMesaji.fromJson));
+    coachNote = (signedIn ? _prefs.getString(_k('kocNotu')) : null) ?? '';
     draftPhotos = [];
     photo = null;
     unawaited(_loadPhoto());
@@ -537,6 +548,29 @@ class AppStore extends ChangeNotifier {
   Future<void> _savePosts() async {
     await _prefs.put({_k('posts'): _encode(posts.map((e) => e.toJson()))});
     notifyListeners();
+  }
+
+  // ---------------- Koç ----------------
+
+  static const _maxChat = 60;
+
+  Future<void> addChat(KocMesaji m) async {
+    chat.add(m);
+    if (chat.length > _maxChat) chat.removeRange(0, chat.length - _maxChat);
+    notifyListeners();
+    await _prefs.put({_k('sohbet'): _encode(chat.map((e) => e.toJson()))});
+  }
+
+  Future<void> clearChat() async {
+    chat.clear();
+    notifyListeners();
+    await _prefs.put({_k('sohbet'): null});
+  }
+
+  Future<void> setCoachNote(String text) async {
+    coachNote = text.trim();
+    notifyListeners();
+    await _prefs.put({_k('kocNotu'): coachNote.isEmpty ? null : coachNote});
   }
 
   // ---------------- Tema ----------------

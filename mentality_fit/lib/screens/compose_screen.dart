@@ -8,7 +8,14 @@ import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import 'post_card.dart';
+import 'share_sheet.dart' show sharedContent;
 import 'workout_tab.dart' show fmtKg;
+
+/// Medya'ya eklenen her paylaşımdan önce sorulur.
+Future<bool> confirmMedia(BuildContext context, Post post) => confirm(context,
+    title: 'Paylaşmak istediğine emin misin?',
+    text: '${sharedContent(post)} Medya bölümüne eklenir ve bu telefonda durur.',
+    action: 'Evet, paylaş');
 
 /// Uygulamanın herhangi bir yerinden Medya'ya paylaşım başlatır.
 Future<void> shareToMedia(BuildContext context,
@@ -76,6 +83,11 @@ class _ComposeScreenState extends State<ComposeScreen> {
   }
 
   Future<void> _save(AppStore store, List<(String, String)> stats) async {
+    if (widget.edit == null) {
+      final ok = await confirmMedia(
+          context, Post(at: DateTime.now(), text: _text.text.trim(), bytes: _photos, stats: stats));
+      if (!ok || !mounted) return;
+    }
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
     final edit = widget.edit;

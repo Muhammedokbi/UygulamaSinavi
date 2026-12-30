@@ -35,9 +35,13 @@ const guides = <String, List<GuideStep>>{
     (Icons.dark_mode_rounded, 'Tema ve widget\'lar',
         'Üstteki ay simgesi karanlık temayı açar. Widget\'lar ve su hatırlatıcısı da bu sayfanın altında.'),
   ],
-  'AI Program': [
-    (Icons.auto_awesome_rounded, 'Yapay zeka programı',
-        'Hedefine ve haftalık gün sayına göre sana özel program hazırlayacak. Bu bölüm henüz kapalı, gelecekte açılacak.'),
+  'AI Koç': [
+    (Icons.auto_awesome_rounded, 'Koçuna sor',
+        'Ne yiyeceğini, ne çalışacağını sor. Koç adını, boyunu, kilonu, favori yemeklerini, serilerini ve paylaşımlarını bilerek cevap verir.'),
+    (Icons.download_rounded, 'Bilge\'yi indir',
+        'Cevapları TÜBİTAK\'ın Bilge modeli telefonunun içinde yazar. Model bir kez iner, sonra internet gerekmez.'),
+    (Icons.lock_rounded, 'Yazdıkların telefonda kalır',
+        'Sohbet ve kayıtların hiçbir yere gönderilmez. Koçun neleri bildiğine üstteki kişi simgesinden bak.'),
   ],
   'Oyun': [
     (Icons.sports_esports_rounded, 'Set arası oyun',
