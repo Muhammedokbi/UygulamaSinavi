@@ -37,7 +37,7 @@ Future<void> shareToMedia(BuildContext context,
           exercise: exercise)));
   if (added == true) {
     messenger.showSnackBar(
-        const SnackBar(content: Text('Medyaya eklendi. Medya ve Liste bölümünde duruyor.')));
+        const SnackBar(content: Text('Medyaya eklendi.')));
   }
 }
 
