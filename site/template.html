@@ -94,6 +94,10 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-height:620px}
 .pair .phone{align-self:start}.pair .phone:last-child{margin-top:70px}
 
+/* Koç */
+.coach .g{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.coach p{margin-top:20px}
+
 /* Medya ön izlemesi */
 .social{background:var(--ink);color:#fff}
 .social .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,372px);gap:clamp(32px,7vw,110px);align-items:center}
@@ -176,7 +180,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 
 /* Gelecek */
 .next{background:var(--red);color:#fff;clip-path:polygon(0 4vw,100% 0,100% calc(100% - 4vw),0 100%);padding-block:clamp(96px,11vw,150px)}
-.next ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.next ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .next svg{width:48px;height:48px;margin-bottom:16px}
 .next p{margin-top:8px}
 
@@ -213,7 +217,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 @media(max-width:860px){
   body{font-size:17px}
   nav{display:none}
-  .hero .g,.cam .g,.get .g,.theme .g,.food .g,.social .g{grid-template-columns:minmax(0,1fr)}
+  .hero .g,.cam .g,.get .g,.theme .g,.food .g,.social .g,.coach .g{grid-template-columns:minmax(0,1fr)}
   .hero .t{padding-block:14px 0}
   .hero .g{gap:30px}
   .duo{min-height:0;height:min(112vw,560px)}
@@ -222,6 +226,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day{grid-template-columns:minmax(0,1fr);max-width:440px}
   .day .crop{aspect-ratio:1/.95}
+  .coach .phone{order:1;width:min(340px,100%);margin-inline:auto}
   .live{width:min(372px,100%);margin-inline:auto}
   .food .t{padding-bottom:0}.pair{gap:14px;max-height:92vw}.pair .phone:last-child{margin-top:40px}
   .next ul,.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
@@ -237,7 +242,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#medya">Medya</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
@@ -306,6 +311,15 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Krem ve karanlık tema arasında kaydır"></div>
 </div></section>
 
+<section class="coach" id="koc"><div class="in g">
+  <div class="phone"><img src="{{IMG:koc}}" width="780" height="1688" loading="lazy" alt="MF Koç sohbeti: bugün ne yenebileceğini, kiloyu ve serileri kayıtlardan cevaplıyor"></div>
+  <div><h2>Koç, kayıtlara bakıp cevap verir</h2>
+    <p>MF Koç adı, boyu, kiloyu, hedefi, serileri, yenenleri ve son paylaşımları bilir. Sohbette söylenen en sevilen yemeği ya da alerjiyi de aklında tutar.</p>
+    <p>Yapay zeka modeli telefonun içinde çalışır, yazılanlar dışarı çıkmaz. Model APK'ya dahil değildir, AI Koç bölümünden bir kez iner: yaklaşık 4,2 GB. Sonrasında internet gerekmez.</p>
+    <p>Model en az 8 GB bellekli telefon ister. Model yokken koç, bu ekranda olduğu gibi kayıtlardan hazır cevap verir ve bunu altına yazar.</p>
+    <p class="tiny"><a href="https://bilge.gov.tr/license">Bilge ile geliştirilmiştir</a>. Model, TÜBİTAK'ın Bilge modelinden geliştirilmiştir. MENTALITY FIT, TÜBİTAK'ın ürünü değildir.</p></div>
+</div></section>
+
 <section class="social" id="medya"><div class="in g">
   <div class="t"><h2>Seriler listede, paylaşımlar medyada</h2>
     <p>Buradaki telefon bir ön izleme, dokununca çalışır. Artıyla yazı ya da fotoğraf eklenebilir, kart ve hikaye boyu denenebilir.</p>
@@ -313,6 +327,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
       <li><b>Dört fotoğrafa kadar</b> tek paylaşım, akış ya da ızgara görünümü</li>
       <li><b>Öncesi ve sonrası</b> iki fotoğrafı tarihleriyle yan yana koyar</li>
       <li><b>Her yerden paylaşma</b> tarif, hareket, günün setleri ve yenenler için</li>
+      <li><b>Her paylaşımda onay</b> kartta ne olduğunu yazar ve emin misin diye sorar</li>
       <li><b>Sıralama</b> ülke, boy, kilo, antrenman serisi ve su serisini gösterir, girmeden önce onay sorulur</li>
     </ul>
     <p>Uygulamada paylaşımlar telefonda durur, arkadaşlara kart olarak gönderilir.</p>
@@ -336,7 +351,6 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <section class="next"><div class="in">
   <h2>Sırada bunlar var</h2>
   <ul>
-    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20 6l4 13 13 4-13 4-4 13-4-13L3 23l13-4zM38 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM38 32l1.500 4.500L44 38l-4.500 1.500L38 44l-1.500-4.500L32 38l4.500-1.500z"/></svg><h3>AI Program</h3><p>Hedefe, seviyeye ve haftalık gün sayısına göre antrenman programı.</p></li>
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 11h20c6 0 9 5 10 13l1 9c0 6-7 7-10 2l-3-4H16l-3 4c-3 5-10 4-10-2l1-9c1-8 4-13 10-13z"/><path stroke="#D30000" stroke-width="3" stroke-linecap="round" d="M16 17v8M12 21h8"/><g fill="#D30000"><circle cx="31" cy="24" r="2.300"/><circle cx="35" cy="18" r="2.300"/></g></svg><h3>Oyun</h3><p>Set aralarında oynanacak bir oyun.</p></li>
     <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama</h3><p>Liste internete açılınca başka sporcular da burada sıralanacak.</p></li>
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M17 8h14l3 6h7c2 0 4 2 4 4v20c0 2-2 4-4 4H7c-2 0-4-2-4-4V18c0-2 2-4 4-4h7z"/><circle cx="24" cy="27" r="8" fill="none" stroke="#D30000" stroke-width="3.500"/></svg><h3>Yemek kamerası</h3><p>Tabağın fotoğrafından yemek analizi.</p></li>
@@ -372,7 +386,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Eski sürüm yüklüyse yenisi üstüne kurulmaz. Önce eskisini kaldırmak gerekir, içindeki kayıtlar da silinir.</p>
+    <p class="note">Sürüm 1.1.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
@@ -457,7 +471,10 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     open(`<h4>Yeni paylaşım</h4>${photo?`<img class="pv" src="${photo}" alt="Seçilen fotoğraf">`:''}<textarea id="ptx" maxlength="500" aria-label="Paylaşım yazısı" placeholder="Bugün nasıl geçti?"></textarea><p style="margin:12px 0 8px"><b>Karta eklensin</b></p><div class="chips"><button type="button" data-a="st" data-v="13 gün|Antrenman serisi" ${pr(true)}>Antrenman serisi: 13 gün</button><button type="button" data-a="st" data-v="6 gün|Su serisi" ${pr(true)}>Su serisi: 6 gün</button></div><button type="button" class="go" data-a="save" ${photo?'':'disabled'}>Medyaya ekle</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Yeni paylaşım');
     $('ptx').oninput=e=>{sheet.querySelector('[data-a=save]').disabled=!photo&&!e.target.value.trim()};
   }
-  function send(p,story){open(`<div class="seg"><button type="button" data-a="size" data-v="${p.id}|0" ${pr(!story)}>Kart</button><button type="button" data-a="size" data-v="${p.id}|1" ${pr(story)}>Hikaye</button></div><div class="card${story?' story':''}"><div class="lg">{{LOGO_CARD}}MENTALITY FIT</div>${pic(p)}${body(p)}</div><p class="hint">Ön izlemede gönderme kapalı. Uygulamada kart resim olarak hazırlanır, kime gideceği sonraki ekranda seçilir.</p><button type="button" class="x" data-a="close">Kapat</button>`,'Gönderilecek kart')}
+  function send(p,story){open(`<div class="seg"><button type="button" data-a="size" data-v="${p.id}|0" ${pr(!story)}>Kart</button><button type="button" data-a="size" data-v="${p.id}|1" ${pr(story)}>Hikaye</button></div><div class="card${story?' story':''}"><div class="lg">{{LOGO_CARD}}MENTALITY FIT</div>${pic(p)}${body(p)}</div><button type="button" class="go" data-a="ask" data-v="${p.id}">Gönder</button><button type="button" class="x" data-a="close">Kapat</button>`,'Gönderilecek kart')}
+  const has=p=>{const l=[p.cmp?'2 fotoğraf':p.img?'fotoğraf':'',p.tx?'yazı':'',...p.st.map(x=>x[1][0].toLocaleLowerCase('tr')+x[1].slice(1))].filter(Boolean);return 'Kartta '+(l.length>1?l.slice(0,-1).join(', ')+' ve ':'')+l[l.length-1]+' var.'};
+  const ask=(p,t,a,y)=>open(`<h4>Paylaşmak istediğine emin misin?</h4><p style="margin-top:12px">${has(p)} ${t}</p><button type="button" class="go" data-a="${a}">${y}</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Paylaşım onayı');
+  let wait=null;
   const byId=v=>posts.find(p=>p.id===+v);
   app.onclick=e=>{
     if(e.target===sheet){drop();close();return}
@@ -472,8 +489,12 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     else if(a==='photo'){pick.value='';pick.click()}
     else if(a==='text')compose();
     else if(a==='st')b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
-    else if(a==='save'){const t=new Date(),st=[...sheet.querySelectorAll('[data-a=st][aria-pressed=true]')].map(x=>x.dataset.v.split('|'));
-      posts.unshift({id:++n,own:1,tag:'',day:`Bugün, ${String(t.getHours()).padStart(2,'0')}.${String(t.getMinutes()).padStart(2,'0')}`,img:photo,tx:$('ptx').value.trim(),st});photo='';page='media';grid=false;tag='';render();close();scr.scrollTop=0}
+    else if(a==='save'){const st=[...sheet.querySelectorAll('[data-a=st][aria-pressed=true]')].map(x=>x.dataset.v.split('|'));
+      wait={own:1,tag:'',img:photo,tx:$('ptx').value.trim(),st};ask(wait,'Medya bölümüne eklenir ve bu telefonda durur.','yes','Evet, paylaş')}
+    else if(a==='yes'){const t=new Date();
+      posts.unshift({...wait,id:++n,day:`Bugün, ${String(t.getHours()).padStart(2,'0')}.${String(t.getMinutes()).padStart(2,'0')}`});photo='';page='media';grid=false;tag='';render();close();scr.scrollTop=0}
+    else if(a==='ask')ask(byId(v),'Bu telefondan çıkar ve seçtiğin kişiye ya da uygulamaya gider.','sent','Evet, gönder');
+    else if(a==='sent')open('<h4>Ön izlemede gönderme kapalı</h4><p style="margin-top:12px">Uygulamada burada telefonun paylaşım ekranı açılır ve kartın kime gideceği seçilir.</p><button type="button" class="x" data-a="close">Kapat</button>','Gönderme kapalı');
     else if(a==='send')send(byId(v),false);
     else if(a==='size'){const q=v.split('|');send(byId(q[0]),q[1]==='1');sheet.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
     else if(a==='close'){drop();close()}
