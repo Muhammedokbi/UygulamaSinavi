@@ -98,6 +98,12 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .coach .g{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
 .coach p{margin-top:20px}
 
+/* Oyun */
+.play{background:var(--sand)}
+.play .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.play p{margin-top:20px}.play .feat li{border-color:#C9B48C}
+.play .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+
 /* Medya ön izlemesi */
 .social{background:var(--ink);color:#fff}
 .social .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,372px);gap:clamp(32px,7vw,110px);align-items:center}
@@ -180,7 +186,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 
 /* Gelecek */
 .next{background:var(--red);color:#fff;clip-path:polygon(0 4vw,100% 0,100% calc(100% - 4vw),0 100%);padding-block:clamp(96px,11vw,150px)}
-.next ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.next ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:36px}
 .next svg{width:48px;height:48px;margin-bottom:16px}
 .next p{margin-top:8px}
 
@@ -219,7 +225,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 @media(max-width:860px){
   body{font-size:17px}
   nav{display:none}
-  .hero .g,.cam .g,.get .g,.theme .g,.food .g,.social .g,.coach .g{grid-template-columns:minmax(0,1fr)}
+  .hero .g,.cam .g,.get .g,.theme .g,.food .g,.social .g,.coach .g,.play .g{grid-template-columns:minmax(0,1fr)}
   .hero .t{padding-block:14px 0}
   .hero .g{gap:30px}
   .duo{min-height:0;height:min(112vw,560px)}
@@ -245,7 +251,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#oyun">Oyun</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
@@ -302,7 +308,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 
 <section class="food" id="yemek"><div class="in g">
   <div class="t"><h2>Yemek de hedefe sayılır</h2><p>48 tarif, adım adım pişirme ve evdeki malzemeye göre arama. Spor hedefine uygun tarifler önerilir.</p><p>"Yedim, güne ekle" düğmesi porsiyonun kalorisini ve proteinini günün hedefine yazar.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, tarçınlı sütlaç"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, patlıcan musakka"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
 </div></section>
 
 <section class="theme"><div class="g">
@@ -343,6 +349,18 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   </div></div>
 </div></section>
 
+<section class="play" id="oyun"><div class="in g">
+  <div><h2>Setler ejderhayı güçlendirir</h2>
+    <p>My Fit Arena, üç yetenekle oynanan ve en çok 90 saniye süren bir ejderha savaşı. Ejderhanın gücü spor kayıtlarından gelir:</p>
+    <ul class="feat">
+      <li><b>Kuvvet</b> yapılan setlerle artar</li>
+      <li><b>Enerji</b> su serisi ve yemek kayıtlarıyla artar</li>
+      <li><b>Dayanıklılık</b> antrenman serisi ve haftalık antrenman günleriyle artar</li>
+    </ul>
+    <p>Maç bitince altın ve XP gelir, sonuç Medya'da paylaşılabilir. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:oyun-lobi}}" width="780" height="1688" loading="lazy" alt="My Fit Arena lobisi: mavi ejderha, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-savas}}" width="780" height="1688" loading="lazy" alt="Arenada iki ejderhanın savaşı ve üç yetenek düğmesi"></div></div>
+</div></section>
+
 <section class="shots" id="ekranlar">
   <div class="in"><h2>Ekranlar</h2></div>
   <div class="strip" tabindex="0" role="group" aria-label="Ekran görüntüleri, yana kaydırılır">
@@ -354,7 +372,6 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <section class="next"><div class="in">
   <h2>Sırada bunlar var</h2>
   <ul>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 11h20c6 0 9 5 10 13l1 9c0 6-7 7-10 2l-3-4H16l-3 4c-3 5-10 4-10-2l1-9c1-8 4-13 10-13z"/><path stroke="#D30000" stroke-width="3" stroke-linecap="round" d="M16 17v8M12 21h8"/><g fill="#D30000"><circle cx="31" cy="24" r="2.300"/><circle cx="35" cy="18" r="2.300"/></g></svg><h3>Oyun</h3><p>Set aralarında oynanacak bir oyun.</p></li>
     <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama</h3><p>Liste internete açılınca başka sporcular da burada sıralanacak.</p></li>
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M17 8h14l3 6h7c2 0 4 2 4 4v20c0 2-2 4-4 4H7c-2 0-4-2-4-4V18c0-2 2-4 4-4h7z"/><circle cx="24" cy="27" r="8" fill="none" stroke="#D30000" stroke-width="3.500"/></svg><h3>Yemek kamerası</h3><p>Tabağın fotoğrafından yemek analizi.</p></li>
   </ul>
@@ -392,12 +409,12 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Sürüm 1.1.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
+    <p class="note">Sürüm 1.2.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
 </main>
-<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Ön izlemedeki yemek fotoğrafları: Sara Goldsmith (CC BY 2.0) ve E4024 (CC BY-SA 4.0), Wikimedia Commons, kırpıldı. Sütlaç fotoğrafı: stu_spivack, Wikimedia Commons, CC BY-SA 2.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
+<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Ön izlemedeki yemek fotoğrafları: Sara Goldsmith (CC BY 2.0) ve E4024 (CC BY-SA 4.0), Wikimedia Commons, kırpıldı. Musakka fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
 
 <script>
 {

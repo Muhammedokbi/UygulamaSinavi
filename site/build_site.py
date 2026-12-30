@@ -22,6 +22,7 @@ GALLERY = [
     ("tarifler", "Tarifler"),
     ("mutfagim", "Mutfağım"),
     ("koc", "MF Koç"),
+    ("oyun-lobi", "My Fit Arena"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
     ("ogretici", "Bölüm öğreticisi"),
@@ -35,7 +36,7 @@ GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 TRIO = {
     "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("antrenman", "Antrenman"), ("koc", "MF Koç"), ("medya", "Medya")]),
     "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
-    "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", []),
+    "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-lobi", "Lobi"), ("oyun-savas", "Savaş"), ("oyun-zafer", "Maç sonu")]),
 }
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
