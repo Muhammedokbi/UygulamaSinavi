@@ -21,6 +21,7 @@ GALLERY = [
     ("yemek", "Yemek"),
     ("tarifler", "Tarifler"),
     ("mutfagim", "Mutfağım"),
+    ("koc", "MF Koç"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
     ("ogretici", "Bölüm öğreticisi"),
