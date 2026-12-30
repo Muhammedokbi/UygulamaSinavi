@@ -11,6 +11,7 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 <img src="docs/ekran/sen.webp" alt="Sen ekranı" width="200">
 <img src="docs/ekran/tarifler.webp" alt="Tarifler ekranı" width="200">
 <img src="docs/ekran/koc.webp" alt="MF Koç sohbeti" width="200">
+<img src="docs/ekran/oyun.webp" alt="My Fit Arena savaşı" width="200">
 </p>
 
 ## Bölümler
@@ -22,7 +23,8 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 | **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. |
 | **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |
 | **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, ana ekran widget'ları. |
-| **Kamera, Oyun** | Hazırlanıyor. |
+| **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderhanın gücü set, su, yemek ve seri kayıtlarından gelir. Rakibi bilgisayar oynar, internet gerekmez. |
+| **Kamera** | Hazırlanıyor. |
 
 ## Kurulum
 
@@ -63,7 +65,10 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 | `mentality_fit/lib/data` | Kayıtlar, hareketler, tekrar sayacı |
 | `mentality_fit/lib/koc` | Yapay zeka koçu |
 | `mentality_fit/lib/tarif_kutusu` | Yemek bölümü |
-| `mentality_fit/lib/kopru` | Yemek ile spor arasındaki bağlantı |
+| `mentality_fit/lib/oyun` | Oyunun ekranları ve telefondaki rakip |
+| `mentality_fit/oyun/arena_core` | Oyunun kuralları |
+| `mentality_fit/oyun/server` | Çevrimiçi maçlar için sunucu; uygulama henüz kullanmıyor |
+| `mentality_fit/lib/kopru` | Yemek ve oyun ile spor arasındaki bağlantı |
 | `site` | Tanıtım sitesi |
 
 ## Kaynaklar

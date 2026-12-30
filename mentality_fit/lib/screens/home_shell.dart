@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../oyun/lobby_screen.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import 'coach_tab.dart';
 import 'food_scan_tab.dart';
-import 'game_tab.dart';
 import 'guide.dart';
 import 'meal_tab.dart';
 import 'media_list_tab.dart';
@@ -34,14 +34,14 @@ const _tabs = [
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
   _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Koç'),
-  _Tab(Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyun', locked: true),
+  _Tab(Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyun'),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
 ];
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 6; // açılışta Antrenman
 
-  static const _meal = 2, _coach = 4;
+  static const _meal = 2, _coach = 4, _game = 5;
 
   void _go(int i) {
     setState(() => _index = i);
@@ -69,7 +69,7 @@ class _HomeShellState extends State<HomeShell> {
         MealTab(active: meal),
         const ProfileTab(),
         CoachTab(active: _index == _coach),
-        const GameTab(),
+        LobbyScreen(active: _index == _game),
         WorkoutTab(onOpenMeals: () => _go(_meal)),
       ]),
       bottomNavigationBar: typing ? null : _NavBar(
