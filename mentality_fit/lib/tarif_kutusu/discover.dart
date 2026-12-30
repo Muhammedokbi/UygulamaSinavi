@@ -405,6 +405,7 @@ class _HomeState extends State<Home> {
                 heading('Kaldığın yerden'),
                 for (final r in sessions) ...[resume(r), gap(12)],
               ],
+              dayCard(b, s, details),
               heading(
                 'Hızlı seçimler',
                 end: TextButton(

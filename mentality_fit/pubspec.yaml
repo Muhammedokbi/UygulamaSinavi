@@ -42,6 +42,7 @@ dependencies:
   google_mlkit_pose_detection: ^1.0.3
   # Tarif Kutusu (Yemek sekmesi)
   shared_preferences: ^2.5.3
+  crypto: ^3.0.0
   flutter_svg: ^2.2.0
 dev_dependencies:
   flutter_test:
@@ -66,6 +67,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/egzersiz/
     - assets/tarif_kutusu/data/
     - assets/tarif_kutusu/images/
   fonts:

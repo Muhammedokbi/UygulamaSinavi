@@ -1,14 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import '../widgets/common.dart';
 import 'ai_program_tab.dart';
 import 'food_scan_tab.dart';
 import 'meal_tab.dart';
 import 'profile_tab.dart';
 import 'workout_tab.dart';
 
-/// Alt menü. Sekmeler sağdan sola numaralı:
-/// 1 Antrenman (en sağ), 2 AI Program, 3 Profil (orta), 4 Yemek, 5 Kamera (en sol).
+/// Alt menü, soldan sağa: Medya ve Liste (girilmez), Kamera, Yemek, Sen,
+/// AI Program, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
   @override
@@ -24,6 +25,7 @@ class _Tab {
 }
 
 const _tabs = [
+  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste', locked: true),
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
@@ -32,9 +34,20 @@ const _tabs = [
 ];
 
 class _HomeShellState extends State<HomeShell> {
-  int _index = 4; // açılışta Antrenman
+  int _index = 5; // açılışta Antrenman
 
-  static const _meal = 1;
+  static const _media = 0;
+  static const _meal = 2;
+
+  void _go(int i) {
+    if (i != _media) return setState(() => _index = i);
+    // Bu bölüme girilmez, yalnızca ne geleceği anlatılır.
+    showFutureSheet(context, icon: Icons.groups_rounded, title: 'Medya ve Liste', items: const [
+      (Icons.emoji_events_rounded, 'Toplanan puanlara göre başarı listesi'),
+      (Icons.monitor_weight_rounded, 'Verilen kiloların listesi'),
+      (Icons.photo_library_rounded, 'Gelişimin paylaşıldığı sosyal medya alanı'),
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,15 +57,16 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       resizeToAvoidBottomInset: !meal,
       body: IndexedStack(index: _index, children: [
+        const SizedBox.shrink(),
         const FoodScanTab(),
         MealTab(active: meal),
         const ProfileTab(),
         const AiProgramTab(),
-        const WorkoutTab(),
+        WorkoutTab(onOpenMeals: () => _go(_meal)),
       ]),
       bottomNavigationBar: typing ? null : _NavBar(
         index: _index,
-        onTap: (i) => setState(() => _index = i),
+        onTap: _go,
       ),
     );
   }
@@ -77,7 +91,7 @@ class _NavBar extends StatelessWidget {
         children: [
           for (var i = 0; i < _tabs.length; i++)
             Expanded(
-              child: i == 2
+              child: i == 3
                   ? _CenterItem(tab: _tabs[i], selected: index == i, onTap: () => onTap(i))
                   : _Item(tab: _tabs[i], selected: index == i, onTap: () => onTap(i)),
             ),
@@ -119,13 +133,15 @@ class _Item extends StatelessWidget {
                 ),
             ]),
             const SizedBox(height: 4),
-            Text(tab.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 11,
-                    color: color,
-                    fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(tab.label,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: color,
+                      fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+            ),
           ]),
         ),
       ),

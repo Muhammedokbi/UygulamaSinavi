@@ -174,6 +174,7 @@ class Detail extends StatelessWidget {
                         ),
                       ],
                     ),
+                    ateButton(c, b, s, r),
                     gap(12),
                     videoButton(c, r),
                     heading(

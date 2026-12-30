@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'baglanti.dart';
 import 'models.dart';
 import 'clocks.dart';
 
@@ -126,7 +127,11 @@ class AppStore extends ChangeNotifier {
     save();
   }
 
-  AppStore(this.prefs, {this.profileId = primary}) {
+  /// Spor tarafıyla bağlantı; yoksa null.
+  final SporBaglantisi? spor;
+
+  AppStore(this.prefs, {this.profileId = primary, this.spor}) {
+    name = spor?.name?.split(' ').first ?? name;
     introduced = prefs.getBool(introKey) ?? false;
     try {
       final raw = prefs.getString(dataKey);
@@ -155,7 +160,7 @@ class AppStore extends ChangeNotifier {
         avatar = (j['avatar'] as int? ?? 0).clamp(0, 5);
         oven = j['oven'] as int? ?? 0;
         titleKey = j['titleKey'] ?? '';
-        name = j['name'] ?? 'Aşçı';
+        name = j['name'] ?? name;
         seal = j['seal'] ?? 'Apron';
         vegetarian = j['vegetarian'] ?? false;
         quick = j['quick'] ?? false;

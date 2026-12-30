@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mf_widget_description">Serini ve günlük antrenman hedefini gösterir</string>
+    <string name="mf_water_description">Bugün içilen su. Düğmesiyle bir bardak ekler</string>
+    <string name="mf_week_description">Bu hafta antrenman yapılan gün sayısı</string>
+    <string name="mf_weight_description">Son kilo ve başlangıçtan beri değişim</string>
+    <string name="mf_meal_description">Günün kalorisi ve proteini</string>
 </resources>

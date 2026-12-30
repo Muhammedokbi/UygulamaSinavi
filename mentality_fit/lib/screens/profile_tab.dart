@@ -1,10 +1,12 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'auth_screen.dart';
 import 'get_to_know.dart';
+import 'today_card.dart' show askWeight;
+import 'widget_gallery.dart';
 import 'workout_tab.dart' show fmtKg;
 
 class ProfileTab extends StatefulWidget {
@@ -112,21 +114,22 @@ class _ProfileView extends StatelessWidget {
         child: Column(children: [
           ListTile(
             leading: const Icon(Icons.widgets_rounded, color: MFColors.blaze),
-            title: const Text('Ana ekrana widget ekle',
+            title: const Text('Widget\'lar ve su hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: const Text('Serin ve günlük hedefin telefonunun ana ekranında görünsün.'),
-            onTap: () async {
-              bool ok = false;
-              try {
-                ok = await const MethodChannel('mentality_fit/widget').invokeMethod<bool>('pin') ??
-                    false;
-              } catch (_) {}
-              if (!ok && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text(
-                        'Ana ekrana basılı tut, Widget\'lar menüsünden MENTALITY FIT\'i seç.')));
-              }
-            },
+            subtitle: const Text('Su, haftalık antrenman, seri, yemek ve kilo telefonun ana ekranında.'),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => const WidgetGallery())),
+          ),
+          const Divider(height: 1, color: MFColors.line),
+          ListTile(
+            leading: const Icon(Icons.monitor_weight_rounded, color: MFColors.blaze),
+            title:
+                const Text('Bugünkü kiloyu gir', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(store.weightChange == 0
+                ? 'Kilo değişimi buradan izlenir.'
+                : 'Başlangıçtan beri ${store.weightChange > 0 ? '+' : '−'}'
+                    '${fmtKg(store.weightChange.abs())} kg'),
+            onTap: () => askWeight(context),
           ),
           const Divider(height: 1, color: MFColors.line),
           ListTile(
@@ -160,7 +163,7 @@ class _ProfileView extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: MFColors.cream,
         title: const Text('Çıkış yapılsın mı?'),
-        content: const Text('Bu cihazdaki kayıtlı setlerin silinir.'),
+        content: const Text('Kayıtların bu telefonda kalır, aynı hesapla girince geri gelir.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
           TextButton(
@@ -179,18 +182,17 @@ class _AccountCard extends StatelessWidget {
   const _AccountCard({required this.store});
   @override
   Widget build(BuildContext context) {
-    final u = store.user;
-    if (u != null) {
+    final a = store.account;
+    if (a != null) {
       return MFCard(
         child: Row(children: [
-          const Icon(Icons.cloud_done_rounded, color: MFColors.blaze, size: 30),
+          const Icon(Icons.verified_user_rounded, color: MFColors.blaze, size: 30),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Google hesabıyla giriş yapıldı',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              Text('${u.displayName} (${u.email}). Setlerin kaydediliyor.',
-                  style: MFText.muted),
+              Text('${a.username} hesabı açık',
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+              const Text('Tüm kayıtlar bu telefonda saklanıyor.', style: MFText.muted),
             ]),
           ),
         ]),
@@ -199,21 +201,16 @@ class _AccountCard extends StatelessWidget {
     return MFCard(
       color: MFColors.ink,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Misafir olarak kullanıyorsun',
+        const Text('Hesapsız kullanım',
             style: TextStyle(color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
-        Text('Setlerini ve serini kaybetmemek için Google ile giriş yap.',
+        Text('Kayıtlar bu telefonda duruyor. Hesap açınca hepsi hesaba taşınır.',
             style: MFText.muted.copyWith(color: MFColors.apricot)),
         const SizedBox(height: 16),
-        GoogleSignInButton(
-          busy: store.signingIn,
-          onPressed: () async {
-            final ok = await store.signInWithGoogle();
-            if (ok && context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Giriş yapıldı. Setlerin artık kaydediliyor.')));
-            }
-          },
+        FilledButton(
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const AuthScreen())),
+          child: const Text('Hesap aç ya da giriş yap'),
         ),
       ]),
     );

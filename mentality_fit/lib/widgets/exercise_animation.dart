@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/store.dart' show Exercise, exerciseById;
 import '../theme.dart';
+import 'more_motions.dart';
 
 /// Yandan görünüm iskelet pozu. Koordinatlar 0..1 kutusunda (y aşağı doğru).
 class Pose {
@@ -46,7 +48,7 @@ class Pose {
 
 enum Gear { barbell, dumbbell, none }
 
-enum Prop { floor, bench, pullBar }
+enum Prop { floor, bench, pullBar, seat, lowBench, midBar, dipBar, pad, wall, bike, water }
 
 class Motion {
   final Pose start;
@@ -416,7 +418,11 @@ class _ExerciseAnimationState extends State<ExerciseAnimation>
 
   @override
   Widget build(BuildContext context) {
-    final motion = motions[widget.exerciseId] ?? motions['squat']!;
+    final e = exerciseById(widget.exerciseId);
+    final base = motions[e.id] ?? motions[e.pattern] ?? moreMotions[e.pattern] ?? motions['airsquat']!;
+    final motion = Motion(base.start, base.end,
+        gear: switch (e.gear) { 'b' => Gear.barbell, 'd' => Gear.dumbbell, '' => Gear.none, _ => base.gear },
+        prop: base.prop);
     return AnimatedBuilder(
       animation: _c,
       builder: (_, _) {
@@ -489,6 +495,35 @@ class _FigurePainter extends CustomPainter {
     if (motion.prop == Prop.pullBar) {
       canvas.drawLine(p(const Offset(.12, .07)), p(const Offset(.88, .07)), propPaint);
     }
+    void line(double x1, double y1, double x2, double y2) =>
+        canvas.drawLine(p(Offset(x1, y1)), p(Offset(x2, y2)), propPaint);
+    switch (motion.prop) {
+      case Prop.seat:
+        line(.32, .74, .54, .74);
+        line(.43, .74, .43, .95);
+      case Prop.lowBench:
+        line(.14, .68, .34, .68);
+        line(.24, .68, .24, .95);
+      case Prop.midBar:
+        line(.14, .38, .50, .38);
+      case Prop.dipBar:
+        line(.36, .57, .68, .57);
+        line(.64, .57, .64, .95);
+      case Prop.pad:
+        line(.40, .63, .54, .63);
+        line(.47, .63, .47, .95);
+      case Prop.wall:
+        line(.86, .12, .86, .95);
+      case Prop.bike:
+        line(.34, .53, .46, .53);
+        line(.40, .53, .54, .82);
+        line(.71, .43, .74, .82);
+        line(.54, .82, .74, .82);
+      case Prop.water:
+        line(.06, .62, .94, .62);
+      case Prop.floor || Prop.bench || Prop.pullBar:
+        break;
+    }
 
     // Arkadaki (uzak) kol ve bacak
     canvas.drawLine(p(pose.hip), p(pose.backKnee), back);
@@ -522,3 +557,7 @@ class _FigurePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _FigurePainter old) => true;
 }
+
+/// Hareketin (ya da kalıbının) çizilmiş bir figürü var mı?
+bool hasMotion(Exercise e) =>
+    motions.containsKey(e.id) || motions.containsKey(e.pattern) || moreMotions.containsKey(e.pattern);

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/store.dart' show StoreScope;
+import '../kopru/spor_yemek.dart';
 import '../tarif_kutusu/models.dart';
 import '../tarif_kutusu/tarif_kutusu.dart';
 
@@ -51,6 +53,8 @@ class _MealTabState extends State<MealTab> {
   @override
   Widget build(BuildContext context) {
     if (_data == null) return const SizedBox.shrink();
+    final store = StoreScope.of(context);
+    final owner = store.ownerId;
     return TickerMode(
       enabled: widget.active,
       child: FutureBuilder(
@@ -66,7 +70,14 @@ class _MealTabState extends State<MealTab> {
           }
           final data = snap.data;
           if (data == null) return const Center(child: CircularProgressIndicator());
-          return Household(data.$1, data.$2, active: widget.active);
+          return Household(
+            data.$1,
+            data.$2,
+            key: ValueKey(owner),
+            active: widget.active,
+            owner: owner,
+            spor: SporYemekKoprusu(store),
+          );
         },
       ),
     );

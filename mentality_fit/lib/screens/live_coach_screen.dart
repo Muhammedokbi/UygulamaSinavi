@@ -57,10 +57,17 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
   bool _busy = false;
   String? _error;
 
-  late String _exerciseId = trackSpecs.containsKey(widget.initialExerciseId)
-      ? widget.initialExerciseId
-      : 'airsquat';
-  late RepCounter _counter = RepCounter(trackSpecs[_exerciseId]!);
+  late String _exerciseId =
+      _specOf(widget.initialExerciseId) != null ? widget.initialExerciseId : 'airsquat';
+  late RepCounter _counter = RepCounter(_specOf(_exerciseId)!);
+
+  static TrackSpec? _specOf(String id) => trackSpecFor(id, exerciseById(id).pattern);
+
+  /// Üstteki hızlı seçim: açılan hareket ve temel hareketler.
+  late final _choices = {
+    _exerciseId,
+    'airsquat', 'pushup', 'lunge', 'jack', 'crunch', 'bridge', 'curl', 'ohp', 'squat', 'deadlift',
+  }.toList();
   RepState? _state;
   Map<J, Lm> _points = const {};
   Size _imageSize = Size.zero;
@@ -158,7 +165,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
             ? Size(img.height.toDouble(), img.width.toDouble())
             : Size(img.width.toDouble(), img.height.toDouble());
         _points = m;
-        _state = _counter.update(m);
+        _state = _counter.update(m, at: DateTime.now());
       });
     } catch (_) {
       // tek kare kaçırılabilir
@@ -170,7 +177,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
   void _select(String id) {
     setState(() {
       _exerciseId = id;
-      _counter = RepCounter(trackSpecs[id]!);
+      _counter = RepCounter(_specOf(id)!);
       _state = null;
       _savedReps = 0;
     });
@@ -231,7 +238,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                 const Spacer(),
                 _Count(value: s?.good ?? 0, label: 'doğru', color: MFColors.blaze),
                 const SizedBox(width: 8),
-                _Count(value: s?.partial ?? 0, label: 'eksik', color: MFColors.inkSoft),
+                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFColors.inkSoft),
               ]),
               const SizedBox(height: 6),
               SizedBox(
@@ -240,7 +247,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   children: [
-                    for (final id in trackSpecs.keys)
+                    for (final id in _choices)
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
@@ -288,7 +295,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                     Text(ex.name, style: MFText.heading),
                     const SizedBox(height: 2),
                     Text(
-                      _error ?? s?.cue ?? trackSpecs[_exerciseId]!.setup,
+                      _error ?? s?.cue ?? _specOf(_exerciseId)!.setup,
                       style: TextStyle(
                         fontSize: 14,
                         height: 1.35,
@@ -367,6 +374,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
               imageSize: _imageSize,
               mirror: mirror,
               good: (_state?.progress ?? 0) >= .95,
+              faults: _state?.faults ?? const {},
             ),
           ),
         ]),
@@ -400,8 +408,13 @@ class _SkeletonPainter extends CustomPainter {
   final Size imageSize;
   final bool mirror;
   final bool good;
+  final Set<J> faults;
   _SkeletonPainter(
-      {required this.points, required this.imageSize, required this.mirror, required this.good});
+      {required this.points,
+      required this.imageSize,
+      required this.mirror,
+      required this.good,
+      required this.faults});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -416,10 +429,15 @@ class _SkeletonPainter extends CustomPainter {
       ..color = good ? const Color(0xFF4CAF50) : MFColors.blaze
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
+    final fault = Paint()
+      ..color = const Color(0xFFE53935)
+      ..strokeWidth = 11
+      ..strokeCap = StrokeCap.round;
     for (final b in _bones) {
       final a = points[b[0]], c = points[b[1]];
       if (a == null || c == null || a.likelihood < .5 || c.likelihood < .5) continue;
-      canvas.drawLine(map(a), map(c), bone);
+      final wrong = faults.contains(b[0]) && faults.contains(b[1]);
+      canvas.drawLine(map(a), map(c), wrong ? fault : bone);
     }
     final dot = Paint()..color = MFColors.paper;
     for (final p in points.values) {

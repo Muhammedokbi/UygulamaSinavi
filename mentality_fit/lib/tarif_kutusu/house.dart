@@ -27,7 +27,17 @@ class Household extends StatefulWidget {
   final Book book;
   final SharedPreferences prefs;
   final bool active;
-  const Household(this.book, this.prefs, {this.active = true, super.key});
+  /// Spor hesabının kimliği; misafirde boş. Her hesabın tarif profilleri ayrıdır.
+  final String owner;
+  final SporBaglantisi? spor;
+  const Household(
+    this.book,
+    this.prefs, {
+    this.active = true,
+    this.owner = '',
+    this.spor,
+    super.key,
+  });
   static _HouseholdState? _of(BuildContext c) =>
       c.findAncestorStateOfType<_HouseholdState>();
   @override
@@ -35,14 +45,25 @@ class Household extends StatefulWidget {
 }
 
 class _HouseholdState extends State<Household> {
-  static const selected = 'tarifkutusu.current';
+  String get owner => widget.owner;
+  String get selected =>
+      owner.isEmpty ? 'tarifkutusu.current' : 'tarifkutusu.current.$owner';
+  String get main => owner.isEmpty ? AppStore.primary : owner;
+  AppStore load(String id) =>
+      AppStore(widget.prefs, profileId: id, spor: widget.spor);
   late AppStore store;
   List<String> get ids => [
-    AppStore.primary,
+    main,
     ...(widget.prefs
         .getKeys()
         .where((k) => k.startsWith('tarifkutusu.user.'))
         .map((k) => k.split('.').last)
+        // Hesaplara ait ek profiller "hesap-zaman" biçimindedir.
+        .where(
+          (id) => owner.isEmpty
+              ? RegExp(r'^\d+$').hasMatch(id)
+              : id.startsWith('$owner-'),
+        )
         .toList()
       ..sort()),
   ];
@@ -50,10 +71,7 @@ class _HouseholdState extends State<Household> {
   void initState() {
     super.initState();
     final key = widget.prefs.getString(selected);
-    store = AppStore(
-      widget.prefs,
-      profileId: key != null && ids.contains(key) ? key : AppStore.primary,
-    );
+    store = load(key != null && ids.contains(key) ? key : main);
   }
 
   void choose(BuildContext c) {
@@ -61,7 +79,7 @@ class _HouseholdState extends State<Household> {
       for (final id in ids)
         id: id == store.profileId
             ? store
-            : AppStore(widget.prefs, profileId: id),
+            : load(id),
     };
     sheet(
       c,
@@ -111,10 +129,8 @@ class _HouseholdState extends State<Household> {
           ],
           action(c, 'Yeni profil', () {
             Navigator.pop(c);
-            final newUser = AppStore(
-              widget.prefs,
-              profileId: DateTime.now().microsecondsSinceEpoch.toString(),
-            );
+            final stamp = '${DateTime.now().microsecondsSinceEpoch}';
+            final newUser = load(owner.isEmpty ? stamp : '$owner-$stamp');
             open(c, Welcome(widget.book, newUser, creating: true));
           }, icon: CupertinoIcons.person_add),
         ],
@@ -128,7 +144,7 @@ class _HouseholdState extends State<Household> {
     if (!mounted || !ids.contains(id)) return;
     if (!await widget.prefs.setString(selected, id)) return;
     if (!mounted) return;
-    setState(() => store = AppStore(widget.prefs, profileId: id));
+    setState(() => store = load(id));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       previous.dispose();
     });

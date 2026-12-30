@@ -122,7 +122,15 @@ class _CookingState extends State<Cooking> {
 
   void finish() {
     stopVoice();
-    feedback(context, s, () => s.finish(r), message: 'Tarif tamamlandı');
+    final logged = logPortion(widget.b, s, r);
+    feedback(
+      context,
+      s,
+      () => s.finish(r),
+      message: logged
+          ? 'Tarif tamamlandı, 1 porsiyon güne eklendi'
+          : 'Tarif tamamlandı',
+    );
     Navigator.pop(context, true);
   }
 

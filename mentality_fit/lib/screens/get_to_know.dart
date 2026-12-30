@@ -6,7 +6,7 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
-import 'exercise_screen.dart';
+import 'mode_sheet.dart';
 import 'onboarding.dart' show goals;
 
 /// "Sizi biraz tanıyalım" formu: isim, boy, kilo, yaş, cinsiyet, yer, hedef.
@@ -174,7 +174,7 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
         const SizedBox(height: 28),
         FilledButton(
           onPressed: _saving ? null : _submit,
-          child: Text(_saving ? 'Kaydediliyor…' : 'Önerilerimi göster'),
+          child: Text(_saving ? 'Kaydediliyor…' : 'Kaydet ve devam et'),
         ),
         const SizedBox(height: 10),
         const Text('Bilgilerin sadece bu cihazda saklanır.',
@@ -296,8 +296,7 @@ class _PlanRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final e = exerciseById(item.exerciseId);
     return InkWell(
-      onTap: () =>
-          Navigator.of(context).push(MaterialPageRoute(builder: (_) => ExerciseScreen(exercise: e))),
+      onTap: () => openExercise(context, e),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(children: [

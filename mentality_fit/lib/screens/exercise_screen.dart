@@ -4,8 +4,6 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
-import '../data/rep_counter.dart' show trackSpecs;
-import 'live_coach_screen.dart';
 import 'workout_tab.dart' show SetTile, fmtKg;
 
 /// Hareket sayfası: canlı gösterim, nasıl yapılır adımları ve set girişi.
@@ -36,7 +34,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Set kaydedildi, +${AppStore.xpPerSet} XP'),
         duration: const Duration(seconds: 2)));
-    if (store.shouldAskToSignIn) await showSaveProgressSheet(context);
   }
 
   @override
@@ -84,6 +81,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             Text(e.name, style: MFText.display.copyWith(fontSize: 38)),
             const SizedBox(height: 4),
             Text('Çalışan bölge: ${e.muscle}', style: MFText.muted),
+            if (e.equipment.isNotEmpty)
+              Text('Ekipman: ${e.equipment}, seviye: ${e.level}', style: MFText.muted),
+            const SizedBox(height: 14),
+            const FutureBadge(text: 'Yapay zeka koçu kapalı, gelecekte'),
             const SizedBox(height: 22),
             // Set girişi
             MFCard(
@@ -107,22 +108,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                 ),
                 const SizedBox(height: 18),
                 FilledButton(onPressed: _save, child: const Text('Seti kaydet')),
-                if (trackSpecs.containsKey(e.id)) ...[
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => LiveCoachScreen(initialExerciseId: e.id))),
-                    icon: const Icon(Icons.videocam_rounded),
-                    label: const Text('Kamerayla birlikte yapalım'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: MFColors.ink,
-                      minimumSize: const Size.fromHeight(54),
-                      side: const BorderSide(color: MFColors.ink, width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
-                    ),
-                  ),
-                ],
               ]),
             ),
             if (history.isNotEmpty) ...[

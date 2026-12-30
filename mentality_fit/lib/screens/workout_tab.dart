@@ -4,80 +4,150 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
-import 'exercise_screen.dart';
+import 'auth_screen.dart';
 import 'live_coach_screen.dart';
+import 'mode_sheet.dart';
+import 'today_card.dart';
 
 class WorkoutTab extends StatefulWidget {
-  const WorkoutTab({super.key});
+  final VoidCallback? onOpenMeals;
+  const WorkoutTab({super.key, this.onOpenMeals});
   @override
   State<WorkoutTab> createState() => _WorkoutTabState();
 }
 
 class _WorkoutTabState extends State<WorkoutTab> {
   bool? _home; // null: profildeki tercihe göre
+  String? _muscle;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  static String _fold(String s) {
+    var t = s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+    const map = {'ı': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a'};
+    map.forEach((a, b) => t = t.replaceAll(a, b));
+    return t;
+  }
+
+  List<Exercise> _filter(List<Exercise> all) {
+    final words = _fold(_search.text).split(' ').where((w) => w.isNotEmpty).toList();
+    return all.where((e) {
+      if (_muscle != null && e.muscle != _muscle) return false;
+      if (words.isEmpty) return true;
+      final text = _fold('${e.name} ${e.kind} ${e.muscle} ${e.equipment}');
+      return words.every(text.contains);
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
     final today = store.todaySets;
     final home = _home ?? store.body?.trainsAtHome ?? false;
-    final list = home ? homeExercises : gymExercises;
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: [
-        _Hero(store: store),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-          child: _Week(store: store),
-        ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 22, 20, 0),
-          child: _TogetherCard(),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
-          child: Row(children: [
-            const Expanded(child: Text('Bugün ne çalışıyoruz?', style: MFText.heading)),
-            _PlaceSwitch(home: home, onChanged: (v) => setState(() => _home = v)),
-          ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: MFCard(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+    final all = home ? homeExercises : gymExercises;
+    final muscles = musclesOf(all);
+    if (_muscle != null && !muscles.contains(_muscle)) _muscle = null;
+    final list = _filter(all);
+    Widget box(Widget child, {double top = 0, double bottom = 0}) => SliverToBoxAdapter(
+        child: Padding(padding: EdgeInsets.fromLTRB(20, top, 20, bottom), child: child));
+
+    return CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      slivers: [
+        SliverToBoxAdapter(child: _Hero(store: store)),
+        box(_Week(store: store), top: 22),
+        box(TodayCard(onOpenMeals: widget.onOpenMeals), top: 22),
+        box(const _TogetherCard(), top: 14),
+        if (today.isNotEmpty) ...[
+          box(
+              Row(children: [
+                const Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
+                Text('${today.length} set', style: MFText.small),
+              ]),
+              top: 26,
+              bottom: 10),
+          box(MFCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [
-              for (var i = 0; i < list.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 92, color: MFColors.line),
-                _ExerciseRow(exercise: list[i], store: store),
+              for (var i = 0; i < today.length; i++) ...[
+                if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
+                SetTile(set: today[i]),
               ],
+            ]),
+          )),
+        ],
+        box(
+            Row(children: [
+              const Expanded(child: Text('Hareketler', style: MFText.heading)),
+              _PlaceSwitch(home: home, onChanged: (v) => setState(() => _home = v)),
+            ]),
+            top: 26,
+            bottom: 12),
+        box(TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: 'Hareket ara',
+            prefixIcon: const Icon(Icons.search_rounded, color: MFColors.inkSoft),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Aramayı temizle',
+                    onPressed: () => setState(_search.clear),
+                    icon: const Icon(Icons.close_rounded)),
+          ),
+        )),
+        SliverToBoxAdapter(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+            child: Row(children: [
+              for (final m in [null, ...muscles])
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(m ?? 'Tümü'),
+                    selected: _muscle == m,
+                    onSelected: (_) => setState(() => _muscle = m),
+                    showCheckmark: false,
+                    selectedColor: MFColors.ink,
+                    backgroundColor: MFColors.paper,
+                    side: BorderSide.none,
+                    labelStyle: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: _muscle == m ? MFColors.paper : MFColors.ink),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
             ]),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 10),
-          child: Row(children: [
-            const Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
-            if (today.isNotEmpty)
-              Text('${today.length} set', style: MFText.small),
-          ]),
-        ),
-        Padding(
+        box(Text('${list.length} hareket', style: MFText.small), top: 4, bottom: 8),
+        if (list.isEmpty)
+          box(const MFCard(
+              child: Text('Bu aramaya uyan hareket yok. Diğer listeye ya da başka bir ada bak.',
+                  style: MFText.muted))),
+        SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-          child: today.isEmpty
-              ? const MFCard(
-                  child: Text(
-                      'Yukarıdan bir hareket seç, nasıl yapıldığını izle ve ilk setini kaydet.',
-                      style: MFText.muted),
-                )
-              : MFCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(children: [
-                    for (var i = 0; i < today.length; i++) ...[
-                      if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
-                      SetTile(set: today[i]),
-                    ],
-                  ]),
-                ),
+          sliver: SliverList.builder(
+            itemCount: list.length,
+            itemBuilder: (_, i) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: MFColors.paper,
+                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                child: _ExerciseRow(exercise: list[i], store: store),
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -119,8 +189,8 @@ class _PlaceSwitch extends StatelessWidget {
       decoration:
           BoxDecoration(color: MFColors.paper, borderRadius: BorderRadius.circular(15)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        seg('Salonda', false),
-        seg('Evde', true),
+        seg('Ev', true),
+        seg('Salon', false),
       ]),
     );
   }
@@ -232,12 +302,13 @@ class _Hero extends StatelessWidget {
           ),
           if (store.isGuest)
             GestureDetector(
-              onTap: () => showSaveProgressSheet(context),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const AuthScreen())),
               child: Row(children: [
-                Icon(Icons.cloud_off_rounded,
+                Icon(Icons.person_add_alt_1_rounded,
                     size: 16, color: MFColors.paper.withValues(alpha: .85)),
                 const SizedBox(width: 4),
-                Text('Kaydedilmiyor',
+                Text('Hesap aç',
                     style: TextStyle(
                         color: MFColors.paper.withValues(alpha: .85),
                         fontSize: 12,
@@ -316,8 +387,7 @@ class _ExerciseRow extends StatelessWidget {
     final best = store.bestWeight(exercise.id);
     final count = store.todaySets.where((s) => s.exerciseId == exercise.id).length;
     return InkWell(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ExerciseScreen(exercise: exercise))),
+      onTap: () => openExercise(context, exercise),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(children: [
@@ -338,7 +408,8 @@ class _ExerciseRow extends StatelessWidget {
               Text(
                   best > 0 && !exercise.bodyweight
                       ? '${exercise.muscle}, rekor ${fmtKg(best)} kg'
-                      : exercise.muscle,
+                      : [exercise.muscle, if (exercise.kind != exercise.name) exercise.kind]
+                          .join(', '),
                   style: MFText.muted),
             ]),
           ),

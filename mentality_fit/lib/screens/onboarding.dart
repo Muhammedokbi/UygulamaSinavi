@@ -16,15 +16,13 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _count = 5;
   final _page = PageController();
-  final _name = TextEditingController();
   int _index = 0;
-  String _goal = goals.first;
 
   bool get _isLast => _index == _count - 1;
 
   void _next() {
     if (_isLast) {
-      StoreScope.of(context).completeOnboarding(_name.text, _goal);
+      StoreScope.of(context).completeOnboarding();
     } else {
       _page.nextPage(duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
     }
@@ -33,20 +31,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void dispose() {
     _page.dispose();
-    _name.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final onOrange = !_isLast;
-    final fg = onOrange ? MFColors.paper : MFColors.ink;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      color: onOrange ? MFColors.blaze : MFColors.cream,
+    const fg = MFColors.paper;
+    return ColoredBox(
+      color: MFColors.blaze,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        resizeToAvoidBottomInset: true,
         body: SafeArea(
           child: Column(children: [
             Padding(
@@ -61,7 +55,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       decoration: BoxDecoration(
                         color: i <= _index
                             ? fg
-                            : fg.withValues(alpha: onOrange ? .3 : .15),
+                            : fg.withValues(alpha: .3),
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -72,14 +66,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
               child: Row(children: [
-                DemoBadge(onOrange: onOrange),
+                const DemoBadge(onOrange: true),
                 const Spacer(),
                 if (!_isLast)
                   TextButton(
-                    onPressed: () => _page.animateToPage(_count - 1,
-                        duration: const Duration(milliseconds: 400), curve: Curves.easeOutCubic),
+                    onPressed: StoreScope.of(context).completeOnboarding,
                     style: TextButton.styleFrom(foregroundColor: fg),
-                    child: const Text('Atla', style: TextStyle(fontWeight: FontWeight.w800)),
+                    child: const Text('Geç', style: TextStyle(fontWeight: FontWeight.w800)),
                   ),
               ]),
             ),
@@ -87,7 +80,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: PageView(
                 controller: _page,
                 onPageChanged: (i) {
-                  FocusScope.of(context).unfocus();
                   setState(() => _index = i);
                 },
                 children: [
@@ -96,25 +88,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         semanticLabel: 'MENTALITY FIT logosu'),
                     title: 'MENTALITY\nFIT',
                     big: true,
-                    body: 'Güçlü beden, güçlü zihinle başlar. Seni dört adımda uygulamayla tanıştıralım.',
+                    body: 'Güçlü beden, güçlü zihinle başlar. Nasıl çalıştığını dört adımda gösterelim.',
+                  ),
+                  const _InfoPage(
+                    hero: _PairHero((Icons.home_rounded, 'Ev'), (Icons.fitness_center_rounded, 'Salon')),
+                    title: 'Evde ya da salonda',
+                    body: 'Yüzlerce hareket arasından seç, kas grubuna göre süz, adıyla ara.',
                   ),
                   const _InfoPage(
                     hero: ExerciseAnimation(
-                        exerciseId: 'ohp', figure: MFColors.paper, accent: MFColors.ink),
-                    title: 'Her hareketi izle, her seti kaydet',
-                    body: 'Hareketi seç, nasıl yapıldığını canlı izle. Ağırlığı ve tekrarı gir, her set 10 XP kazandırır.',
+                        exerciseId: 'airsquat', figure: MFColors.paper, accent: MFColors.ink),
+                    title: 'Birlikte mi, tek başına mı?',
+                    body: 'Birlikte seçince kamera hareketi izler, doğruyu ve yanlışı söyler. Tek başına seçince figür gösterir.',
+                  ),
+                  const _InfoPage(
+                    hero: _PairHero((Icons.restaurant_rounded, 'Yemek'), (Icons.water_drop_rounded, 'Su')),
+                    title: 'Yemek ve su da burada',
+                    body: 'Pişirdiğin tarifin kalorisi ve proteini günlük hedefine işlenir. Tarifler hedefine göre önerilir.',
                   ),
                   const _InfoPage(
                     hero: _StreakHero(),
                     title: 'Seriyi büyüt',
-                    body: 'Her gün antrenman yaptıkça ateşin büyür. Günde 5 set hedefini tamamla, seviye atla.',
+                    body: 'Antrenman, su ve kilo ana ekrandaki widget\'larda görünür. Şimdi hesabını aç, bilgilerini gir ve başla.',
                   ),
-                  const _InfoPage(
-                    hero: _SoonHero(),
-                    title: 'Sırada yapay zeka var',
-                    body: 'Sana özel antrenman programı ve kamerayla yemek analizi yakında geliyor.',
-                  ),
-                  _goalPage(),
                 ],
               ),
             ),
@@ -122,11 +118,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
               child: FilledButton(
                 onPressed: _next,
-                style: onOrange
-                    ? FilledButton.styleFrom(
-                        backgroundColor: MFColors.paper, foregroundColor: MFColors.blaze)
-                    : null,
-                child: Text(_isLast ? 'Antrenmana başla' : 'Devam'),
+                style: FilledButton.styleFrom(
+                    backgroundColor: MFColors.paper, foregroundColor: MFColors.ember),
+                child: Text(_isLast ? 'Başlayalım' : 'Devam'),
               ),
             ),
           ]),
@@ -135,44 +129,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _goalPage() {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-      children: [
-        const Text('Seni tanıyalım', style: MFText.display),
-        const SizedBox(height: 8),
-        const Text('Adını ve hedefini seç; ekranlar sana göre şekillensin.', style: MFText.muted),
-        const SizedBox(height: 22),
-        TextField(
-          controller: _name,
-          textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(labelText: 'Adın'),
-        ),
-        const SizedBox(height: 22),
-        const Text('Hedefin', style: MFText.heading),
-        const SizedBox(height: 10),
-        Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final g in goals)
-            ChoiceChip(
-              label: Text(g),
-              selected: _goal == g,
-              onSelected: (_) => setState(() => _goal = g),
-              showCheckmark: false,
-              labelStyle: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                  color: _goal == g ? MFColors.paper : MFColors.ink),
-              selectedColor: MFColors.blaze,
-              backgroundColor: MFColors.paper,
-              side: BorderSide.none,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-        ]),
-      ],
-    );
-  }
 }
 
 class _InfoPage extends StatelessWidget {
@@ -236,25 +192,26 @@ class _StreakHero extends StatelessWidget {
   }
 }
 
-class _SoonHero extends StatelessWidget {
-  const _SoonHero();
+/// Yan yana iki simge.
+class _PairHero extends StatelessWidget {
+  final (IconData, String) a;
+  final (IconData, String) b;
+  const _PairHero(this.a, this.b);
   @override
   Widget build(BuildContext context) {
-    Widget tile(IconData i, String l) => Column(mainAxisSize: MainAxisSize.min, children: [
+    Widget tile((IconData, String) t) => Column(mainAxisSize: MainAxisSize.min, children: [
           Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-                color: MFColors.paper, borderRadius: BorderRadius.circular(26)),
-            child: Icon(i, size: 40, color: MFColors.blaze),
+            width: 104,
+            height: 104,
+            decoration:
+                BoxDecoration(color: MFColors.paper, borderRadius: BorderRadius.circular(32)),
+            child: Icon(t.$1, size: 52, color: MFColors.blaze),
           ),
-          const SizedBox(height: 8),
-          Text(l,
-              style: const TextStyle(color: MFColors.paper, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          Text(t.$2,
+              style: const TextStyle(
+                  color: MFColors.paper, fontSize: 16, fontWeight: FontWeight.w800)),
         ]);
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-      tile(Icons.auto_awesome_rounded, 'AI program'),
-      tile(Icons.photo_camera_rounded, 'Kamera'),
-    ]);
+    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [tile(a), tile(b)]);
   }
 }

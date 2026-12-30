@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'baglanti.dart';
 import 'models.dart';
 import 'store.dart';
 import 'clocks.dart';
@@ -19,6 +20,7 @@ part 'design.dart';
 part 'instruments.dart';
 part 'platter.dart';
 part 'discover.dart';
+part 'gunluk.dart';
 part 'recipe.dart';
 part 'album.dart';
 part 'guide.dart';

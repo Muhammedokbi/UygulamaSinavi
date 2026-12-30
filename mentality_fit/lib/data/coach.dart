@@ -43,6 +43,18 @@ class BodyProfile {
     };
   }
 
+  BodyProfile withWeight(double kg) => BodyProfile(
+      name: name,
+      heightCm: heightCm,
+      weightKg: kg,
+      age: age,
+      sex: sex,
+      goal: goal,
+      trainsAtHome: trainsAtHome);
+
+  bool get wantsFatLoss => goal == 'Yağ yakmak' || bmi >= 27;
+  bool get wantsGain => !wantsFatLoss && (goal == 'Kas kazanmak' || bmi < 18.5);
+
   Map<String, dynamic> toJson() => {
         'name': name,
         'h': heightCm,
@@ -62,6 +74,27 @@ class BodyProfile {
         goal: j['goal'] as String,
         trainsAtHome: j['home'] as bool,
       );
+}
+
+/// Günlük hedefler: spor, yemek ve su bölümleri aynı değerleri kullanır.
+class DailyTargets {
+  final int calories;
+  final int proteinGrams;
+  final double waterLiters;
+  final int steps;
+  const DailyTargets(this.calories, this.proteinGrams, this.waterLiters, this.steps);
+
+  factory DailyTargets.of(BodyProfile p) {
+    // Günlük enerji: hafif aktif kabul (x1.45), hedefe göre ayar
+    final tdee = p.bmr * 1.45;
+    final loss = p.wantsFatLoss, gain = p.wantsGain;
+    return DailyTargets(
+      (loss ? tdee - 400 : gain ? tdee + 250 : tdee).round(),
+      (p.weightKg * (loss || gain ? 1.8 : 1.4)).round(),
+      ((p.weightKg * 0.035) * 10).round() / 10,
+      p.bmi >= 30 ? 7000 : (loss ? 10000 : 8000),
+    );
+  }
 }
 
 class PlanItem {
@@ -103,14 +136,8 @@ class RuleBasedCoach implements AiCoach {
     final day = (today ?? DateTime.now()).weekday;
     final bmi = p.bmi;
 
-    // Günlük enerji: hafif aktif kabul (x1.45), hedefe göre ayar
-    final tdee = p.bmr * 1.45;
-    final fatLoss = p.goal == 'Yağ yakmak' || bmi >= 27;
-    final gain = !fatLoss && (p.goal == 'Kas kazanmak' || bmi < 18.5);
-    final calories = (fatLoss ? tdee - 400 : gain ? tdee + 250 : tdee).round();
-    final protein = (p.weightKg * (fatLoss || gain ? 1.8 : 1.4)).round();
-    final water = ((p.weightKg * 0.035) * 10).round() / 10;
-    final steps = bmi >= 30 ? 7000 : (fatLoss ? 10000 : 8000);
+    final fatLoss = p.wantsFatLoss, gain = p.wantsGain;
+    final targets = DailyTargets.of(p);
 
     // Bugünün odağı: dün çalışılmayan bölge, haftanın gününe göre dönüşümlü
     const focuses = ['Bacak', 'Göğüs', 'Sırt', 'Tüm vücut'];
@@ -182,10 +209,10 @@ class RuleBasedCoach implements AiCoach {
       headline: '$first, bugün ${focus.toLowerCase()} günü',
       reason: reason,
       workout: workout,
-      calories: calories,
-      proteinGrams: protein,
-      waterLiters: water,
-      steps: steps,
+      calories: targets.calories,
+      proteinGrams: targets.proteinGrams,
+      waterLiters: targets.waterLiters,
+      steps: targets.steps,
       tips: tips,
     );
   }
