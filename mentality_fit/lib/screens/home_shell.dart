@@ -3,15 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
-import '../widgets/common.dart';
 import 'ai_program_tab.dart';
 import 'food_scan_tab.dart';
 import 'game_tab.dart';
 import 'meal_tab.dart';
+import 'media_list_tab.dart';
 import 'profile_tab.dart';
 import 'workout_tab.dart';
 
-/// Alt menü, soldan sağa: Medya ve Liste (girilmez), Kamera, Yemek, Sen,
+/// Alt menü, soldan sağa: Medya ve Liste, Kamera, Yemek, Sen,
 /// AI Program, Oyun, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -28,7 +28,7 @@ class _Tab {
 }
 
 const _tabs = [
-  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste', locked: true),
+  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste'),
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
@@ -40,18 +40,9 @@ const _tabs = [
 class _HomeShellState extends State<HomeShell> {
   int _index = 6; // açılışta Antrenman
 
-  static const _media = 0;
   static const _meal = 2;
 
-  void _go(int i) {
-    if (i != _media) return setState(() => _index = i);
-    // Bu bölüme girilmez, yalnızca ne geleceği anlatılır.
-    showFutureSheet(context, icon: Icons.groups_rounded, title: 'Medya ve Liste', items: const [
-      (Icons.emoji_events_rounded, 'Toplanan puanlara göre başarı listesi'),
-      (Icons.monitor_weight_rounded, 'Verilen kiloların listesi'),
-      (Icons.photo_library_rounded, 'Gelişimin paylaşıldığı sosyal medya alanı'),
-    ]);
-  }
+  void _go(int i) => setState(() => _index = i);
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +52,7 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       resizeToAvoidBottomInset: !meal,
       body: IndexedStack(index: _index, children: [
-        const SizedBox.shrink(),
+        const MediaListTab(),
         const FoodScanTab(),
         MealTab(active: meal),
         const ProfileTab(),

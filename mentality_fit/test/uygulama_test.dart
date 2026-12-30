@@ -247,6 +247,45 @@ void main() {
     kitchen.dispose();
   });
 
+  test('Medya ve Liste: paylaşım, fotoğraf ve onay hesaba özel kalır, silinen fotoğraf gider',
+      () async {
+    var s = await open();
+    await s.register('ali', 'gizli123');
+    await s.saveBody(_body);
+    await s.setListCountry('TR');
+    await s.addPost(text: ' Merhaba ', photo: Uint8List.fromList([1, 2, 3]), stats: [('Kilo', '80 kg')]);
+    await s.signOut();
+    expect(s.posts, isEmpty);
+    expect(s.listCountry, isNull);
+
+    s = await open();
+    await s.signIn('ali', 'gizli123');
+    expect(s.listCountry, 'TR');
+    final p = s.posts.single;
+    expect(p.text, 'Merhaba');
+    expect(p.stats.single, ('Kilo', '80 kg'));
+    final file = s.postPhoto(p)!;
+    expect(file.readAsBytesSync(), [1, 2, 3]);
+    await s.removePost(p);
+    expect(file.existsSync(), isFalse);
+    await s.setListCountry(null);
+    s = await open();
+    expect(s.posts, isEmpty);
+    expect(s.listCountry, isNull);
+  });
+
+  test('Su serisi: hedefin tutulduğu günler, bugün tamamlanmadıysa dünden sayılır', () async {
+    final s = await open();
+    await s.continueAsGuest();
+    await s.saveBody(_body);
+    final n = DateTime.now();
+    String key(int back) => AppStore.dayKey(DateTime(n.year, n.month, n.day - back));
+    s.water.addAll({key(1): s.waterGoal, key(2): s.waterGoal, key(3): s.waterGoal - 1, key(4): 20});
+    expect(s.waterStreak, 2);
+    await s.addWater(s.waterGoal);
+    expect(s.waterStreak, 3);
+  });
+
   testWidgets('Baştan sona: tanıtım, hesap, form, hareket seçimi, kilitli bölüm', (t) async {
     t.view.physicalSize = const Size(412 * 2, 892 * 2);
     t.view.devicePixelRatio = 2;
@@ -281,13 +320,43 @@ void main() {
     t.takeException(); // test yazı tipi üst karta geniş geliyor
     expect(s.body!.heightCm, 180);
 
-    // Kilitli bölüm: sayfa anlatır, sekme değişmez.
+    // Medya ve Liste: sıralama onaysız açılmaz, artı fotoğraf mı yazı mı diye sorar.
     await t.tap(find.text('Medya ve Liste'));
     await t.pumpAndSettle();
-    expect(find.text('Gelecekte'), findsOneWidget);
-    await t.tap(find.text('Tamam'));
+    await t.tap(find.text('Sıralama'));
     await t.pumpAndSettle();
-    expect(find.text('Hareketler', skipOffstage: false), findsOneWidget);
+    expect(find.text('Listede görünmek istediğinden emin misin?'), findsOneWidget);
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    expect(s.listCountry, isNull);
+    expect(find.text('Listede değilsin'), findsOneWidget);
+    await t.tap(find.text('Bilgileri gör ve katıl'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Seç'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'turkiye');
+    await t.pumpAndSettle();
+    await t.tap(find.text('Türkiye'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Evet, listede görün'));
+    await t.pumpAndSettle();
+    expect(s.listCountry, 'TR');
+    expect(find.textContaining('180 cm, 80 kg'), findsWidgets);
+
+    await t.tap(find.byIcon(Icons.add_rounded).first);
+    await t.pumpAndSettle();
+    expect(find.text('Fotoğraf'), findsOneWidget);
+    await t.tap(find.text('Yazı'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'İlk gün tamam');
+    await t.pumpAndSettle();
+    await t.tap(find.text('Medyaya ekle'));
+    await t.pumpAndSettle();
+    expect(find.text('İlk gün tamam'), findsOneWidget);
+    // Boy ve kilo elle seçilmedikçe karta girmez.
+    expect(s.posts.single.stats.map((e) => e.$1), ['Antrenman serisi', 'Su serisi']);
+    await t.tap(find.text('Antrenman'));
+    await t.pumpAndSettle();
 
     // Hareket: "Birlikte mi, tek başına mı?"
     final list = find.byType(CustomScrollView).first;

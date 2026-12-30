@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../data/topluluk.dart' show foldTr;
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
@@ -27,19 +28,12 @@ class _WorkoutTabState extends State<WorkoutTab> {
     super.dispose();
   }
 
-  static String _fold(String s) {
-    var t = s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
-    const map = {'ı': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a'};
-    map.forEach((a, b) => t = t.replaceAll(a, b));
-    return t;
-  }
-
   List<Exercise> _filter(List<Exercise> all) {
-    final words = _fold(_search.text).split(' ').where((w) => w.isNotEmpty).toList();
+    final words = foldTr(_search.text).split(' ').where((w) => w.isNotEmpty).toList();
     return all.where((e) {
       if (_muscle != null && e.muscle != _muscle) return false;
       if (words.isEmpty) return true;
-      final text = _fold('${e.name} ${e.kind} ${e.muscle} ${e.equipment}');
+      final text = foldTr('${e.name} ${e.kind} ${e.muscle} ${e.equipment}');
       return words.every(text.contains);
     }).toList();
   }

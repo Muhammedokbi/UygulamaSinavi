@@ -45,46 +45,6 @@ class MFCard extends StatelessWidget {
   }
 }
 
-/// Henüz açılmamış bir bölüme girmeden, ne geleceğini anlatır.
-Future<void> showFutureSheet(BuildContext context,
-        {required IconData icon,
-        required String title,
-        required List<(IconData, String)> items}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: MFColors.bg,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-          child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const FutureBadge(),
-                const SizedBox(height: 14),
-                Row(children: [
-                  Expanded(child: Text(title, style: MFText.title)),
-                  Icon(icon, size: 40, color: MFColors.bright),
-                ]),
-                const SizedBox(height: 16),
-                for (final (i, text) in items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: Row(children: [
-                      Icon(i, color: MFColors.textSoft),
-                      const SizedBox(width: 14),
-                      Expanded(child: Text(text, style: MFText.body)),
-                    ]),
-                  ),
-                const SizedBox(height: 6),
-                FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tamam')),
-              ]),
-        ),
-      ),
-    );
-
 /// Koyu "Gelecekte" etiketi.
 class FutureBadge extends StatelessWidget {
   final String text;

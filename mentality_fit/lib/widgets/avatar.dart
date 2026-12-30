@@ -38,41 +38,69 @@ class Avatar extends StatelessWidget {
 /// Fotoğraf çekme, galeriden seçme ve kaldırma seçenekleri.
 Future<void> changePhoto(BuildContext context) async {
   final store = StoreScope.of(context);
+  final from = await askPhotoSource(context, canRemove: store.photo != null);
+  if (from == null || !context.mounted) return;
+  if (from == 'remove') return store.setPhoto(null);
+  final bytes = await pickPhoto(context, from, media: false);
+  if (bytes != null) await store.setPhoto(bytes);
+}
+
+/// 'gallery', 'camera', 'remove' ya da null (vazgeçildi).
+Future<String?> askPhotoSource(BuildContext context, {bool canRemove = false}) =>
+    askOption(context, options: [
+      (Icons.photo_library_rounded, 'Galeriden seç', 'gallery'),
+      (Icons.photo_camera_rounded, 'Fotoğraf çek', 'camera'),
+      if (canRemove) (Icons.delete_outline_rounded, 'Fotoğrafı kaldır', 'remove'),
+    ]);
+
+/// Alttan açılan kısa seçenek listesi.
+Future<String?> askOption(BuildContext context,
+        {String? title, required List<(IconData, String, String)> options}) =>
+    showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: MFColors.bg,
+      builder: (c) => SafeArea(
+        child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
+              if (title != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: Text(title, style: MFText.title),
+                ),
+              for (final (icon, text, value) in options)
+                ListTile(
+                  leading: Icon(icon, color: MFColors.bright),
+                  title: Text(text, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  onTap: () => Navigator.pop(c, value),
+                ),
+              const SizedBox(height: 12),
+            ]),
+      ),
+    );
+
+/// Seçilen fotoğraf küçültülmüş gelir; vazgeçilirse ya da alınamazsa null.
+Future<Uint8List?> pickPhoto(BuildContext context, String from, {required bool media}) async {
+  final store = StoreScope.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  Widget row(BuildContext c, IconData icon, String text, String value) => ListTile(
-        leading: Icon(icon, color: MFColors.bright),
-        title: Text(text, style: const TextStyle(fontWeight: FontWeight.w700)),
-        onTap: () => Navigator.pop(c, value),
-      );
-  final pick = await showModalBottomSheet<String>(
-    context: context,
-    backgroundColor: MFColors.bg,
-    builder: (c) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const SizedBox(height: 12),
-        row(c, Icons.photo_library_rounded, 'Galeriden seç', 'gallery'),
-        row(c, Icons.photo_camera_rounded, 'Fotoğraf çek', 'camera'),
-        if (store.photo != null)
-          row(c, Icons.delete_outline_rounded, 'Fotoğrafı kaldır', 'remove'),
-        const SizedBox(height: 12),
-      ]),
-    ),
-  );
-  if (pick == null) return;
-  if (pick == 'remove') return store.setPhoto(null);
+  final side = media ? 1440.0 : 640.0;
   try {
+    await store.markPicking(media: media);
     final file = await ImagePicker().pickImage(
-        source: pick == 'camera' ? ImageSource.camera : ImageSource.gallery,
-        preferredCameraDevice: CameraDevice.front,
-        maxWidth: 640,
-        maxHeight: 640,
+        source: from == 'camera' ? ImageSource.camera : ImageSource.gallery,
+        preferredCameraDevice: media ? CameraDevice.rear : CameraDevice.front,
+        maxWidth: side,
+        maxHeight: side,
         imageQuality: 88);
-    if (file != null) await store.setPhoto(await file.readAsBytes());
+    return await file?.readAsBytes();
   } on PlatformException catch (e) {
     messenger.showSnackBar(SnackBar(
         content: Text(e.code == 'camera_access_denied'
             ? 'Kamera izni verilmedi. Telefon ayarlarından açılabilir.'
             : 'Fotoğraf alınamadı.')));
+    return null;
   }
 }
 
@@ -81,7 +109,9 @@ Future<void> recoverPhoto(AppStore store) async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
   try {
     final file = (await ImagePicker().retrieveLostData()).file;
-    if (file != null && store.signedIn) await store.setPhoto(await file.readAsBytes());
+    if (file == null || !store.signedIn) return;
+    final bytes = await file.readAsBytes();
+    store.pickingForMedia ? store.setDraftPhoto(bytes) : await store.setPhoto(bytes);
   } catch (e) {
     debugPrint('Kayıp fotoğraf alınamadı: $e');
   }

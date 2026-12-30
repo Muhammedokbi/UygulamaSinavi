@@ -9,6 +9,7 @@ import '../theme.dart' show MFColors;
 import 'accounts.dart';
 import 'coach.dart';
 import 'movement_guides.dart';
+import 'topluluk.dart';
 export 'coach.dart' show BodyProfile;
 
 /// Basit JSON anahtar-değer kaydı; dosya Android'in uygulama klasöründe durur.
@@ -266,7 +267,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -277,6 +278,16 @@ class AppStore extends ChangeNotifier {
 
   /// Profil fotoğrafı (küçültülmüş JPEG); yoksa null.
   Uint8List? photo;
+
+  /// Medya bölümündeki paylaşımlar, eskiden yeniye.
+  final List<Post> posts = [];
+
+  /// Sıralamada görünmeye onay verildiyse seçilen ülkenin kodu, yoksa null.
+  /// Onay yalnızca bu telefondaki liste içindir; liste internete açılırsa yeniden sorulmalı.
+  String? listCountry;
+
+  /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafı.
+  Uint8List? draftPhoto;
 
   /// Gün (yyyy-aa-gg) başına bardak sayısı.
   final Map<String, int> water = {};
@@ -379,6 +390,11 @@ class AppStore extends ChangeNotifier {
     water
       ..clear()
       ..addAll(w == null ? {} : Map<String, int>.from(jsonDecode(w) as Map));
+    posts
+      ..clear()
+      ..addAll(list('posts', Post.fromJson));
+    listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
+    draftPhoto = null;
     photo = null;
     unawaited(_loadPhoto());
     waterReminder = signedIn && (_prefs.getBool('waterReminder') ?? false);
@@ -417,6 +433,63 @@ class AppStore extends ChangeNotifier {
         // zaten silinmiş
       }
     }
+  }
+
+  /// Açılan fotoğraf seçicinin neresi için olduğu ('profil' ya da 'medya').
+  bool get pickingForMedia => _prefs.getString('fotoYeri') == 'medya';
+  Future<void> markPicking({required bool media}) =>
+      _prefs.put({'fotoYeri': media ? 'medya' : 'profil'});
+
+  // ---------------- Medya ve Liste ----------------
+
+  Future<void> setListCountry(String? code) async {
+    listCountry = code;
+    await _prefs.put({_k('liste'): code});
+    notifyListeners();
+  }
+
+  File? postPhoto(Post p) {
+    final dir = _prefs.dir;
+    return dir == null || p.photo == null ? null : File('${dir.path}/${p.photo}');
+  }
+
+  Future<void> addPost(
+      {String text = '', Uint8List? photo, List<(String, String)> stats = const []}) async {
+    final now = DateTime.now();
+    final dir = _prefs.dir;
+    String? name;
+    if (photo != null && dir != null) {
+      name = 'medya_${now.microsecondsSinceEpoch}.jpg';
+      await File('${dir.path}/$name').writeAsBytes(photo, flush: true);
+    }
+    posts.add(Post(
+        at: now,
+        text: text.trim(),
+        photo: name,
+        bytes: name == null ? photo : null,
+        stats: stats));
+    draftPhoto = null;
+    await _savePosts();
+  }
+
+  Future<void> removePost(Post p) async {
+    posts.remove(p);
+    await _savePosts();
+    try {
+      await postPhoto(p)?.delete();
+    } on FileSystemException {
+      // zaten silinmiş
+    }
+  }
+
+  void setDraftPhoto(Uint8List? bytes) {
+    draftPhoto = bytes;
+    notifyListeners();
+  }
+
+  Future<void> _savePosts() async {
+    await _prefs.put({_k('posts'): _encode(posts.map((e) => e.toJson()))});
+    notifyListeners();
   }
 
   // ---------------- Tema ----------------
@@ -652,6 +725,18 @@ class AppStore extends ChangeNotifier {
     while (days.contains(cursor)) {
       count++;
       cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return count;
+  }
+
+  /// Arka arkaya günlük su hedefinin tutulduğu gün sayısı (bugün veya dünden geriye).
+  int get waterStreak {
+    bool full(DateTime d) => (water[dayKey(d)] ?? 0) >= waterGoal;
+    final now = DateTime.now();
+    var back = full(now) ? 0 : 1, count = 0;
+    while (full(DateTime(now.year, now.month, now.day - back))) {
+      count++;
+      back++;
     }
     return count;
   }
