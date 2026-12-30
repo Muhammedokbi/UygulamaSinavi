@@ -7,7 +7,7 @@ import '../widgets/common.dart';
 class GameTab extends StatelessWidget {
   const GameTab({super.key});
   @override
-  Widget build(BuildContext context) => const SafeArea(
+  Widget build(BuildContext context) => SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -295,7 +295,7 @@ class _CompareState extends State<Compare> {
                     ),
                     child: Text(
                       p ? '1 porsiyon' : '100 g',
-                      style: body(15),
+                      style: body(15, p == portion ? onFill : ink),
                     ),
                   ),
                   () => setState(() => portion = p),

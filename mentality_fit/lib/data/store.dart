@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme.dart' show MFColors;
 import 'accounts.dart';
 import 'coach.dart';
 import 'movement_guides.dart';
@@ -28,6 +30,8 @@ class _Prefs {
       return _Prefs(null, {}); // depolama yoksa (ör. test) bellekte çalış
     }
   }
+
+  Directory? get dir => _file?.parent;
 
   Object? operator [](String k) => _data[k];
   bool? getBool(String k) => _data[k] as bool?;
@@ -262,7 +266,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -270,6 +274,9 @@ class AppStore extends ChangeNotifier {
   final List<WorkoutSet> sets = [];
   final List<MealEntry> meals = [];
   final List<WeightEntry> weights = [];
+
+  /// Profil fotoğrafı (küçültülmüş JPEG); yoksa null.
+  Uint8List? photo;
 
   /// Gün (yyyy-aa-gg) başına bardak sayısı.
   final Map<String, int> water = {};
@@ -332,6 +339,7 @@ class AppStore extends ChangeNotifier {
   Future<void> load() async {
     _prefs = await _Prefs.open();
     onboarded = _prefs.getBool('onboarded') ?? false;
+    MFColors.dark = _prefs.getBool('dark') ?? false;
     final raw = _prefs.getString('accounts');
     if (raw != null) {
       _accounts = (jsonDecode(raw) as List)
@@ -371,7 +379,60 @@ class AppStore extends ChangeNotifier {
     water
       ..clear()
       ..addAll(w == null ? {} : Map<String, int>.from(jsonDecode(w) as Map));
+    photo = null;
+    unawaited(_loadPhoto());
     waterReminder = signedIn && (_prefs.getBool('waterReminder') ?? false);
+  }
+
+  Future<void> _loadPhoto() async {
+    final name = signedIn ? _prefs.getString(_k('photo')) : null;
+    final dir = _prefs.dir;
+    if (name == null || dir == null) return;
+    try {
+      final bytes = await File('${dir.path}/$name').readAsBytes();
+      // Okunurken hesap ya da fotoğraf değişmiş olabilir.
+      if (_prefs.getString(_k('photo')) != name) return;
+      photo = bytes;
+      notifyListeners();
+    } on FileSystemException catch (e) {
+      debugPrint('Profil fotoğrafı okunamadı: $e');
+    }
+  }
+
+  /// Fotoğrafı uygulamanın kendi klasörüne koyar; null fotoğrafı kaldırır.
+  Future<void> setPhoto(Uint8List? bytes) async {
+    final dir = _prefs.dir, old = _prefs.getString(_k('photo'));
+    String? name;
+    if (bytes != null && dir != null) {
+      name = 'profil_${DateTime.now().microsecondsSinceEpoch}.jpg';
+      await File('${dir.path}/$name').writeAsBytes(bytes, flush: true);
+    }
+    photo = bytes;
+    await _prefs.put({_k('photo'): name});
+    notifyListeners();
+    if (dir != null && old != null) {
+      try {
+        await File('${dir.path}/$old').delete();
+      } on FileSystemException {
+        // zaten silinmiş
+      }
+    }
+  }
+
+  // ---------------- Tema ----------------
+
+  Future<void> setDark(bool on) async {
+    if (MFColors.dark == on) return;
+    MFColors.dark = on;
+    await _prefs.put({'dark': on});
+    notifyListeners();
+    // Renkler InheritedWidget'tan gelmiyor, açık olan bütün ekranlar yeniden çizilir.
+    void redraw(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(redraw);
+    }
+
+    WidgetsBinding.instance.rootElement?.visitChildren(redraw);
   }
 
   // ---------------- Hesap ----------------
@@ -454,6 +515,7 @@ class AppStore extends ChangeNotifier {
         'xp': xp,
         'name': profile.name == 'Sporcu' ? '' : profile.name.split(' ').first,
         'signedIn': signedIn,
+        'dark': MFColors.dark,
         'water': waterToday,
         'waterGoal': waterGoal,
         'weekDays': weekWorkouts,

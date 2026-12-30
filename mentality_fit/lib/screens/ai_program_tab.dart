@@ -54,7 +54,7 @@ class _AiProgramBodyState extends State<_AiProgramBody> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
-        const Text('AI Program',
+        Text('AI Program',
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.text)),
         const SizedBox(height: 16),
         MFCard(
@@ -98,7 +98,7 @@ class _AiProgramBodyState extends State<_AiProgramBody> {
             ),
           ),
         if (_program.isEmpty)
-          const MFCard(
+          MFCard(
               child: Text('Örnek program: Gün 1 İtiş, Gün 2 Çekiş, Gün 3 Bacak',
                   style: TextStyle(color: MFColors.textSoft))),
       ]),

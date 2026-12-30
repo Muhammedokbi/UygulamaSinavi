@@ -80,7 +80,7 @@ class _WelcomeState extends State<Welcome> {
 
   @override
   Widget build(BuildContext c) {
-    const card = snow, fg = ink, detail = muted;
+    final card = snow, fg = ink, detail = muted;
     final short = MediaQuery.sizeOf(c).height < 760;
     final candidates = widget.book.recipes.where(
       (r) => (!quick || r.minutes < 30) && (!veg || r.vegetarian),
@@ -122,11 +122,11 @@ class _WelcomeState extends State<Welcome> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 17, color: fg),
+                Icon(icon, size: 17, color: selected ? onFill : fg),
                 gap(7),
               ],
               Flexible(
-                child: Text(text, style: body(14, fg)),
+                child: Text(text, style: body(14, selected ? onFill : fg)),
               ),
             ],
           ),
@@ -139,7 +139,7 @@ class _WelcomeState extends State<Welcome> {
     );
     Widget sub(String text) => Padding(
       padding: const EdgeInsets.only(top: 22, bottom: 12),
-      child: Text(text, style: body(16, fg, FontWeight.w700)),
+      child: Text(text, style: body(16, onFill, FontWeight.w700)),
     );
     final dishes = widget.book.search(query.text, {}).toList();
     int rank(Recipe r) =>
@@ -296,7 +296,7 @@ class _WelcomeState extends State<Welcome> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(r.name, style: body(16, fg, FontWeight.w700)),
+                        Text(r.name, style: body(16, onFill, FontWeight.w700)),
                         gap(4),
                         Text(
                           '${r.category} · ${r.minutes} dk',
@@ -367,7 +367,7 @@ class _WelcomeState extends State<Welcome> {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: MFColors.overlay,
         child: Scaffold(
           backgroundColor: mist,
           body: SafeArea(
@@ -546,7 +546,7 @@ class _WelcomeState extends State<Welcome> {
                           stage == 3
                               ? (widget.editing ? 'Kaydet' : 'Keşfetmeye başla')
                               : 'Devam et',
-                          style: body(16, fg, FontWeight.w700),
+                          style: body(16, onFill, FontWeight.w700),
                         ),
                       ),
                       () {

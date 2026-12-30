@@ -92,7 +92,7 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
                 side: BorderSide.none,
                 labelStyle: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: value == o ? MFColors.text : MFColors.text),
+                    color: value == o ? MFColors.onAccent : MFColors.text),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
           ],
@@ -111,9 +111,9 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
                 child: const Text('Vazgeç', style: TextStyle(fontWeight: FontWeight.w800))),
         ]),
         const SizedBox(height: 14),
-        const Text('Sizi biraz tanıyalım', style: MFText.display),
+        Text('Sizi biraz tanıyalım', style: MFText.display),
         const SizedBox(height: 10),
-        const Text(
+        Text(
             'Boyuna, kilona ve hedefine bakıp her gün sana ne yapman gerektiğini önereceğim.',
             style: MFText.muted),
         const SizedBox(height: 24),
@@ -157,18 +157,18 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
           ),
         ]),
         const SizedBox(height: 22),
-        const Text('Cinsiyet', style: MFText.heading),
+        Text('Cinsiyet', style: MFText.heading),
         const SizedBox(height: 4),
-        const Text('Kalori hesabını daha doğru yapmak için.', style: MFText.small),
+        Text('Kalori hesabını daha doğru yapmak için.', style: MFText.small),
         const SizedBox(height: 10),
         chips(const ['Kadın', 'Erkek', 'Belirtmek istemiyorum'], _sex, (v) => setState(() => _sex = v)),
         const SizedBox(height: 22),
-        const Text('Nerede çalışıyorsun?', style: MFText.heading),
+        Text('Nerede çalışıyorsun?', style: MFText.heading),
         const SizedBox(height: 10),
         chips(const ['Evde', 'Salonda'], _home ? 'Evde' : 'Salonda',
             (v) => setState(() => _home = v == 'Evde')),
         const SizedBox(height: 22),
-        const Text('Hedefin', style: MFText.heading),
+        Text('Hedefin', style: MFText.heading),
         const SizedBox(height: 10),
         chips(goals, _goal, (v) => setState(() => _goal = v)),
         const SizedBox(height: 28),
@@ -177,7 +177,7 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
           child: Text(_saving ? 'Kaydediliyor…' : 'Kaydet ve devam et'),
         ),
         const SizedBox(height: 10),
-        const Text('Bilgilerin sadece bu cihazda saklanır.',
+        Text('Bilgilerin sadece bu cihazda saklanır.',
             textAlign: TextAlign.center, style: MFText.small),
       ]),
     );
@@ -197,7 +197,7 @@ class CoachPlanView extends StatelessWidget {
       builder: (context, snap) {
         final plan = snap.data;
         if (plan == null) {
-          return const MFCard(
+          return MFCard(
               child: SizedBox(
                   height: 120,
                   child: Center(child: CircularProgressIndicator(color: MFColors.bright))));
@@ -209,19 +209,19 @@ class CoachPlanView extends StatelessWidget {
                 color: MFColors.accent, borderRadius: BorderRadius.circular(26)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Icon(Icons.auto_awesome_rounded, color: MFColors.text, size: 18),
+                const Icon(Icons.auto_awesome_rounded, color: MFColors.onAccent, size: 18),
                 const SizedBox(width: 6),
                 Text('Bugün için önerim',
                     style: TextStyle(
-                        color: MFColors.text.withValues(alpha: .85),
+                        color: MFColors.onAccent.withValues(alpha: .85),
                         fontWeight: FontWeight.w700)),
               ]),
               const SizedBox(height: 8),
               Text(plan.headline,
-                  style: MFText.title.copyWith(color: MFColors.text)),
+                  style: MFText.title.copyWith(color: MFColors.onAccent)),
               const SizedBox(height: 8),
               Text(plan.reason,
-                  style: const TextStyle(color: MFColors.text, height: 1.4, fontSize: 14)),
+                  style: const TextStyle(color: MFColors.onAccent, height: 1.4, fontSize: 14)),
               const SizedBox(height: 18),
               Row(children: [
                 _Metric('${plan.calories}', 'kcal'),
@@ -232,13 +232,13 @@ class CoachPlanView extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 14),
-          const Text('Bugün bunları yap', style: MFText.heading),
+          Text('Bugün bunları yap', style: MFText.heading),
           const SizedBox(height: 10),
           MFCard(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [
               for (var i = 0; i < plan.workout.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 82, color: MFColors.line),
+                if (i > 0) Divider(height: 1, indent: 82, color: MFColors.line),
                 _PlanRow(item: plan.workout[i]),
               ],
             ]),
@@ -259,7 +259,7 @@ class CoachPlanView extends StatelessWidget {
               ),
           ],
           const SizedBox(height: 4),
-          const Text(
+          Text(
               'Öneriler genel bilgilendirme içindir; sağlık sorunun varsa önce doktoruna danış.',
               style: MFText.small),
         ]);
@@ -278,11 +278,11 @@ class _Metric extends StatelessWidget {
           FittedBox(
             child: Text(value,
                 style: const TextStyle(
-                    color: MFColors.text, fontSize: 19, fontWeight: FontWeight.w900)),
+                    color: MFColors.onAccent, fontSize: 19, fontWeight: FontWeight.w900)),
           ),
           Text(label,
               style: TextStyle(
-                  color: MFColors.text.withValues(alpha: .8),
+                  color: MFColors.onAccent.withValues(alpha: .8),
                   fontSize: 12,
                   fontWeight: FontWeight.w700)),
         ]),
@@ -315,7 +315,7 @@ class _PlanRow extends StatelessWidget {
               Text(item.prescription, style: MFText.muted),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
+          Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
         ]),
       ),
     );

@@ -36,7 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const fg = MFColors.text;
+    final fg = MFColors.text;
     return ColoredBox(
       color: MFColors.surface,
       child: Scaffold(
@@ -66,7 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
               child: Row(children: [
-                const DemoBadge(onAccent: true),
+                const DemoBadge(),
                 const Spacer(),
                 if (!_isLast)
                   TextButton(
@@ -84,8 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
                 children: [
                   _InfoPage(
-                    hero: Image.asset('assets/logo.png',
-                        semanticLabel: 'MENTALITY FIT logosu'),
+                    hero: const MFLogo(),
                     title: 'MENTALITY\nFIT',
                     big: true,
                     body: 'Güçlü beden, güçlü zihinle başlar. Nasıl çalıştığını dört adımda gösterelim.',
@@ -95,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     title: 'Evde ya da salonda',
                     body: 'Yüzlerce hareket arasından seç, kas grubuna göre süz, adıyla ara.',
                   ),
-                  const _InfoPage(
+                  _InfoPage(
                     hero: ExerciseAnimation(
                         exerciseId: 'airsquat', figure: MFColors.text, accent: MFColors.bright),
                     title: 'Birlikte mi, tek başına mı?',
@@ -158,7 +157,7 @@ class _InfoPage extends StatelessWidget {
                 height: big ? .92 : 1.02)),
         const SizedBox(height: 14),
         Text(body,
-            style: const TextStyle(
+            style: TextStyle(
                 color: MFColors.text, fontSize: 17, height: 1.45, fontWeight: FontWeight.w500)),
         const SizedBox(height: 12),
       ]),
@@ -171,7 +170,7 @@ class _StreakHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.local_fire_department_rounded, size: 150, color: MFColors.text),
+      Icon(Icons.local_fire_department_rounded, size: 150, color: MFColors.text),
       const SizedBox(height: 12),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         for (var i = 0; i < 7; i++)
@@ -209,7 +208,7 @@ class _PairHero extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(t.$2,
-              style: const TextStyle(
+              style: TextStyle(
                   color: MFColors.text, fontSize: 16, fontWeight: FontWeight.w800)),
         ]);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [tile(a), tile(b)]);

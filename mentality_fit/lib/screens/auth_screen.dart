@@ -100,7 +100,7 @@ class _AuthScreenState extends State<AuthScreen> {
               padding: const EdgeInsets.all(8),
               decoration:
                   BoxDecoration(color: MFColors.surface, borderRadius: BorderRadius.circular(20)),
-              child: Image.asset('assets/logo.png', semanticLabel: 'MENTALITY FIT'),
+              child: const MFLogo(),
             ),
           ]),
           const SizedBox(height: 24),
@@ -133,7 +133,7 @@ class _AuthScreenState extends State<AuthScreen> {
             Semantics(
               liveRegion: true,
               child: Row(children: [
-                const Icon(Icons.error_rounded, color: MFColors.textSoft, size: 20),
+                Icon(Icons.error_rounded, color: MFColors.textSoft, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
@@ -171,7 +171,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   style: TextStyle(fontWeight: FontWeight.w700)),
             ),
           const SizedBox(height: 14),
-          const Text(
+          Text(
               'Hesap ve kayıtlar yalnızca bu telefonda durur. Şifre unutulursa geri '
               'getirilemez, uygulama silinirse kayıtlar da silinir.',
               textAlign: TextAlign.center,

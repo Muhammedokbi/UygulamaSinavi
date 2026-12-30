@@ -53,14 +53,14 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               IconButton(
                 tooltip: 'Geri',
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.text),
+                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.onAccent),
               ),
               const Spacer(),
               IconButton(
                 tooltip: _playing ? 'Durdur' : 'Oynat',
                 onPressed: () => setState(() => _playing = !_playing),
                 icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: MFColors.text),
+                    color: MFColors.onAccent),
               ),
             ]),
             SizedBox(
@@ -68,8 +68,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               child: ExerciseAnimation(
                 exerciseId: e.id,
                 playing: _playing,
-                figure: MFColors.text,
-                accent: MFColors.bg,
+                figure: MFColors.onAccent,
+                accent: Colors.black,
               ),
             ),
             const SizedBox(height: 18),
@@ -97,7 +97,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                     onMinus: () => setState(() => _weight = (_weight - 2.5).clamp(0, 500)),
                     onPlus: () => setState(() => _weight = (_weight + 2.5).clamp(0, 500)),
                   ),
-                  const Divider(height: 22, color: MFColors.line),
+                  Divider(height: 22, color: MFColors.line),
                 ],
                 _Stepper(
                   label: e.timed ? 'Süre' : 'Tekrar',
@@ -112,20 +112,20 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             ),
             if (history.isNotEmpty) ...[
               const SizedBox(height: 26),
-              const Text('Son setlerin', style: MFText.heading),
+              Text('Son setlerin', style: MFText.heading),
               const SizedBox(height: 10),
               MFCard(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Column(children: [
                   for (var i = 0; i < history.length; i++) ...[
-                    if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
+                    if (i > 0) Divider(height: 1, indent: 18, color: MFColors.line),
                     SetTile(set: history[i], showName: false),
                   ],
                 ]),
               ),
             ],
             const SizedBox(height: 26),
-            const Text('Nasıl yapılır', style: MFText.heading),
+            Text('Nasıl yapılır', style: MFText.heading),
             const SizedBox(height: 12),
             for (var i = 0; i < e.steps.length; i++)
               Padding(
@@ -139,7 +139,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                         const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
                     child: Text('${i + 1}',
                         style: const TextStyle(
-                            color: MFColors.text, fontWeight: FontWeight.w900, fontSize: 13)),
+                            color: MFColors.onAccent, fontWeight: FontWeight.w900, fontSize: 13)),
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Text(e.steps[i], style: MFText.body)),
@@ -153,7 +153,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.tips_and_updates_rounded, color: MFColors.textSoft),
+                Icon(Icons.tips_and_updates_rounded, color: MFColors.textSoft),
                 const SizedBox(width: 12),
                 Expanded(
                     child: Text(e.tip,
@@ -194,7 +194,7 @@ class _Stepper extends StatelessWidget {
               child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(icon, color: primary ? MFColors.text : MFColors.textSoft)),
+                  child: Icon(icon, color: primary ? MFColors.onAccent : MFColors.textSoft)),
             ),
           ),
         );

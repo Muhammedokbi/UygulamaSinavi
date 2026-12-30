@@ -29,15 +29,15 @@ class TodayCard extends StatelessWidget {
               IconButton(
                   tooltip: 'Bir bardak geri al',
                   onPressed: () => store.addWater(-1),
-                  icon: const Icon(Icons.remove_rounded, color: MFColors.textSoft)),
+                  icon: Icon(Icons.remove_rounded, color: MFColors.textSoft)),
             IconButton.filled(
                 tooltip: 'Bir bardak su ekle',
                 style: IconButton.styleFrom(backgroundColor: MFColors.accent),
                 onPressed: () => store.addWater(1),
-                icon: const Icon(Icons.add_rounded, color: MFColors.text)),
+                icon: const Icon(Icons.add_rounded, color: MFColors.onAccent)),
           ]),
         ),
-        const Divider(height: 1, indent: 64, color: MFColors.line),
+        Divider(height: 1, indent: 64, color: MFColors.line),
         _Row(
           icon: Icons.restaurant_rounded,
           title: 'Yemek',
@@ -46,13 +46,13 @@ class TodayCard extends StatelessWidget {
               : '${store.kcalToday} / ${t.calories} kcal, ${store.proteinToday} / ${t.proteinGrams} g protein',
           progress: t == null ? 0 : store.kcalToday / t.calories,
           onTap: store.todayMeals.isEmpty ? onOpenMeals : () => _meals(context),
-          trailing: const Padding(
+          trailing: Padding(
             padding: EdgeInsets.all(12),
             child: Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
           ),
         ),
         if (store.body != null) ...[
-          const Divider(height: 1, indent: 64, color: MFColors.line),
+          Divider(height: 1, indent: 64, color: MFColors.line),
           _Row(
             icon: Icons.monitor_weight_rounded,
             title: 'Kilo',
@@ -61,7 +61,7 @@ class TodayCard extends StatelessWidget {
                 : '${fmtKg(store.body!.weightKg)} kg, başlangıçtan beri '
                     '${change > 0 ? '+' : '−'}${fmtKg(change.abs())} kg',
             onTap: () => askWeight(context),
-            trailing: const Padding(
+            trailing: Padding(
               padding: EdgeInsets.all(12),
               child: Icon(Icons.edit_rounded, size: 20, color: MFColors.textSoft),
             ),
@@ -83,9 +83,9 @@ class TodayCard extends StatelessWidget {
               shrinkWrap: true,
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               children: [
-                const Text('Bugün yenenler', style: MFText.title),
+                Text('Bugün yenenler', style: MFText.title),
                 const SizedBox(height: 10),
-                if (meals.isEmpty) const Text('Bugün için kayıt yok.', style: MFText.muted),
+                if (meals.isEmpty) Text('Bugün için kayıt yok.', style: MFText.muted),
                 for (final m in meals)
                   ListTile(
                     contentPadding: EdgeInsets.zero,

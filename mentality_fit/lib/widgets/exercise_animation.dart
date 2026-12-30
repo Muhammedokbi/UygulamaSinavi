@@ -367,14 +367,14 @@ const motions = <String, Motion>{
 class ExerciseAnimation extends StatefulWidget {
   final String exerciseId;
   final bool playing;
-  final Color figure;
+  final Color? figure; // boşsa temanın metin rengi
   final Color accent;
   final double strokeScale;
   const ExerciseAnimation({
     super.key,
     required this.exerciseId,
     this.playing = true,
-    this.figure = MFColors.text,
+    this.figure,
     this.accent = MFColors.bright,
     this.strokeScale = 1,
   });
@@ -435,7 +435,7 @@ class _ExerciseAnimationState extends State<ExerciseAnimation>
           painter: _FigurePainter(
             pose: Pose.lerp(motion.start, motion.end, t),
             motion: motion,
-            figure: widget.figure,
+            figure: widget.figure ?? MFColors.text,
             accent: widget.accent,
             strokeScale: widget.strokeScale,
           ),

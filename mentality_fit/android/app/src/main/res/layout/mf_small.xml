@@ -21,7 +21,7 @@
             android:layout_weight="1"
             android:maxLines="1"
             android:text="MENTALITY FIT"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FF000000"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
             android:contentDescription="Bir bardak su ekle"
             android:gravity="center"
             android:text="+1"
-            android:textColor="#FF1A1A1A"
+            android:textColor="#FFFFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -46,7 +46,7 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:text="–"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#FF000000"
         android:textSize="26sp"
         android:textStyle="bold" />
 
@@ -57,7 +57,7 @@
         android:layout_marginTop="2dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textColor="#FFC4C4C4"
+        android:textColor="#FF383838"
         android:textSize="12sp"
         android:textStyle="bold" />
 

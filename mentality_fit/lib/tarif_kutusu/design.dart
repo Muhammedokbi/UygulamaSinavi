@@ -228,14 +228,14 @@ Widget action(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[
-          Icon(icon, size: 20, color: soft ? tone(c) : ink),
+          Icon(icon, size: 20, color: soft ? tone(c) : onFill),
           gap(9),
         ],
         Flexible(
           child: Text(
             name,
             textAlign: TextAlign.center,
-            style: body(15, soft ? tone(c) : ink, FontWeight.w700),
+            style: body(15, soft ? tone(c) : onFill, FontWeight.w700),
           ),
         ),
       ],
@@ -255,7 +255,7 @@ Widget circle(
     height: 48,
     alignment: Alignment.center,
     decoration: BoxDecoration(shape: BoxShape.circle, color: bg ?? snow),
-    child: Icon(icon, color: fg ?? ink, size: 22),
+    child: Icon(icon, color: fg ?? (bg == fill ? onFill : ink), size: 22),
   ),
   tap,
   label: label,
@@ -282,7 +282,7 @@ Widget choice(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (leading != null) ...[leading, gap(9)],
-          Flexible(child: Text(label, style: body(14))),
+          Flexible(child: Text(label, style: body(14, yes ? onFill : ink))),
         ],
       ),
     ),

@@ -670,7 +670,7 @@ class _NotebookState extends State<Notebook> {
                                             '$i',
                                             style: body(
                                               14,
-                                              i == date.day ? snow : ink,
+                                              i == date.day ? onFill : ink,
                                             ),
                                           ),
                                           if (s.journal[day(i)]?.isNotEmpty ??
@@ -681,7 +681,7 @@ class _NotebookState extends State<Notebook> {
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
                                                 color: i == date.day
-                                                    ? snow
+                                                    ? onFill
                                                     : tone(c),
                                               ),
                                             ),

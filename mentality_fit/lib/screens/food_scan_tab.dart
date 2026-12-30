@@ -51,7 +51,7 @@ class _FoodScanBodyState extends State<_FoodScanBody> {
     final r = _result;
     return SafeArea(
       child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
-        const Text('Yemek Tarayıcı',
+        Text('Yemek Tarayıcı',
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.text)),
         const SizedBox(height: 16),
         AspectRatio(

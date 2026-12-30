@@ -66,7 +66,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
         if (today.isNotEmpty) ...[
           box(
               Row(children: [
-                const Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
+                Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
                 Text('${today.length} set', style: MFText.small),
               ]),
               top: 26,
@@ -75,7 +75,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [
               for (var i = 0; i < today.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 18, color: MFColors.line),
+                if (i > 0) Divider(height: 1, indent: 18, color: MFColors.line),
                 SetTile(set: today[i]),
               ],
             ]),
@@ -83,7 +83,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
         ],
         box(
             Row(children: [
-              const Expanded(child: Text('Hareketler', style: MFText.heading)),
+              Expanded(child: Text('Hareketler', style: MFText.heading)),
               _PlaceSwitch(home: home, onChanged: (v) => setState(() => _home = v)),
             ]),
             top: 26,
@@ -94,7 +94,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: 'Hareket ara',
-            prefixIcon: const Icon(Icons.search_rounded, color: MFColors.textSoft),
+            prefixIcon: Icon(Icons.search_rounded, color: MFColors.textSoft),
             suffixIcon: _search.text.isEmpty
                 ? null
                 : IconButton(
@@ -122,7 +122,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
                     labelStyle: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 13,
-                        color: _muscle == m ? MFColors.text : MFColors.text),
+                        color: _muscle == m ? MFColors.onAccent : MFColors.text),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                 ),
@@ -131,7 +131,7 @@ class _WorkoutTabState extends State<WorkoutTab> {
         ),
         box(Text('${list.length} hareket', style: MFText.small), top: 4, bottom: 8),
         if (list.isEmpty)
-          box(const MFCard(
+          box(MFCard(
               child: Text('Bu aramaya uyan hareket yok. Diğer listeye ya da başka bir ada bak.',
                   style: MFText.muted))),
         SliverPadding(
@@ -178,7 +178,7 @@ class _PlaceSwitch extends StatelessWidget {
                 style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
-                    color: sel ? MFColors.text : MFColors.textSoft)),
+                    color: sel ? MFColors.onAccent : MFColors.textSoft)),
           ),
         ),
       );
@@ -216,20 +216,20 @@ class _TogetherCard extends StatelessWidget {
               height: 56,
               decoration: BoxDecoration(
                   color: MFColors.bg, borderRadius: BorderRadius.circular(18)),
-              child: const Icon(Icons.videocam_rounded, color: MFColors.text, size: 30),
+              child: Icon(Icons.videocam_rounded, color: MFColors.text, size: 30),
             ),
             const SizedBox(width: 14),
             const Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Birlikte yapalım',
                     style: TextStyle(
-                        color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
+                        color: MFColors.onAccent, fontSize: 18, fontWeight: FontWeight.w900)),
                 SizedBox(height: 2),
                 Text('Kamerayı aç, hareketini izleyip doğru tekrarları sayayım.',
-                    style: TextStyle(color: MFColors.text, fontSize: 13, height: 1.35)),
+                    style: TextStyle(color: MFColors.onAccent, fontSize: 13, height: 1.35)),
               ]),
             ),
-            const Icon(Icons.chevron_right_rounded, color: MFColors.text),
+            const Icon(Icons.chevron_right_rounded, color: MFColors.onAccent),
           ]),
         ),
       ),
@@ -255,26 +255,26 @@ class _Hero extends StatelessWidget {
           Container(
             width: 42,
             height: 42,
-            padding: const EdgeInsets.all(5),
+            padding: const EdgeInsets.all(4),
             decoration:
                 BoxDecoration(color: MFColors.bg, borderRadius: BorderRadius.circular(13)),
-            child: Image.asset('assets/logo.png', semanticLabel: 'MENTALITY FIT'),
+            child: const MFLogo(),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text('Merhaba ${store.profile.name}',
                 style: const TextStyle(
-                    color: MFColors.text, fontSize: 17, fontWeight: FontWeight.w700)),
+                    color: MFColors.onAccent, fontSize: 17, fontWeight: FontWeight.w700)),
           ),
           const DemoBadge(onAccent: true),
         ]),
         const SizedBox(height: 18),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          const Icon(Icons.local_fire_department_rounded, color: MFColors.text, size: 64),
+          const Icon(Icons.local_fire_department_rounded, color: MFColors.onAccent, size: 64),
           const SizedBox(width: 4),
           Text('${store.streak}',
               style: const TextStyle(
-                  color: MFColors.text,
+                  color: MFColors.onAccent,
                   fontSize: 76,
                   height: .9,
                   fontWeight: FontWeight.w900,
@@ -284,7 +284,7 @@ class _Hero extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text('gün\nseri',
                 style: const TextStyle(
-                    color: MFColors.text, fontSize: 16, height: 1.1, fontWeight: FontWeight.w800)),
+                    color: MFColors.onAccent, fontSize: 16, height: 1.1, fontWeight: FontWeight.w800)),
           ),
           const Spacer(),
           Padding(
@@ -292,10 +292,10 @@ class _Hero extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text('Seviye ${store.level}',
                   style: const TextStyle(
-                      color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
+                      color: MFColors.onAccent, fontSize: 18, fontWeight: FontWeight.w900)),
               Text('${store.xp} XP',
                   style: TextStyle(
-                      color: MFColors.text.withValues(alpha: .8),
+                      color: MFColors.onAccent.withValues(alpha: .8),
                       fontWeight: FontWeight.w700)),
             ]),
           ),
@@ -305,7 +305,7 @@ class _Hero extends StatelessWidget {
           Expanded(
             child: Text(
                 goalDone ? 'Günlük hedef tamam, harika iş!' : 'Günlük hedef: $done / ${AppStore.dailyGoalSets} set',
-                style: const TextStyle(color: MFColors.text, fontWeight: FontWeight.w800)),
+                style: const TextStyle(color: MFColors.onAccent, fontWeight: FontWeight.w800)),
           ),
           if (store.isGuest)
             GestureDetector(
@@ -313,15 +313,15 @@ class _Hero extends StatelessWidget {
                   .push(MaterialPageRoute<void>(builder: (_) => const AuthScreen())),
               child: Row(children: [
                 Icon(Icons.person_add_alt_1_rounded,
-                    size: 16, color: MFColors.text.withValues(alpha: .85)),
+                    size: 16, color: MFColors.onAccent.withValues(alpha: .85)),
                 const SizedBox(width: 4),
                 Text('Hesap aç',
                     style: TextStyle(
-                        color: MFColors.text.withValues(alpha: .85),
+                        color: MFColors.onAccent.withValues(alpha: .85),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         decoration: TextDecoration.underline,
-                        decorationColor: MFColors.text)),
+                        decorationColor: MFColors.onAccent)),
               ]),
             ),
         ]),
@@ -334,7 +334,7 @@ class _Hero extends StatelessWidget {
                 duration: const Duration(milliseconds: 300),
                 height: 12,
                 decoration: BoxDecoration(
-                  color: i < done ? MFColors.text : MFColors.bg.withValues(alpha: .45),
+                  color: i < done ? MFColors.onAccent : Colors.black.withValues(alpha: .35),
                   borderRadius: BorderRadius.circular(6),
                 ),
               ),
@@ -370,7 +370,7 @@ class _Week extends StatelessWidget {
               border: isToday && !active ? Border.all(color: MFColors.bright, width: 2.5) : null,
             ),
             child: active
-                ? const Icon(Icons.local_fire_department_rounded, color: MFColors.text, size: 20)
+                ? const Icon(Icons.local_fire_department_rounded, color: MFColors.onAccent, size: 20)
                 : null,
           ),
           const SizedBox(height: 6),
@@ -427,10 +427,10 @@ class _ExerciseRow extends StatelessWidget {
                   color: MFColors.accent, borderRadius: BorderRadius.circular(12)),
               child: Text('$count set',
                   style: const TextStyle(
-                      color: MFColors.text, fontSize: 12, fontWeight: FontWeight.w800)),
+                      color: MFColors.onAccent, fontSize: 12, fontWeight: FontWeight.w800)),
             ),
           const SizedBox(width: 4),
-          const Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
+          Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
         ]),
       ),
     );
@@ -461,11 +461,11 @@ class SetTile extends StatelessWidget {
             Text(showName ? '$what, saat $t' : 'saat $t', style: MFText.muted),
           ]),
         ),
-        const Text('+10 XP',
+        Text('+10 XP',
             style: TextStyle(color: MFColors.text, fontWeight: FontWeight.w900)),
         IconButton(
           tooltip: 'Seti sil',
-          icon: const Icon(Icons.close_rounded, size: 20, color: MFColors.textSoft),
+          icon: Icon(Icons.close_rounded, size: 20, color: MFColors.textSoft),
           onPressed: () => StoreScope.of(context).removeSet(set),
         ),
       ]),

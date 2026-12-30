@@ -49,6 +49,7 @@ class WidgetGallery extends StatelessWidget {
           child: SwitchListTile(
             value: s.waterReminder,
             activeTrackColor: MFColors.accent,
+            activeThumbColor: MFColors.onAccent,
             secondary: const Icon(Icons.notifications_active_rounded, color: MFColors.bright),
             title: const Text('Su içme hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w800)),

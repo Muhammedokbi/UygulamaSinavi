@@ -13,6 +13,7 @@ import 'package:mentality_fit/screens/exercise_screen.dart';
 import 'package:mentality_fit/tarif_kutusu/models.dart' as tk;
 import 'package:mentality_fit/tarif_kutusu/store.dart' as tks;
 import 'package:mentality_fit/tarif_kutusu/tarif_kutusu.dart' as tkui;
+import 'package:mentality_fit/theme.dart';
 import 'package:mentality_fit/widgets/exercise_animation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -92,6 +93,42 @@ void main() {
 
     final raw = File('${dir.path}/mentality_fit.json').readAsStringSync();
     expect(raw, isNot(contains('gizli123')));
+  });
+
+  test('Profil fotoğrafı hesaba özel saklanır, değişince eskisi silinir', () async {
+    List<String> files() => [
+          for (final f in dir.listSync())
+            if (f.path.contains('profil_')) f.path
+        ];
+    var s = await open();
+    await s.register('ali', 'gizli123');
+    await s.setPhoto(Uint8List.fromList([1, 2, 3]));
+    await s.setPhoto(Uint8List.fromList([4, 5]));
+    expect(files().length, 1);
+
+    s = await open();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(s.photo, [4, 5]);
+    await s.signOut();
+    expect(s.photo, isNull);
+    await s.register('veli', 'baska123');
+    expect(s.photo, isNull);
+    await s.signIn('ali', 'gizli123');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(s.photo, [4, 5]);
+    await s.setPhoto(null);
+    expect(files(), isEmpty);
+  });
+
+  test('Açık temayla başlar, karanlık tema seçimi kalır', () async {
+    addTearDown(() => MFColors.dark = false);
+    var s = await open();
+    expect(MFColors.dark, isFalse);
+    await s.setDark(true);
+    MFColors.dark = false;
+    s = await open();
+    expect(MFColors.dark, isTrue);
+    expect(MFColors.bg, const Color(0xFF000000));
   });
 
   test('PBKDF2 bilinen değerle aynı', () {

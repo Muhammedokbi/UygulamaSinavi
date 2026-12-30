@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mentality_fit/theme.dart' show MFColors;
 import 'package:mentality_fit/tarif_kutusu/tarif_kutusu.dart';
 import 'package:mentality_fit/tarif_kutusu/models.dart';
 import 'package:mentality_fit/tarif_kutusu/store.dart';
@@ -150,6 +151,8 @@ void main() {
     expect(find.text(r.name), findsOneWidget);
   });
   testWidgets('Dark palette and island can manage a running clock', (t) async {
+    MFColors.dark = true;
+    addTearDown(() => MFColors.dark = false);
     final bank = s.clocks;
     bank.toggle('a', bank.get('a', 'Test saati', 2));
     await load(t, kabuk(TarifApp(book: b, store: s)));

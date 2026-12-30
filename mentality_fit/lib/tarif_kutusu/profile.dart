@@ -123,7 +123,7 @@ class _ProfileState extends State<Profile> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: const [MFColors.accent, MFColors.surface],
+          colors: const [MFColors.accent, Color(0xFF5A0000)],
         ),
         boxShadow: shadow,
       ),

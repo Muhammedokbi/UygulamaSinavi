@@ -36,20 +36,21 @@ part 'island.dart';
 part 'motion.dart';
 
 // Renkler MENTALITY FIT ile aynıdır (lib/theme.dart).
-const mist = MFColors.bg;
-const snow = MFColors.surface;
-const ink = MFColors.text;
-const muted = MFColors.textSoft;
-const line = MFColors.line;
+Color get mist => MFColors.bg;
+Color get snow => MFColors.surface;
+Color get ink => MFColors.text;
+Color get muted => MFColors.textSoft;
+Color get line => MFColors.line;
 
 /// Dolgulu düğme ve seçili öğelerin zemini.
 const fill = MFColors.accent;
+const onFill = MFColors.onAccent;
 
 /// Vurgulu yazı ve simge.
-const accent = MFColors.textSoft;
+Color get accent => MFColors.textSoft;
 const sealNames = ['Pot', 'Compass', 'Tomato', 'Apron'];
 // Rozet renkleri
-const palette = [
+List<Color> get palette => [
   MFColors.textSoft,
   MFColors.bright,
   MFColors.text,
@@ -140,11 +141,11 @@ class _TarifAppState extends State<TarifApp> {
     listenable: widget.store,
     builder: (context, _) {
       final store = widget.store;
-      const tint = accent;
+      final tint = accent;
       final colors =
           ColorScheme.fromSeed(
             seedColor: tint,
-            brightness: Brightness.dark,
+            brightness: MFColors.dark ? Brightness.dark : Brightness.light,
           ).copyWith(
             surface: mist,
             primary: tint,
@@ -201,7 +202,7 @@ class _TarifAppState extends State<TarifApp> {
             ),
           ),
           child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
+            value: MFColors.overlay,
             child: ScaffoldMessenger(
               child: Island(
                 NavigatorPopHandler(

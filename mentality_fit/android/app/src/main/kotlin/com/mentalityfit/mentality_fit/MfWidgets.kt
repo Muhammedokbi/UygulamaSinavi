@@ -59,6 +59,7 @@ object WidgetData {
         fun int(k: String) = e.putInt(k, (d[k] as Number).toInt())
         listOf("water", "waterGoal", "weekDays", "kcal", "kcalGoal", "protein", "proteinGoal")
             .forEach { int(it) }
+        e.putBoolean("dark", d["dark"] as Boolean)
         e.putBoolean("signedIn", d["signedIn"] as Boolean)
         e.putLong("weekStart", (d["weekStart"] as Number).toLong())
         e.putFloat("kg", (d["kg"] as Number).toFloat())
@@ -76,6 +77,16 @@ object WidgetData {
         if (ids.isEmpty()) return
         val views = type.getDeclaredConstructor().newInstance().build(c)
         ids.forEach { m.updateAppWidget(it, views) }
+    }
+
+    /** Uygulamada seçili temayı widget'a uygular. */
+    fun paint(c: Context, v: RemoteViews, root: Int, strong: List<Int>, soft: List<Int>) {
+        val dark = prefs(c).getBoolean("dark", false)
+        v.setInt(root, "setBackgroundResource", if (dark) R.drawable.mf_widget_bg_koyu else R.drawable.mf_widget_bg)
+        val text = if (dark) 0xFFFFFFFF.toInt() else 0xFF000000.toInt()
+        val quiet = if (dark) 0xFFC4C4C4.toInt() else 0xFF383838.toInt()
+        strong.forEach { v.setTextColor(it, text) }
+        soft.forEach { v.setTextColor(it, quiet) }
     }
 
     fun openApp(c: Context): PendingIntent = PendingIntent.getActivity(
@@ -108,6 +119,10 @@ abstract class SmallWidget : AppWidgetProvider() {
     fun build(c: Context): RemoteViews {
         val x = content(WidgetData.prefs(c))
         val v = RemoteViews(c.packageName, R.layout.mf_small)
+        WidgetData.paint(
+            c, v, R.id.mf_small_root,
+            listOf(R.id.mf_small_title, R.id.mf_small_value), listOf(R.id.mf_small_note)
+        )
         v.setTextViewText(R.id.mf_small_title, x.title)
         v.setTextViewText(R.id.mf_small_value, x.value)
         v.setTextViewText(R.id.mf_small_note, x.note)

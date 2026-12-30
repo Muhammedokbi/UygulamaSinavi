@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/store.dart';
 import '../theme.dart';
+import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import 'ai_program_tab.dart';
 import 'food_scan_tab.dart';
@@ -84,7 +86,7 @@ class _NavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: MFColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
@@ -128,10 +130,11 @@ class _Item extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: selected ? MFColors.accent : Colors.transparent,
                     borderRadius: BorderRadius.circular(14)),
-                child: Icon(selected ? tab.activeIcon : tab.icon, color: color, size: 24),
+                child: Icon(selected ? tab.activeIcon : tab.icon,
+                    color: selected ? MFColors.onAccent : color, size: 24),
               ),
               if (tab.locked)
-                const Positioned(
+                Positioned(
                   right: 0,
                   top: -4,
                   child: CircleAvatar(
@@ -181,7 +184,9 @@ class _CenterItem extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: selected ? MFColors.text : MFColors.bg, width: selected ? 3 : 4),
             ),
-            child: Icon(tab.activeIcon, color: MFColors.text, size: 28),
+            child: StoreScope.of(context).photo == null
+                ? Icon(tab.activeIcon, color: MFColors.onAccent, size: 28)
+                : const Avatar(size: 54),
           ),
           const SizedBox(height: 2),
           Text(tab.label,

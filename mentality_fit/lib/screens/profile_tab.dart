@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
 import '../theme.dart';
+import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import 'auth_screen.dart';
 import 'get_to_know.dart';
@@ -49,14 +50,27 @@ class _ProfileView extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     return ListView(padding: EdgeInsets.fromLTRB(20, top + 16, 20, 28), children: [
       Row(children: [
-        Container(
-          width: 76,
-          height: 76,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
-          child: Text(p.name.characters.first.toUpperCase(),
-              style: const TextStyle(
-                  fontSize: 34, fontWeight: FontWeight.w900, color: MFColors.text)),
+        Semantics(
+          button: true,
+          label: store.photo == null ? 'Profil fotoğrafı ekle' : 'Profil fotoğrafını değiştir',
+          child: GestureDetector(
+            onTap: () => changePhoto(context),
+            child: Stack(clipBehavior: Clip.none, children: [
+              const Avatar(size: 84),
+              Positioned(
+                right: -4,
+                bottom: -2,
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                      color: MFColors.text,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: MFColors.bg, width: 2)),
+                  child: Icon(Icons.photo_camera_rounded, size: 16, color: MFColors.bg),
+                ),
+              ),
+            ]),
+          ),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -68,9 +82,15 @@ class _ProfileView extends StatelessWidget {
           ]),
         ),
         IconButton(
+          tooltip: MFColors.dark ? 'Açık temaya geç' : 'Karanlık temaya geç',
+          onPressed: () => store.setDark(!MFColors.dark),
+          icon: Icon(MFColors.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              color: MFColors.text),
+        ),
+        IconButton(
           tooltip: 'Bilgilerimi düzenle',
           onPressed: onEdit,
-          icon: const Icon(Icons.edit_rounded, color: MFColors.text),
+          icon: Icon(Icons.edit_rounded, color: MFColors.text),
         ),
       ]),
       const SizedBox(height: 22),
@@ -91,7 +111,7 @@ class _ProfileView extends StatelessWidget {
         ]),
       ),
       const SizedBox(height: 26),
-      const Text('Rozetler', style: MFText.heading),
+      Text('Rozetler', style: MFText.heading),
       const SizedBox(height: 12),
       GridView.count(
         crossAxisCount: 4,
@@ -112,6 +132,17 @@ class _ProfileView extends StatelessWidget {
       MFCard(
         padding: EdgeInsets.zero,
         child: Column(children: [
+          SwitchListTile(
+            secondary: Icon(MFColors.dark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                color: MFColors.bright),
+            title: const Text('Karanlık tema', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(MFColors.dark ? 'Siyah zemin açık.' : 'Krem zemin açık.'),
+            activeTrackColor: MFColors.accent,
+            activeThumbColor: MFColors.onAccent,
+            value: MFColors.dark,
+            onChanged: store.setDark,
+          ),
+          Divider(height: 1, color: MFColors.line),
           ListTile(
             leading: const Icon(Icons.widgets_rounded, color: MFColors.bright),
             title: const Text('Widget\'lar ve su hatırlatıcısı',
@@ -120,7 +151,7 @@ class _ProfileView extends StatelessWidget {
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute<void>(builder: (_) => const WidgetGallery())),
           ),
-          const Divider(height: 1, color: MFColors.line),
+          Divider(height: 1, color: MFColors.line),
           ListTile(
             leading: const Icon(Icons.monitor_weight_rounded, color: MFColors.bright),
             title:
@@ -131,18 +162,18 @@ class _ProfileView extends StatelessWidget {
                     '${fmtKg(store.weightChange.abs())} kg'),
             onTap: () => askWeight(context),
           ),
-          const Divider(height: 1, color: MFColors.line),
+          Divider(height: 1, color: MFColors.line),
           ListTile(
-            leading: const Icon(Icons.replay_rounded, color: MFColors.text),
+            leading: Icon(Icons.replay_rounded, color: MFColors.text),
             title: const Text('Tanıtımı tekrar göster',
                 style: TextStyle(fontWeight: FontWeight.w700)),
             onTap: store.resetOnboarding,
           ),
           if (!store.isGuest) ...[
-            const Divider(height: 1, color: MFColors.line),
+            Divider(height: 1, color: MFColors.line),
             ListTile(
-              leading: const Icon(Icons.logout_rounded, color: MFColors.textSoft),
-              title: const Text('Çıkış yap',
+              leading: Icon(Icons.logout_rounded, color: MFColors.textSoft),
+              title: Text('Çıkış yap',
                   style: TextStyle(fontWeight: FontWeight.w700, color: MFColors.textSoft)),
               onTap: () => _confirmSignOut(context, store),
             ),
@@ -192,7 +223,7 @@ class _AccountCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${a.username} hesabı açık',
                   style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              const Text('Tüm kayıtlar bu telefonda saklanıyor.', style: MFText.muted),
+              Text('Tüm kayıtlar bu telefonda saklanıyor.', style: MFText.muted),
             ]),
           ),
         ]),
@@ -201,7 +232,7 @@ class _AccountCard extends StatelessWidget {
     return MFCard(
       color: MFColors.surface,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Hesapsız kullanım',
+        Text('Hesapsız kullanım',
             style: TextStyle(color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
         Text('Kayıtlar bu telefonda duruyor. Hesap açınca hepsi hesaba taşınır.',
@@ -257,7 +288,7 @@ class _Badge extends StatelessWidget {
             color: earned ? MFColors.accent : MFColors.surface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Icon(icon, size: 32, color: earned ? MFColors.text : MFColors.line),
+          child: Icon(icon, size: 32, color: earned ? MFColors.onAccent : MFColors.line),
         ),
       ),
       const SizedBox(height: 6),

@@ -47,7 +47,7 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
             ),
           ]),
           const SizedBox(height: 20),
-          const Text('Birlikte mi, tek başına mı?', style: MFText.title),
+          Text('Birlikte mi, tek başına mı?', style: MFText.title),
           const SizedBox(height: 14),
           _Choice(
             icon: Icons.videocam_rounded,
@@ -121,7 +121,7 @@ class _Choice extends StatelessWidget {
                           fontSize: 18,
                           fontWeight: FontWeight.w900,
                           color: dark
-                              ? MFColors.text
+                              ? MFColors.onAccent
                               : off
                                   ? MFColors.textSoft
                                   : MFColors.text)),
@@ -130,7 +130,7 @@ class _Choice extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 13,
                           height: 1.35,
-                          color: dark ? MFColors.text : MFColors.textSoft)),
+                          color: dark ? MFColors.onAccent : MFColors.textSoft)),
                 ]),
               ),
             ]),

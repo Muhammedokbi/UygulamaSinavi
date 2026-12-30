@@ -36,6 +36,7 @@ class StreakWidgetProvider : AppWidgetProvider() {
             p.putInt("goal", (data["goal"] as Number).toInt())
             p.putInt("level", (data["level"] as Number).toInt())
             p.putInt("xp", (data["xp"] as Number).toInt())
+            p.putBoolean("dark", data["dark"] as Boolean)
             p.putString("name", data["name"] as String)
             p.putLong("savedDay", todayEpochDay())
             p.apply()
@@ -59,6 +60,15 @@ class StreakWidgetProvider : AppWidgetProvider() {
             val name = p.getString("name", null)
 
             val v = RemoteViews(context.packageName, R.layout.mf_widget)
+            WidgetData.paint(
+                context, v, R.id.mf_widget_root,
+                listOf(R.id.mf_title, R.id.mf_streak, R.id.mf_streak_label, R.id.mf_goal),
+                listOf(R.id.mf_level, R.id.mf_status)
+            )
+            v.setImageViewResource(
+                R.id.mf_logo_view,
+                if (p.getBoolean("dark", false)) R.drawable.mf_logo else R.drawable.mf_logo_acik
+            )
             v.setTextViewText(R.id.mf_streak, streak.toString())
             v.setTextViewText(R.id.mf_level, "Seviye $level")
             v.setTextViewText(R.id.mf_title, if (name.isNullOrBlank()) "MENTALITY FIT" else "Hadi $name")
