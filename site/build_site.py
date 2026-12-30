@@ -30,6 +30,7 @@ GALLERY = [
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
     ("medya-profil", "Profil"),
+    ("mesajlar", "Mesajlar"),
     ("kamera", "Kamera"),
     ("ogretici", "Bölüm öğreticisi"),
     ("widgetlar", "Ana ekran widget'ları"),

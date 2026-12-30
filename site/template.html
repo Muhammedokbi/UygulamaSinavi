@@ -121,7 +121,8 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .soft{color:var(--grey);font-size:14px}
 .av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font:600 18px/1 var(--b);flex:none}
 .top{position:sticky;top:0;z-index:2;background:var(--cream);border-bottom:1px solid var(--tan)}
-.hd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:20px 12px 4px;min-height:68px;text-align:center}
+.hd{display:grid;grid-template-columns:44px 44px 1fr 44px 44px;align-items:center;padding:20px 12px 4px;min-height:68px;text-align:center}
+.hd h4{grid-column:3}.hd>.ex{grid-column:4/6;justify-self:center}.hd.fd{grid-template-columns:44px 1fr;gap:6px}
 .hd .av{width:36px;height:36px;font-size:16px;margin:auto}.hd button{width:44px;height:44px;display:grid;place-items:center}.hd .lgo{width:38px;margin:auto}
 .tabs{display:flex}.app .tabs button{flex:1;min-height:44px;color:var(--grey);position:relative}
 .app .tabs [aria-pressed=true]{color:#000}.tabs [aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:0;width:52px;height:4px;margin-left:-26px;border-radius:4px;background:var(--red)}
@@ -149,7 +150,14 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .me{padding:14px 14px 6px;display:flex;gap:14px;align-items:center}.me .av{width:76px;height:76px;font-size:34px}
 .nm{display:flex;gap:20px;padding:6px 14px 8px;font-size:13px}.nm b{display:block;font-size:20px;line-height:1.2}
 .av.o{background:#000}
-.rank{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--tan);align-items:flex-start}.rank.on{background:var(--sand)}.rank>b{font-size:26px;color:var(--red)}.rank .nm{padding:8px 0 0}
+.rank{display:flex;gap:12px;padding:12px 14px;align-items:center}.rank.on{background:var(--sand)}.rank>div{margin-right:auto;line-height:1.3}
+.rank i,.pod i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tan);font:600 14px/1 var(--b);flex:none}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 14px 12px;align-items:end;text-align:center;font-size:14px;font-weight:600}.pod i{margin:0 auto 4px}
+.pod span{display:flex;flex-direction:column;justify-content:center;margin-top:6px;border-radius:14px 14px 0 0;background:#1A1A1A;color:#fff}.pod span b{font-size:26px;line-height:1.1}.pod .p0{height:104px;background:var(--red)}.pod .p1{height:80px}.pod .p2{height:64px}
+.ex{border:1px solid var(--tan);border-radius:12px;padding:2px 8px;font:500 12px/1.4 var(--b);color:var(--grey);white-space:nowrap}
+.app .dm{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;text-align:left;font-weight:400}.dm b{font-weight:600;font-size:16px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:16px 14px}.app .chat p{max-width:80%;background:var(--sand);border-radius:18px;padding:10px 14px;font-size:15px}.app .chat .m{align-self:flex-end;background:var(--red);color:#fff}
+.nav[hidden]{display:none}
 .none{padding:22px 14px}
 .app input[type=search]{width:100%;height:46px;border:2px solid var(--red);border-radius:23px;background:var(--sand);color:#000;font:16px/1.4 var(--b);padding:0 16px}
 .sheet{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}
@@ -348,14 +356,14 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <p>Buradaki telefon bir ön izleme, dokununca çalışır. Yazı ve fotoğraf paylaşılabilir, paylaşımlar beğenilip yanıtlanabilir ve alıntılanabilir.</p>
     <ul class="feat">
       <li><b>Akış</b> antrenman ve yemek sekmeleri, dört fotoğrafa kadar tek paylaşım</li>
-      <li><b>Etkileşim</b> yanıt, alıntı, beğeni, sabitleme ve #etiket araması</li>
+      <li><b>Etkileşim</b> yanıt, alıntı, beğeni, #etiket araması ve mesajlar</li>
       <li><b>Profil</b> seri, antrenman günü ve set sayısıyla açılır</li>
       <li><b>Her yerden paylaşma</b> tarif, hareket, günün setleri ve yenenler için</li>
       <li><b>Her paylaşımda onay</b> kartta ne olduğunu yazar ve emin misin diye sorar</li>
       <li><b>Sıralama</b> ülke, boy, kilo, antrenman serisi ve su serisini gösterir, girmeden önce onay sorulur</li>
     </ul>
     <p>Uygulamada paylaşımlar telefonda durur, arkadaşlara kart olarak gönderilir.</p>
-    <p class="tiny">Ön izlemedeki kişiler, paylaşımlar ve sıralama örnektir. Eklenen yazı ve fotoğraf bu sayfadan çıkmaz, sayfa yenilenince silinir.</p>
+    <p class="tiny">Ön izlemedeki kişiler, paylaşımlar, mesajlar ve sıralama örnektir. Eklenen yazı ve fotoğraf bu sayfadan çıkmaz, sayfa yenilenince silinir.</p>
   </div>
   <div class="phone live"><div class="app" id="app" role="group" aria-label="Medya bölümünün ön izlemesi">
     <div class="scr" id="scr" tabindex="0" aria-label="Ön izleme içeriği"></div>
@@ -375,7 +383,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
       <li><b>Market fişi</b> alınanları dolaba, tutarı aylık toplama yazar</li>
     </ul>
     <p>Gramlar fotoğraftan tahmindir. Ürün bilgisi Open Food Facts'ten gelir, oraya yalnızca barkodun sayısı gider.</p></div>
-  <div class="phone"><img src="{{IMG:kamera}}" width="780" height="1688" loading="lazy" alt="Kamera bölümü: tabağını tara, buzdolabı, barkod ve QR, market fişi"></div>
+  <div class="phone"><img src="{{IMG:kamera}}" width="780" height="1688" loading="lazy" alt="Kamera bölümü: tabağını tara, günün kalorisi ve buzdolabı"></div>
 </div></section>
 
 <section class="play" id="oyun"><div class="in g">
@@ -444,7 +452,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Sürüm 1.6.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
+    <p class="note">Sürüm 1.6.1. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
@@ -500,10 +508,12 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   // Medya bölümünün ön izlemesi. Her şey bellekte durur, hiçbir yere gönderilmez.
   const $=id=>document.getElementById(id),app=$('app'),scr=$('scr'),sheet=$('sheet'),nav=$('nav'),pick=$('pick');
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  const I={rank:'M5 12v8M12 4v16M19 9v11',plus:'M12 5v14M5 12h14',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',find:'M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L21 21',pic:'M4 4h16v16H4zM4 17l5-6 4 4 3-3 4 4',re:'M4 5h16v12H9l-5 4z',qt:'M7 4L4 7l3 3M4 7h14v5M17 20l3-3-3-3M20 17H6v-5',like:'M12 20S4 15 4 9.300C4 6.500 6 5 8 5s3.300 1.200 4 2.600C12.700 6.200 14 5 16 5s4 1.500 4 4.300C20 15 12 20 12 20z',send:'M12 15V3M8 7l4-4 4 4M5 11v10h14V11',back:'M20 12H4M11 5l-7 7 7 7',del:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',pen:'M4 20h4L19 9l-4-4L4 16z'};
+  const I={mail:'M3 6h18v13H3zM3 7l9 7 9-7',rank:'M5 12v8M12 4v16M19 9v11',plus:'M12 5v14M5 12h14',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',find:'M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L21 21',pic:'M4 4h16v16H4zM4 17l5-6 4 4 3-3 4 4',re:'M4 5h16v12H9l-5 4z',qt:'M7 4L4 7l3 3M4 7h14v5M17 20l3-3-3-3M20 17H6v-5',like:'M12 20S4 15 4 9.300C4 6.500 6 5 8 5s3.300 1.200 4 2.600C12.700 6.200 14 5 16 5s4 1.500 4 4.300C20 15 12 20 12 20z',send:'M12 15V3M8 7l4-4 4 4M5 11v10h14V11',back:'M20 12H4M11 5l-7 7 7 7',del:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',pen:'M4 20h4L19 9l-4-4L4 16z'};
   const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-  const pr=v=>`aria-pressed="${!!v}"`,P={me:['Sporcu','sporcu'],de:['Deniz','denizkosar'],ec:['Ece','ecelifts'],ka:['Kaan','kaanfit']},av=k=>`<span class="av${k==='me'?'':' o'}" aria-hidden="true">${P[k][0][0]}</span>`,AV=av('me'),TAG=/(#[\p{L}\p{N}_]+)/u;
-  let n=6,posts=[
+  const pr=v=>`aria-pressed="${!!v}"`,P={me:['Sporcu','sporcu'],de:['Deniz','ornek_deniz'],ec:['Ece','ornek_ece'],ka:['Kaan','ornek_kaan']},av=k=>`<span class="av${k==='me'?'':' o'}" aria-hidden="true">${P[k][0][0]}</span>`,AV=av('me'),TAG=/(#[\p{L}\p{N}_]+)/u;
+  const chats={ec:[['ec','İlk haftayı bitirdim, bacaklarım hâlâ ağrıyor.'],['me','Normal, bugün üst vücut yap.'],['ec','İlk hafta en zoru. Her gün tek set bile olsa gir.']],de:[['me','Cumartesi koşuya var mısın?'],['de','Varım, 8.00 iyi mi?'],['me','Olur, 5 km.'],['de','Not aldım. Bitince skorları paylaşalım.']],ka:[['ka','Mercimek tarifini nereden buldun?'],['me','Uygulamadaki tariflerden, 29 dakikada oluyor.']]},
+    ranks={gun:[['Almanya','DE','176 cm, 71 kg',64],['Türkiye','TR','168 cm, 60 kg',58],['Brezilya','BR','181 cm, 79 kg',47],['Japonya','JP','169 cm, 63 kg',39],['Fransa','FR','165 cm, 57 kg',21],['Sen, Türkiye','TR','178 cm, 76 kg',13]],su:[['Japonya','JP','169 cm, 63 kg',52],['Türkiye','TR','168 cm, 60 kg',40],['Fransa','FR','165 cm, 57 kg',33],['Almanya','DE','176 cm, 71 kg',18],['Brezilya','BR','181 cm, 79 kg',9],['Sen, Türkiye','TR','178 cm, 76 kg',6]]};
+  let rk='gun',who='',n=6,posts=[
     {id:6,by:'ec',tag:'antrenman',ago:'4 dk',tx:'Barfikste ilk kez 8 tekrar! Üç ay önce bir tane bile çıkmıyordu #barfiks',st:[['4','Set'],['8','Tekrar']],re:[['me','Helal olsun, programı paylaşır mısın?'],['ec','Haftada iki gün lastikle başladım, listeyi akşam atarım.']],lk:14},
     {id:3,by:'me',tag:'antrenman',ago:'12 dk',tx:'Bacak günü bitti, merdiven çıkamıyorum #bacak #squat',st:[['12','Set'],['4.200 kg','Kaldırılan']],re:[['ka','Yarın daha kötü olacak, bol su iç.']],lk:9},
     {id:2,by:'me',tag:'yemek',ago:'5 sa',img:"{{IMG:yemek-menemen}}",alt:'Menemen',cr:'Fotoğraf: E4024, Wikimedia Commons, CC BY-SA 4.0',tx:'Antrenman sonrası menemen #protein',st:[],re:[],lk:21,like:1},
@@ -514,16 +524,17 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   const byId=v=>posts.find(p=>p.id===+v);
   const text=(t,on)=>t.split(TAG).map((x,i)=>i%2?(on?`<button type="button" data-a="word" data-v="${esc(x)}">${esc(x)}</button>`:`<b>${esc(x)}</b>`):esc(x)).join('');
   const inner=(p,on)=>(p.tx?`<p class="tx">${text(p.tx,on)}</p>`:'')+(p.img?`<img class="ph" src="${p.img}" alt="${esc(p.alt||'Eklenen fotoğraf')}">`:'')+(p.cr?`<p class="cr">${p.cr}</p>`:'')+(p.st.length?`<div class="st">${p.st.map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}</div>`:'')+(p.q?`<div class="qt"><b>${P[p.q.by][0]}</b> <span class="soft">${p.q.ago}</span>${p.q.tx?`<p class="tx">${text(p.q.tx)}</p>`:'<p>Fotoğraf</p>'}</div>`:'');
-  const post=p=>`<article class="post" id="po${p.id}">${av(p.by)}<div class="in2"><div class="who"><b>${P[p.by][0]}</b><span class="soft">@${P[p.by][1]} · ${p.ago}</span><button type="button" data-a="more" data-v="${p.id}" aria-label="Diğer seçenekler">•••</button></div>${inner(p,true)}<div class="act"><button type="button" data-a="reply" data-v="${p.id}" aria-label="Yanıtla">${ic('re')}${p.re.length||''}</button><button type="button" data-a="quote" data-v="${p.id}" aria-label="Alıntıla">${ic('qt')}${posts.filter(x=>x.q===p).length||''}</button><button type="button" data-a="like" data-v="${p.id}" aria-label="Beğen" ${pr(p.like)}>${ic('like')}${(p.lk||0)+(p.like?1:0)||''}</button><button type="button" data-a="send" data-v="${p.id}" aria-label="Paylaş">${ic('send')}</button></div>${p.re.map(r=>`<div class="rep"><b>${P[r[0]][0]}</b> <span class="soft">@${P[r[0]][1]}</span><p class="tx">${text(r[1],true)}</p></div>`).join('')}</div></article>`;
+  const post=p=>`<article class="post" id="po${p.id}">${av(p.by)}<div class="in2"><div class="who"><b>${P[p.by][0]}</b><span class="soft">@${P[p.by][1]} · ${p.ago}</span>${p.by==='me'?'':'<i class="ex">Örnek</i>'}<button type="button" data-a="more" data-v="${p.id}" aria-label="Diğer seçenekler">•••</button></div>${inner(p,true)}<div class="act"><button type="button" data-a="reply" data-v="${p.id}" aria-label="Yanıtla">${ic('re')}${p.re.length||''}</button><button type="button" data-a="quote" data-v="${p.id}" aria-label="Alıntıla">${ic('qt')}${posts.filter(x=>x.q===p).length||''}</button><button type="button" data-a="like" data-v="${p.id}" aria-label="Beğen" ${pr(p.like)}>${ic('like')}${(p.lk||0)+(p.like?1:0)||''}</button><button type="button" data-a="send" data-v="${p.id}" aria-label="Paylaş">${ic('send')}</button></div>${p.re.map(r=>`<div class="rep"><b>${P[r[0]][0]}</b> <span class="soft">@${P[r[0]][1]}</span><p class="tx">${text(r[1],true)}</p></div>`).join('')}</div></article>`;
   const feed=(l,none)=>l.length?l.map(post).join(''):`<p class="soft none">${none}</p>`;
   const tabs=(a,l,cur)=>`<div class="tabs">${l.map(t=>`<button type="button" data-a="${a}" data-v="${t[0]}" ${pr(cur===t[0])}>${t[1]}</button>`).join('')}</div>`;
-  const head=t=>`<div class="hd"><button type="button" data-a="me" data-v="" aria-label="Profil">${AV}</button>${t}<button type="button" data-a="find" aria-label="Ara">${ic('find')}</button></div>`;
+  const head=t=>`<div class="hd"><button type="button" data-a="me" data-v="" aria-label="Profil">${AV}</button><span></span>${t}<button type="button" data-a="find" aria-label="Ara">${ic('find')}</button><button type="button" data-a="dm" data-v="" aria-label="Mesajlar">${ic('mail')}</button></div>`;
   const hits=()=>{const w=word.trim().toLocaleLowerCase('tr');return w?feed(posts.filter(p=>(P[p.by].join(' ')+' '+p.tx+' '+p.re.map(r=>r[1]).join(' ')).toLocaleLowerCase('tr').includes(w)),'Bu kelimeyle paylaşım yok.'):'<p class="soft none">Kelime ya da #etiket yazınca paylaşımlar burada çıkar.</p>'};
   function render(){
-    nav.innerHTML=`<button type="button" data-a="rank" aria-label="Sıralama" ${pr(page==='rank')}>${ic('rank')}</button><button type="button" class="big" data-a="add" aria-label="Yeni paylaşım">${ic('plus')}</button><button type="button" data-a="home" aria-label="Akış" ${pr(page==='feed')}>${ic('home')}</button>`;
-    scr.innerHTML=page==='rank'?`<div class="top">${head('<h4>Sıralama</h4>')}</div>${[['ec','165 cm, 58 kg',21,9],['me','178 cm, 76 kg',13,6],['de','172 cm, 64 kg',9,12],['ka','183 cm, 84 kg',4,3]].map((r,i)=>`<div class="rank${r[0]==='me'?' on':''}"><b>${i+1}</b>${av(r[0])}<div><b>${r[0]==='me'?'Sen':P[r[0]][0]}</b><br><span class="soft">Türkiye, ${r[1]}</span><div class="nm"><span><b>${r[2]} gün</b>Antrenman serisi</span><span><b>${r[3]} gün</b>Su serisi</span></div></div></div>`).join('')}<p class="soft none">Örnek sıralama. Liste internete açılınca gerçek sporcular burada sıralanacak.</p>`
+    nav.hidden=page==='dm'&&!!who;nav.innerHTML=`<button type="button" data-a="rank" aria-label="Sıralama" ${pr(page==='rank')}>${ic('rank')}</button><button type="button" class="big" data-a="add" aria-label="Yeni paylaşım">${ic('plus')}</button><button type="button" data-a="home" aria-label="Akış" ${pr(page==='feed')}>${ic('home')}</button>`;
+    scr.innerHTML=page==='rank'?`<div class="top">${head('<h4>Sıralama</h4>')}${tabs('rk',[['gun','Antrenman serisi'],['su','Su serisi']],rk)}</div><p class="none"><span class="ex">Örnek</span></p><div class="pod">${[1,0,2].map(i=>{const r=ranks[rk][i];return `<div><i>${r[1]}</i>${r[0]}<span class="p${i}"><b>${i+1}</b>${r[3]} gün</span></div>`}).join('')}</div>${ranks[rk].slice(3).map((r,i)=>`<div class="rank${r[0].startsWith('Sen')?' on':''}"><span>${i+4}</span><i>${r[1]}</i><div><b>${r[0]}</b><br><span class="soft">${r[2]}</span></div><b>${r[3]} gün</b></div>`).join('')}<p class="soft none">Listede yalnızca ülke, boy, kilo ve seriler görünür. İnternete açılınca gerçek sporcular burada sıralanacak.</p>`
     :page==='me'?`<div class="cover"><button type="button" data-a="home" aria-label="Akışa dön">${ic('back')}</button></div><div class="me">${AV}<div><h4>Sporcu</h4><span class="soft">@sporcu</span><br>Kas kazanmak</div></div><div class="nm"><span><b>${posts.filter(p=>p.by==='me').length}</b>Paylaşım</span><span><b>13 gün</b>Seri</span><span><b>39</b>Set</span></div><div class="top">${tabs('me',[['','Paylaşımlar'],['img','Fotoğraflar'],['like','Beğeniler']],me)}</div>${feed(posts.filter(p=>me==='like'?p.like:p.by==='me'&&(!me||p[me])),'Burada henüz paylaşım yok.')}`
-    :page==='find'?`<div class="top"><div class="hd"><button type="button" data-a="home" aria-label="Akışa dön">${ic('back')}</button><input type="search" id="q" aria-label="Paylaşımlarda ara" placeholder="Ara" value="${esc(word)}"><span></span></div></div><div id="hits">${hits()}</div>`
+    :page==='dm'?`<div class="top"><div class="hd"><button type="button" data-a="${who?'dm':'home'}" data-v="" aria-label="Geri dön">${ic('back')}</button><h4>${who?P[who][0]:'Mesajlar'}</h4><span class="ex">Örnek</span></div></div>${who?`<div class="chat">${chats[who].map(m=>`<p${m[0]==='me'?' class="m"':''}>${esc(m[1])}</p>`).join('')}</div>`:Object.keys(chats).map(k=>`<button type="button" class="dm" data-a="dm" data-v="${k}">${av(k)}<span><b>${P[k][0]}</b><br><span class="soft">${esc(chats[k][chats[k].length-1][1])}</span></span></button>`).join('')}`
+    :page==='find'?`<div class="top"><div class="hd fd"><button type="button" data-a="home" aria-label="Akışa dön">${ic('back')}</button><input type="search" id="q" aria-label="Paylaşımlarda ara" placeholder="Ara" value="${esc(word)}"></div></div><div id="hits">${hits()}</div>`
     :`<div class="top">${head('<span class="lgo">{{LOGO_CARD}}</span>')}${tabs('tab',[['','Sana özel'],['antrenman','Antrenman'],['yemek','Yemek']],tab)}</div><div class="new">${AV}<div><button type="button" class="wr" data-a="add">Bugün ne çalıştın?</button><button type="button" class="pill" data-a="sets">Bugünkü 3 seti paylaş</button></div><button type="button" class="im" data-a="photo" aria-label="Fotoğraf ekle">${ic('pic')}</button></div>${feed(posts.filter(p=>!tab||p.tag===tab),'Henüz paylaşım yok. Ortadaki artıyla eklenebilir.')}`;
     if(page==='find')$('q').oninput=e=>{word=e.target.value;$('hits').innerHTML=hits()};
   }
@@ -544,6 +555,8 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     if(e.target===sheet){drop();close();return}
     const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,a=b.dataset.a;
     if(a==='home'||a==='rank'){tab='';go(a==='home'?'feed':a);refocus(a)}
+    else if(a==='rk'){rk=v;go('rank');refocus(a,v)}
+    else if(a==='dm'){who=v;go('dm');scr.querySelector('button').focus({preventScroll:true})}
     else if(a==='tab'){tab=v;go('feed');refocus(a,v)}
     else if(a==='me'){me=v;const y=page==='me'?scr.scrollTop:0;page='me';render();scr.scrollTop=y;refocus(a,v)}
     else if(a==='find'){word='';go('find');$('q').focus({preventScroll:true})}
