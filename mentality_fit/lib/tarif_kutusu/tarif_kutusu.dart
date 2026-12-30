@@ -22,6 +22,7 @@ part 'instruments.dart';
 part 'platter.dart';
 part 'discover.dart';
 part 'gunluk.dart';
+part 'dolap.dart';
 part 'recipe.dart';
 part 'album.dart';
 part 'guide.dart';
@@ -131,7 +132,24 @@ class _TarifAppState extends State<TarifApp> {
   final _nav = GlobalKey<NavigatorState>();
   final _heroes = MaterialApp.createMaterialHeroController();
   @override
+  void initState() {
+    super.initState();
+    acilacakTarif.addListener(_tarifAc);
+    _tarifAc();
+  }
+
+  /// Kamera bölümünden seçilen tarifi açar.
+  void _tarifAc() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final id = acilacakTarif.value, c = _nav.currentContext;
+    if (id == null || !mounted || c == null || !c.mounted) return;
+    acilacakTarif.value = null;
+    _nav.currentState!.popUntil((r) => r.isFirst);
+    open(c, Detail(widget.book, widget.store, widget.book.get(id), null));
+  });
+
+  @override
   void dispose() {
+    acilacakTarif.removeListener(_tarifAc);
     _heroes.dispose();
     super.dispose();
   }

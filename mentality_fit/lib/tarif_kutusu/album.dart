@@ -111,7 +111,7 @@ class _PhotoAlbumState extends State<PhotoAlbum> {
                   itemBuilder: (_, i) => InteractiveViewer(
                     maxScale: 4,
                     child: Image.asset(
-                      'assets/tarif_kutusu/images/${files[i]}.jpg',
+                      'assets/tarif_kutusu/images/${files[i]}.webp',
                       fit: BoxFit.contain,
                       semanticLabel: captions[i],
                     ),

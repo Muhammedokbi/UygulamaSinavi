@@ -64,6 +64,9 @@ dependencies {
     implementation("com.google.mediapipe:tasks-vision:1.0.0")
     // Zemini bulup karakteri odaya yerleştirir; desteklemeyen telefonda kullanılmaz.
     implementation("com.google.ar:core:1.58.0")
+    // Tabak ve yemek tanıma, fiş ve paket yazısı okuma.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }
 
 flutter {

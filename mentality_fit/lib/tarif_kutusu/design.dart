@@ -78,7 +78,7 @@ Widget photo(
   final pic = ClipRRect(
     borderRadius: rad(radius),
     child: Image.asset(
-      'assets/tarif_kutusu/images/$asset.jpg',
+      'assets/tarif_kutusu/images/$asset.webp',
       width: width ?? double.infinity,
       height: height,
       fit: BoxFit.cover,

@@ -66,61 +66,6 @@ class FutureBadge extends StatelessWidget {
       );
 }
 
-/// Bir sekmenin önizlemesini gösterir, üstüne "Gelecekte gelecek" kilidi koyar.
-/// Altındaki ekran gerçek altyapıyla kurulu; kilit kalkınca doğrudan çalışır.
-class ComingSoonOverlay extends StatelessWidget {
-  final Widget child;
-  final String title;
-  final String description;
-  final IconData icon;
-  const ComingSoonOverlay({
-    super.key,
-    required this.child,
-    required this.title,
-    required this.description,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(children: [
-      IgnorePointer(child: child),
-      Positioned.fill(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: const [0, .35, .6],
-              colors: [
-                MFColors.bg.withValues(alpha: 0.2),
-                MFColors.bg.withValues(alpha: 0.85),
-                MFColors.bg,
-              ],
-            ),
-          ),
-        ),
-      ),
-      Positioned(
-        left: 20,
-        right: 20,
-        bottom: 24,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const FutureBadge(text: 'Gelecekte gelecek'),
-          const SizedBox(height: 14),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: Text(title, style: MFText.title)),
-            const SizedBox(width: 12),
-            Icon(icon, size: 40, color: MFColors.bright),
-          ]),
-          const SizedBox(height: 8),
-          Text(description, style: MFText.muted),
-        ]),
-      ),
-    ]);
-  }
-}
-
 /// Geri alınamayan adımdan önce sorar; onaylanırsa true.
 Future<bool> confirm(BuildContext context,
         {required String title,

@@ -142,6 +142,15 @@ class Tray extends StatelessWidget {
             );
           },
         ),
+        if (s.spor case final spor?) ...[
+          gap(18),
+          action(
+            c,
+            'Buzdolabını kamerayla tara',
+            () => spor.scanFridge(c),
+            icon: CupertinoIcons.camera,
+          ),
+        ],
         gap(22),
         Fridge(b, s),
       ],

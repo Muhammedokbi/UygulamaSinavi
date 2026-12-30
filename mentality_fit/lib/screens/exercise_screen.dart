@@ -199,6 +199,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                   onPressed: () => shareToMedia(context,
                       tag: 'antrenman',
                       text: '${e.name} yaptım.',
+                      exercise: e.id,
                       stats: [
                         ('Set', '${store.todaySets.where((s) => s.exerciseId == e.id).length}'),
                         if (store.bestWeight(e.id) > 0)

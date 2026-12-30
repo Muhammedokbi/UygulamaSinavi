@@ -15,6 +15,7 @@ class MainActivity : FlutterActivity() {
         pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         ar = ArBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         ModelBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        TanimaBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         // Bazı telefonlar uygulama kapatılınca alarmı siler; her açılışta yeniden kurulur.
         WorkoutReceiver.schedule(applicationContext)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).

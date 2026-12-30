@@ -242,6 +242,17 @@ class AppStore extends ChangeNotifier {
     save();
   }
 
+  /// Yeni alınan ya da kamerada görülen malzemeleri dolaba koyar, alışveriş
+  /// listesinden düşer. Tazesi geldiği için eski son kullanma tarihi silinir.
+  void stock(Set<String> foods) {
+    pantry.addAll(foods);
+    foods.forEach(expiry.remove);
+    shopping.removeAll(foods);
+    bought.removeAll(foods);
+    if (pantry.length >= 3) tasks.add('pantry-basics');
+    save();
+  }
+
   void markTried(Recipe r) {
     (journal[day(DateTime.now())] ??= <String>{}).add(r.id);
     tried.add(r.id);

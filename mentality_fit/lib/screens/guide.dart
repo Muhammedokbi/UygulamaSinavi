@@ -8,16 +8,20 @@ typedef GuideStep = (IconData, String, String);
 /// Alt menüdeki bölümlerin öğreticileri; anahtar, bölümün menüdeki adıdır.
 const guides = <String, List<GuideStep>>{
   'Medya ve Liste': [
+    (Icons.home_rounded, 'Akış',
+        'Paylaşımların, günün hareketi ve haftanın özeti burada akar. Üstten Antrenman ya da Yemek seç, yuvarlak fotoğrafından profiline gir.'),
+    (Icons.add_rounded, 'Paylaş',
+        'Alttaki artıyla fotoğraf ya da yazı ekle. Hareketini, setlerini ve serini skor tabelası gibi üstüne koy.'),
     (Icons.leaderboard_rounded, 'Sıralama',
-        'Soldaki yuvarlak listeyi açar. Listeye girmeden önce hangi bilgilerin görüneceği sorulur.'),
-    (Icons.add_rounded, 'Ekle',
-        'Ortadaki artıyla fotoğraf ya da yazı ekle, serilerini karta koy.'),
-    (Icons.photo_library_rounded, 'Medya',
-        'Sağdaki yuvarlakta paylaşımların durur. "Öncesi ve sonrası" ile iki fotoğrafı yan yana koy, kartı arkadaşlarına gönder.'),
+        'Alttaki çubuğun solundaki simge listeyi açar. Listeye girmeden önce hangi bilgilerin görüneceği sorulur.'),
   ],
   'Kamera': [
-    (Icons.photo_camera_rounded, 'Kamerayla yemek analizi',
-        'Yemeğini kameraya gösterince ne kadar faydalı olduğunu söyleyecek. Bu bölüm henüz kapalı, gelecekte açılacak.'),
+    (Icons.photo_camera_rounded, 'Tabağını tara',
+        'Karışık tabağı çek, içindekileri ayrı ayrı bulayım. Gramları düzelt, "Yedim, güne ekle" de.'),
+    (Icons.kitchen_rounded, 'Buzdolabını çek',
+        'Rafları çek, bulduklarım Yemek\'teki dolabına girsin. Onlarla yapabileceğin tarifler hemen çıkar.'),
+    (Icons.qr_code_scanner_rounded, 'Barkod, QR ve fiş',
+        'Paketin barkodundan değerlerini gör. Market fişini okut; aldıkların dolabına, tutarı aylık toplamına yazılsın.'),
   ],
   'Yemek': [
     (Icons.restaurant_rounded, 'Tarif bul',

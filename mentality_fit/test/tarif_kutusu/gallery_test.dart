@@ -49,7 +49,7 @@ void main() {
       }
       expect(files.length, 233);
       for (final name in files) {
-        final data = await rootBundle.load('assets/tarif_kutusu/images/$name.jpg');
+        final data = await rootBundle.load('assets/tarif_kutusu/images/$name.webp');
         final codec = await ui.instantiateImageCodec(
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
         );

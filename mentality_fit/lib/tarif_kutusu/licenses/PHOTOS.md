@@ -1,6 +1,6 @@
 # TarifKutusu 1.3 · Fotoğraf, video ve tarif kaynakları
 
-Fotoğraflar Wikimedia Commons üzerinden alındı. Dosyalar değiştirilmedi. Uygulama bazı önizlemeleri ekrana sığdırmak için kırpar. Albümde tam kare bulunur. Teknik, doku ve sunum örnekleri farklı mutfaklardan gelebilir.
+Fotoğraflar Wikimedia Commons üzerinden alındı. Dosyalar yer kazanmak için WebP biçimine çevrildi, görüntüleri değiştirilmedi. Uygulama bazı önizlemeleri ekrana sığdırmak için kırpar. Albümde tam kare bulunur. Teknik, doku ve sunum örnekleri farklı mutfaklardan gelebilir.
 
 Wikibooks katkıcılarının tarifleri Türkçeye uyarlandı. Ölçüler, süreler, bazı malzemeler ve yöntemler düzenlendi. Bu tarif uyarlamaları [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) kapsamındadır. Kaynak sürümün geçmişi katkıcıları gösterir. Fotoğraflar kendi lisanslarını korur.
 

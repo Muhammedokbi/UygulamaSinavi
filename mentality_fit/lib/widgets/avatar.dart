@@ -127,7 +127,7 @@ Future<void> recoverPhoto(AppStore store) async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
   try {
     final files = (await ImagePicker().retrieveLostData()).files ?? const [];
-    if (files.isEmpty || !store.signedIn) return;
+    if (files.isEmpty || !store.signedIn || store.pickingForScan) return;
     final photos = [for (final f in files.take(Post.maxPhotos)) await f.readAsBytes()];
     store.pickingForMedia ? store.setDraftPhotos(photos) : await store.setPhoto(photos.first);
   } catch (e) {

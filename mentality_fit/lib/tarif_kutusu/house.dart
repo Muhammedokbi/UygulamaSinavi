@@ -3,7 +3,7 @@ part of 'tarif_kutusu.dart';
 Widget brand(double size) => ClipRRect(
   borderRadius: rad(size * .29),
   child: Image.asset(
-    'assets/tarif_kutusu/images/tarifkutusu.jpg',
+    'assets/tarif_kutusu/images/tarifkutusu.webp',
     width: size,
     height: size,
     excludeFromSemantics: true,
@@ -52,6 +52,9 @@ class _HouseholdState extends State<Household> {
   AppStore load(String id) =>
       AppStore(widget.prefs, profileId: id, spor: widget.spor);
   late AppStore store;
+
+  /// Ekrandaki defter; Kamera bölümü dolabı bunun üzerinden değiştirir.
+  static _HouseholdState? acik;
   List<String> get ids => [
     main,
     ...(widget.prefs
@@ -72,6 +75,7 @@ class _HouseholdState extends State<Household> {
     super.initState();
     final key = widget.prefs.getString(selected);
     store = load(key != null && ids.contains(key) ? key : main);
+    acik = this;
   }
 
   void choose(BuildContext c) {
@@ -152,6 +156,7 @@ class _HouseholdState extends State<Household> {
 
   @override
   void dispose() {
+    if (acik == this) acik = null;
     store.dispose();
     super.dispose();
   }

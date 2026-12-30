@@ -36,6 +36,7 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
   static const _ornekler = [
     'En sevdiğim yemek ne?',
     'Bugün ne yesem hedefime uyar?',
+    'Dolabımdakilerle ne yapabilirim?',
     'Bugün ne çalışayım?',
     'Dizim ağrıyor, bugün ne yapayım?',
     'Yere yatıp kalçamı kaldırdığım hareket hangisi?',
