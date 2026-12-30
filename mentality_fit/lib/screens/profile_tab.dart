@@ -96,7 +96,7 @@ class _ProfileView extends StatelessWidget {
         ),
       ]),
       const SizedBox(height: 22),
-      CoachPlanView(body: body, recentMuscles: store.yesterdayMuscles),
+      CoachPlanView(body: body, gun: store.bugununPlani!),
       const SizedBox(height: 22),
       _AccountCard(store: store),
       const SizedBox(height: 22),
@@ -160,12 +160,28 @@ class _ProfileView extends StatelessWidget {
                   on ? askWorkoutReminder(context) : store.setWorkoutReminder(null),
             ),
           ),
+          if (store.workoutReminder != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(72, 0, 16, 12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(
+                    'Saatinde gelmezse telefonun Ayarlar > Uygulamalar > MENTALITY FIT > Pil '
+                    'bölümünde "Kısıtlanmamış" seçili olsun.',
+                    style: MFText.muted),
+                TextButton.icon(
+                  onPressed: () => tryWorkoutReminder(context),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  icon: const Icon(Icons.notifications_active_rounded, size: 20),
+                  label: const Text('Bildirimi şimdi dene'),
+                ),
+              ]),
+            ),
           Divider(height: 1, color: MFColors.line),
           ListTile(
             leading: const Icon(Icons.widgets_rounded, color: MFColors.bright),
             title: const Text('Widget\'lar ve su hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: const Text('Su, haftalık antrenman, seri, yemek ve kilo telefonun ana ekranında.'),
+            subtitle: const Text('Bugünün listesi, ejderha, takvim, su, seri ve daha fazlası ana ekranda.'),
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute<void>(builder: (_) => const WidgetGallery())),
           ),

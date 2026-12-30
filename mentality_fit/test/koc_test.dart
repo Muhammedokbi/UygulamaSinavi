@@ -146,4 +146,21 @@ void main() {
     expect(find.textContaining('Menemen'), findsOneWidget);
     expect(find.text('Kayıtlarından hazır cevap'), findsOneWidget);
   });
+
+  testWidgets('Ağrı söylenince öneri düğmeleri gelir ve liste değişir', (t) async {
+    final s = (await t.runAsync(kisi))!;
+    final motor = _SahteMotor(ModelDurumu.hazir);
+    await ac(t, s, motor);
+    await t.runAsync(() async {
+      await t.enterText(find.byType(TextField), 'Dizim ağrıyor');
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+    });
+    await t.pumpAndSettle();
+    expect(find.textContaining('bugün şunları yapma'), findsOneWidget);
+    expect(find.textContaining('Bence bunu yap'), findsWidgets);
+    // Sağlık cevabı yapay zekaya bırakılmaz.
+    expect(motor.yonerge, isNull);
+    expect(s.agrilar, {'diz'});
+  });
 }

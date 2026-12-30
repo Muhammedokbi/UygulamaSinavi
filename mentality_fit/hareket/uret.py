@@ -48,7 +48,7 @@ yaz('pushdown', dict(triceps=1, forearms=.3), 2.8, 50, ['bar', 'cable'],
     dict(flex=105, palm=[0, -.5, 1]), dict(flex=12, palm=[0, 0, -1]), anchor=[0, 2.2, .4])
 yaz('neck', dict(traps=.7), 4, 60, [], dict(AYAKTA, **SARK), dict(head=-24), dict(head=34))
 yaz('wrist', dict(forearms=1), 2.4, 52, ['bench', 'barbell'],
-    dict(OTURAN, pitch=26, head=20, hand=[.17, .66, .46], elbow=[.3, -1, -.6], palm=[0, 1, 0], curl=80),
+    dict(OTURAN, pitch=26, head=20, hand=[.17, .66, .46], elbow=[.3, -1, -.6], fingers=[0, -.7, 1], palm=[0, 1, 0], curl=80),
     dict(fingers=[0, -.7, 1]), dict(fingers=[0, 1, .8]))
 CEKIS = dict(foot=[.12, 0, .11], footYaw=8, knee=[.12, 0, 1])
 D0 = dict(pelvis=[0, .57, -.3], pitch=58, spine=4, head=38, hand=[.27, .314, .13], elbow=[.4, 0, -1], fingers=[0, -1, 0], palm=[0, 0, -1])

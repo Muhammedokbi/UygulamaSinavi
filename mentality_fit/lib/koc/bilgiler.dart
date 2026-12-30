@@ -1,6 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/coach.dart';
+import 'haftalik.dart' show planGunAdlari;
+import 'oneri.dart' show agriBolgesi;
 import '../data/store.dart';
 import '../kopru/spor_yemek.dart';
 import '../tarif_kutusu/models.dart';
@@ -25,7 +27,7 @@ class KocBilgisi {
         yemekOzeti(await (_kitap ??= Book.load()), prefs, store.ownerId, SporYemekKoprusu(store));
     final plan = body == null
         ? null
-        : await aiCoach.todayPlan(body, recentMuscles: store.yesterdayMuscles);
+        : await aiCoach.todayPlan(body, store.bugununPlani!);
 
     // En çok yenenler: aynı adla güne eklenenler.
     final sayi = <String, int>{};
@@ -82,17 +84,33 @@ class KocBilgisi {
         ('Günlük hedefi', '${hedef.calories} kcal, ${hedef.proteinGrams} g protein'),
       ],
       if (yemek.oneriler.isNotEmpty) ('Hedefine uygun tarifler', yemek.oneriler.join('; ')),
+      if (store.agrilar.isNotEmpty)
+        ('Söylediği ağrılar', store.agrilar.map((a) => agriBolgesi(a)!.ad).join(', ')),
       if (plan != null)
         (
           'Bugün için önerilen antrenman',
-          plan.workout
+          plan.workout.isEmpty ? 'Dinlenme günü' : plan.workout
               .map((w) => '${exerciseById(w.exerciseId).name} ${w.prescription}')
               .join(', ')
+        ),
+      if (store.haftalik case final hafta?)
+        (
+          'Bu haftanın listesi',
+          [
+            for (final g in hafta)
+              if (g.odak != null) '${planGunAdlari[g.gun.weekday - 1]} ${g.odak!.toLowerCase()}'
+          ].join(', ')
         ),
     ]);
   }
 
   /// Modele verilen yönerge.
+  /// [aday]: sorulan harekete uygulamanın bulduğu karşılıklar.
+  String yonergeIle(List<String> aday) => aday.isEmpty
+      ? yonerge
+      : '$yonerge\n\nSorulan harekete uygulamadaki karşılıklar: ${aday.join(', ')}. '
+          'Bunlardan birini adıyla öner ve kısaca nasıl yapıldığını anlat; başka hareket adı verme.';
+
   String get yonerge => '''
 Sen MENTALITY FIT uygulamasının koçusun, adın MF Koç. Konun spor, beslenme ve su. Kullanıcıyla Türkçe ve samimi konuş, "sen" de.
 Kurallar:

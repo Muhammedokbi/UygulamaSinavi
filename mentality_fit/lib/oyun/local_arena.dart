@@ -3,6 +3,28 @@ import 'dart:math' as math;
 
 import 'package:arena_core/arena_core.dart';
 
+/// Gelen rakibin gücü. Her maçta rastgele seçilir; güçlüyü yenen daha çok altın alır.
+enum RakipTuru {
+  zayif('Zayıf rakip', .6, .8, 1, 25),
+  denk('Denk rakip', .85, 1.15, 1, 45),
+  guclu('Güçlü rakip', 1.12, 1.3, 1.5, 20),
+  cokGuclu('Çok güçlü rakip', 1.32, 1.5, 2.5, 10);
+
+  const RakipTuru(this.ad, this.enAz, this.enCok, this.altin, this.pay);
+  final String ad;
+
+  /// Oyuncunun gücüne oranı ve galibiyet altınının katı.
+  final double enAz, enCok, altin;
+
+  /// Yüzde kaç maçta gelir.
+  final int pay;
+
+  static RakipTuru sec(math.Random r) {
+    var n = r.nextInt(100);
+    return values.firstWhere((t) => (n -= t.pay) < 0);
+  }
+}
+
 /// Arena sunucusunun telefondaki karşılığı (bkz. oyun/server): aynı mesajları
 /// yollar, savaşı aynı kurallarla (arena_core) ve aynı 0,1 saniyelik adımla
 /// yürütür. Karşıdaki oyuncu yerine bilgisayar oynar.
@@ -20,6 +42,9 @@ class LocalArena {
   Battle? _battle;
   double _rivalWait = 0;
 
+  /// Son bulunan rakip.
+  RakipTuru rakip = RakipTuru.denk;
+
   Stream<ServerMessage> get messages => _controller.stream;
 
   /// [rivalBase] rakibin gücünü belirler: bkz. rakipTabani.
@@ -28,12 +53,13 @@ class LocalArena {
     _send('queued');
     _search = Timer(const Duration(milliseconds: 1500), () {
       _search = null;
+      rakip = RakipTuru.sec(_random);
       _battle = Battle(
         id: 'battle-${DateTime.now().microsecondsSinceEpoch}',
         firstId: playerId,
         firstPet: pet,
         secondId: rivalId,
-        secondPet: rivalFor(rivalBase ?? pet, _random),
+        secondPet: rivalFor(rivalBase ?? pet, _random, rakip),
       );
       _rivalWait = 1.5;
       _send('matched', {'opponentId': rivalId});
@@ -91,13 +117,16 @@ class LocalArena {
     _send('state', {'state': battle.toJson(), 'events': battle.drainEvents()});
     if (!battle.isOver) return;
     leaveBattle();
+    final won = battle.winnerId == playerId;
+    final odul = RewardCalculator.forOutcome(
+        won: won, draw: battle.winnerId == null, level: battle.first.pet.level);
     _send('ended', {
       'battleId': battle.id,
       'winnerId': battle.winnerId,
-      'rewards': RewardCalculator.forOutcome(
-        won: battle.winnerId == playerId,
-        draw: battle.winnerId == null,
-        level: battle.first.pet.level,
+      'rewards': MatchRewards(
+        outcome: odul.outcome,
+        coins: won ? (odul.coins * rakip.altin).round() : odul.coins,
+        xp: odul.xp,
       ).toJson(),
     });
   }
@@ -110,9 +139,9 @@ class LocalArena {
   }
 }
 
-/// Oyuncuya yakın güçte rakip.
-PetStats rivalFor(PetStats pet, math.Random random) {
-  int near(int v) => (v * (0.85 + random.nextDouble() * 0.3)).round();
+/// Oyuncunun gücüne göre rakip.
+PetStats rivalFor(PetStats pet, math.Random random, [RakipTuru tur = RakipTuru.denk]) {
+  int near(int v) => (v * (tur.enAz + random.nextDouble() * (tur.enCok - tur.enAz))).round();
   return PetStats(
     strength: near(pet.strength),
     energy: near(pet.energy),

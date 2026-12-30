@@ -5,9 +5,14 @@ class KocMesaji {
 
   /// Bilge'nin yazdığı cevap; false ise kayıtlardan hazır cevap.
   final bool bilge;
-  const KocMesaji(this.metin, {required this.benden, this.bilge = false});
 
-  Map<String, dynamic> toJson() => {'m': metin, 'b': benden, if (bilge) 'y': true};
+  /// "Bence bunu yap" düğmeleriyle açılan hareketler.
+  final List<String> hareketler;
+  const KocMesaji(this.metin,
+      {required this.benden, this.bilge = false, this.hareketler = const []});
+
+  Map<String, dynamic> toJson() => {'m': metin, 'b': benden, if (bilge) 'y': true, if (hareketler.isNotEmpty) 'h': hareketler};
   factory KocMesaji.fromJson(Map<String, dynamic> j) =>
-      KocMesaji(j['m'] as String, benden: j['b'] as bool, bilge: j['y'] == true);
+      KocMesaji(j['m'] as String, benden: j['b'] as bool, bilge: j['y'] == true,
+          hareketler: (j['h'] as List? ?? const []).cast<String>());
 }

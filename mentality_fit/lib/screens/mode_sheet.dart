@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/rep_counter.dart' show trackSpecFor;
 import '../data/store.dart';
+import '../hareket/bilgi.dart';
 import '../theme.dart';
 import '../widgets/exercise_animation.dart';
 import 'exercise_screen.dart';
@@ -9,7 +9,7 @@ import 'live_coach_screen.dart';
 
 /// Harekete girerken sorulur: "Birlikte mi, tek başına mı?"
 Future<void> openExercise(BuildContext context, Exercise e) async {
-  final camera = trackSpecFor(e.id, e.pattern) != null;
+  final takip = kameraTakibi(e);
   final together = await showModalBottomSheet<bool>(
     context: context,
     backgroundColor: MFColors.bg,
@@ -52,11 +52,13 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
           _Choice(
             icon: Icons.videocam_rounded,
             title: 'Birlikte',
-            text: camera
-                ? 'Kamera açılır, vücudunu izler; doğru ve yanlış tekrarları söyler.'
-                : 'Bu harekette kamera kontrolü gelecekte.',
+            text: takip.yap().sureli
+                ? 'Kamera açılır, vücudunu izler; doğru yaptığın süreyi sayar.'
+                : takip.ayrinti
+                    ? 'Kamera açılır, vücudunu izler; doğru ve yanlış tekrarları söyler.'
+                    : 'Kamera açılır, tekrarlarını 3D karakterin hareketiyle karşılaştırır.',
             primary: true,
-            onTap: camera ? () => Navigator.pop(ctx, true) : null,
+            onTap: () => Navigator.pop(ctx, true),
           ),
           const SizedBox(height: 12),
           _Choice(

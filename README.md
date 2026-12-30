@@ -20,12 +20,12 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 
 | Bölüm | Ne yapar |
 |---|---|
-| **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. "Odanda göster" karakteri telefonun AR desteğiyle odanın zeminine koyar. Set kaydı, günlük seri, su, yemek ve kilo özeti. İstenirse her gün "Hadi antrenmana" bildirimi. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
+| **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. "Odanda göster" karakteri telefonun AR desteğiyle odanın zeminine koyar. Set kaydı, günlük seri, su, yemek ve kilo özeti. Hareketler adıyla ya da tarif edilerek aranır. Haftalık set listesi kayıtlara göre kendini günceller. İstenirse her gün seçilen saatte "Hadi antrenmana" bildirimi. "Birlikte" seçilirse kamera her harekette vücudu izler, tekrarı ya da süreyi sayar. |
 | **Yemek** | Tarif Kutusu: 48 tarif, evdeki malzemeye göre arama, adım adım pişirme. Yenen porsiyon günlük kalori ve protein hedefine işlenir. |
-| **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. |
+| **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. Anlatılan hareketi bulur, ağrı söylenince o gün yapılmayacakları ve yerine yapılacakları düğmeleriyle verir. |
 | **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |
-| **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, ana ekran widget'ları. |
-| **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderha set, su, yemek ve antrenman günleriyle kalıcı olarak gelişir, seviye atladıkça büyür. Savaşta kazanılan altınla dükkandan miğfer, zırh, renk ve iksir alınır. Rakibi bilgisayar oynar, internet gerekmez. |
+| **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, 10 ana ekran widget'ı. |
+| **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderha set, su, yemek ve antrenman günleriyle kalıcı olarak gelişir, seviye atladıkça büyür. Savaşta kazanılan altınla dükkandan miğfer, zırh, renk ve iksir alınır. Rakip bazen zayıf, bazen çok güçlü gelir. Rakibi bilgisayar oynar, internet gerekmez. |
 | **Kamera** | Hazırlanıyor. |
 
 ## Kurulum

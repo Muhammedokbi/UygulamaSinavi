@@ -37,7 +37,9 @@ const guides = <String, List<GuideStep>>{
   ],
   'AI Koç': [
     (Icons.auto_awesome_rounded, 'Koçuna sor',
-        'Ne yiyeceğini, ne çalışacağını sor. Koç adını, boyunu, kilonu, favori yemeklerini, serilerini ve paylaşımlarını bilerek cevap verir.'),
+        'Ne yiyeceğini, ne çalışacağını sor. Bir hareketi anlat, koç bulup "Bence bunu yap" düğmesini versin. Ağrını söyle, yerine yapacağını söylesin.'),
+    (Icons.event_note_rounded, 'Haftalık listen',
+        'Üstteki takvim simgesinde haftanın set listesi var. Setlerini girdikçe kendini günceller.'),
     (Icons.download_rounded, 'Bilge\'yi indir',
         'Cevapları TÜBİTAK\'ın Bilge modeli telefonunun içinde yazar. Model bir kez iner, sonra internet gerekmez.'),
     (Icons.lock_rounded, 'Yazdıkların telefonda kalır',
@@ -45,19 +47,19 @@ const guides = <String, List<GuideStep>>{
   ],
   'Oyun': [
     (Icons.sports_esports_rounded, 'Ejderhanla savaş',
-        '"Savaş bul"a dokun, üç yetenekle rakibi yen. Rakibi bilgisayar oynar, internet gerekmez.'),
+        '"Savaş bul"a dokun, üç yetenekle rakibi yen. Rakip bazen zayıf, bazen çok güçlü gelir; güçlüyü yenince daha çok altın kazanırsın.'),
     (Icons.fitness_center_rounded, 'Gücü spordan gelir',
         'Setler kuvveti, su ve yemek enerjiyi, antrenman günlerin dayanıklılığı kalıcı artırır. Seviye 5, 10 ve 20\'de ejderhan büyür.'),
     (Icons.storefront_rounded, 'Altınla eşya al',
-        'Savaşlardan altın gelir. Dükkan\'dan miğfer, zırh, renk ya da iksir al, ejderhana tak.'),
+        'Savaşlardan altın gelir. Oyunun en üstündeki Dükkan\'dan miğfer, zırh, renk ya da iksir al, ejderhana tak.'),
   ],
   'Antrenman': [
     (Icons.water_drop_rounded, 'Günün özeti',
         'Suyunu artı düğmesiyle ekle. Yediklerin ve kilon da aynı kartta görünür.'),
     (Icons.fitness_center_rounded, 'Hareketini seç',
-        'Ev ya da Salon\'u seç, listeden harekete dokun. Tek başına yaparsan 3D karakter gösterir, istersen odana da gelir.'),
+        'Üstteki aramaya adını yaz ya da hareketi anlat. Tek başına yaparsan 3D karakter gösterir, istersen odana da gelir.'),
     (Icons.videocam_rounded, 'Birlikte yapalım',
-        'Kamera hareketini izler, doğru ve yanlış tekrarları sayar. Her gün bir set girince serin uzar.'),
+        'Kamera bütün hareketlerde seni izler, doğru tekrarları ya da süreyi sayar. Her gün bir set girince serin uzar.'),
   ],
 };
 

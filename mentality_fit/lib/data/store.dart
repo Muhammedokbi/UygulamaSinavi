@@ -13,7 +13,11 @@ import 'movement_guides.dart';
 import 'sohbet.dart';
 import 'topluluk.dart';
 import '../hareket/bilgi.dart';
+import '../koc/haftalik.dart';
+import '../koc/oneri.dart' show agriBolgesi;
+import '../kopru/spor_oyun.dart';
 import '../oyun/esya.dart';
+import '../oyun/pet_view.dart' show PetLook;
 export 'coach.dart' show BodyProfile;
 
 /// Basit JSON anahtar-değer kaydı; dosya Android'in uygulama klasöründe durur.
@@ -227,13 +231,17 @@ class WorkoutSet {
   final double weight;
   final int reps;
   final DateTime at;
-  WorkoutSet(this.exerciseId, this.weight, this.reps, this.at);
+
+  /// Kamerada tekrar yerine süre tutulduysa [reps] saniyedir.
+  final bool sure;
+  WorkoutSet(this.exerciseId, this.weight, this.reps, this.at, {this.sure = false});
 
   Map<String, dynamic> toJson() =>
-      {'e': exerciseId, 'w': weight, 'r': reps, 't': at.millisecondsSinceEpoch};
+      {'e': exerciseId, 'w': weight, 'r': reps, 't': at.millisecondsSinceEpoch, if (sure) 's': true};
   factory WorkoutSet.fromJson(Map<String, dynamic> j) => WorkoutSet(
       j['e'] as String, (j['w'] as num).toDouble(), j['r'] as int,
-      DateTime.fromMillisecondsSinceEpoch(j['t'] as int));
+      DateTime.fromMillisecondsSinceEpoch(j['t'] as int),
+      sure: j['s'] == true);
 }
 
 class UserProfile {
@@ -272,7 +280,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena', 'agri'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -362,14 +370,35 @@ class AppStore extends ChangeNotifier {
   /// İlk kayıttan bu yana değişim; eksi değer verilen kilodur.
   double get weightChange => weights.length < 2 ? 0 : weights.last.kg - weights.first.kg;
 
-  /// Dün çalışılan bölgeler (koç bugün bunları dinlendirir).
-  Set<String> get yesterdayMuscles {
-    final y = _day(DateTime.now().subtract(const Duration(days: 1)));
-    return sets
-        .where((s) => _day(s.at) == y)
-        .map((s) => exerciseById(s.exerciseId).muscle)
-        .toSet();
+  // ---------------- Haftalık liste ve ağrılar ----------------
+
+  static const _agriGun = 3;
+
+  /// Söylenen ağrılar (bölge -> gün); üç gün boyunca o hareketler listeye girmez.
+  final Map<String, int> _agri = {};
+
+  Set<String> get agrilar {
+    final bugun = _epochDay(DateTime.now());
+    return {for (final e in _agri.entries) if (bugun - e.value < _agriGun) e.key};
   }
+
+  /// Ağrı yüzünden yapılmayacak hareket kalıpları.
+  Set<String> get kacinilan => {for (final a in agrilar) ...?agriBolgesi(a)?.kacin};
+
+  Future<void> agriYaz({Set<String> var_ = const {}, Set<String> gecen = const {}}) async {
+    _agri.removeWhere((k, _) => gecen.contains(k));
+    for (final a in var_) {
+      _agri[a] = _epochDay(DateTime.now());
+    }
+    notifyListeners();
+    await _prefs.put({_k('agri'): _agri.isEmpty ? null : jsonEncode(_agri)});
+  }
+
+  /// Bu haftanın set listesi; boy ve kilo girilmediyse null.
+  List<PlanGunu>? get haftalik =>
+      body == null ? null : haftalikPlan(body!, sets, DateTime.now(), kacin: kacinilan);
+
+  PlanGunu? get bugununPlani => haftalik?[DateTime.now().weekday - 1];
 
   Future<void> load() async {
     _prefs = await _Prefs.open();
@@ -437,6 +466,10 @@ class AppStore extends ChangeNotifier {
       ..clear()
       ..addAll((a['t'] as List? ?? const []).cast<String>());
     arenaSeen = (a['g'] as List?)?.cast<int>();
+    final ag = signedIn ? _prefs.getString(_k('agri')) : null;
+    _agri
+      ..clear()
+      ..addAll(ag == null ? {} : Map<String, int>.from(jsonDecode(ag) as Map));
     coachNote = (signedIn ? _prefs.getString(_k('kocNotu')) : null) ?? '';
     draftPhotos = [];
     photo = null;
@@ -773,6 +806,28 @@ class AppStore extends ChangeNotifier {
         'kcalGoal': targets?.calories ?? 0,
         'protein': proteinToday,
         'proteinGoal': targets?.proteinGrams ?? 0,
+        // Takvim, liste ve ejderha widget'ları.
+        'days': {for (final s in sets) _epochDay(s.at)}
+            .where((d) => _epochDay(now) - d < 40)
+            .join(','),
+        'plan': jsonEncode({
+          for (final g in haftalik ?? const <PlanGunu>[])
+            if (!g.gun.isBefore(_day(now)))
+              '${_epochDay(g.gun)}': {
+                'o': g.odak,
+                'h': [
+                  for (final h in g.hareketler) [h.hareket.name, h.recete, g.bitti(h)]
+                ],
+              }
+        }),
+        'pet': jsonEncode([
+          for (final (ad, suzgec) in PetLook(takilan).ham) [ad, suzgec]
+        ]),
+        'petNote': '${evreOf(level).ad}, seviye $level',
+        'petStats': (() {
+          final p = kusan(petOf(this), takilan);
+          return 'Kuvvet ${p.strength}, enerji ${p.energy}, dayanıklılık ${p.endurance}';
+        })(),
       });
     } catch (_) {
       // widget yoksa (ör. testler) sessizce geç

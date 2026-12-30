@@ -19,6 +19,10 @@ const _index = <J, int>{
   J.rKnee: 26,
   J.lAnkle: 27,
   J.rAnkle: 28,
+  J.lIndex: 19,
+  J.rIndex: 20,
+  J.lFoot: 31,
+  J.rFoot: 32,
 };
 
 class PoseFrame {

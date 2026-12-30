@@ -15,6 +15,8 @@ class MainActivity : FlutterActivity() {
         pose = PoseBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         ar = ArBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         ModelBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        // Bazı telefonlar uygulama kapatılınca alarmı siler; her açılışta yeniden kurulur.
+        WorkoutReceiver.schedule(applicationContext)
         // Uygulamanın özel veri klasörünü Dart tarafına verir (kayıt dosyası için).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "mentality_fit/storage")
             .setMethodCallHandler { call, result ->
@@ -40,6 +42,7 @@ class MainActivity : FlutterActivity() {
                         val at = call.arguments as Int
                         withNotifications(at >= 0, result) { ok -> WorkoutReceiver.set(applicationContext, if (ok) at else -1) }
                     }
+                    "workoutTest" -> withNotifications(true, result) { ok -> if (ok) WorkoutReceiver.test(applicationContext) }
                     // Sistemin "ana ekrana ekle" penceresini açar (Android 8+).
                     "pin" -> {
                         val mgr = android.appwidget.AppWidgetManager.getInstance(this)
@@ -53,6 +56,11 @@ class MainActivity : FlutterActivity() {
                                         "week" -> WeekWidget::class.java
                                         "weight" -> WeightWidget::class.java
                                         "meal" -> MealWidget::class.java
+                                        "protein" -> ProteinWidget::class.java
+                                        "plan" -> PlanWidget::class.java
+                                        "pet" -> PetWidget::class.java
+                                        "calendar" -> CalendarWidget::class.java
+                                        "day" -> DayWidget::class.java
                                         else -> StreakWidgetProvider::class.java
                                     }
                                 ),
