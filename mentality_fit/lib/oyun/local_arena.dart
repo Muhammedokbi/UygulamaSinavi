@@ -22,7 +22,8 @@ class LocalArena {
 
   Stream<ServerMessage> get messages => _controller.stream;
 
-  void joinQueue(PetStats pet) {
+  /// [rivalBase] rakibin gücünü belirler: bkz. rakipTabani.
+  void joinQueue(PetStats pet, {PetStats? rivalBase}) {
     if (_battle != null || _search != null) return;
     _send('queued');
     _search = Timer(const Duration(milliseconds: 1500), () {
@@ -32,7 +33,7 @@ class LocalArena {
         firstId: playerId,
         firstPet: pet,
         secondId: rivalId,
-        secondPet: rivalFor(pet, _random),
+        secondPet: rivalFor(rivalBase ?? pet, _random),
       );
       _rivalWait = 1.5;
       _send('matched', {'opponentId': rivalId});

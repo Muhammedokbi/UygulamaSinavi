@@ -1,0 +1,228 @@
+{
+  "squat": [
+    { "yaw": 6, "deep": { "knee": [-0.1, 0, 1] } },
+    { "yaw": 78, "deep": { "footPitch": 26, "pelvis": [0, 0.5, -0.1], "pitch": 30 } },
+    { "yaw": 80, "deep": { "pitch": 20, "spine": 52, "head": 52, "hand": [0.13, 0.78, 0.55] } }
+  ],
+  "pushup": [
+    { "yaw": 78, "all": { "pelvis": [0, 0.27, -0.105], "pitch": 74, "spine": -40, "head": 44 }, "deep": { "pelvis": [0, 0.135, -0.1], "pitch": 90, "spine": -34, "head": 58 } },
+    { "yaw": 4, "deep": { "elbow": [1, 0.8, 0.35] } },
+    { "yaw": 70, "deep": { "pelvis": [0, 0.345, -0.12], "pitch": 75, "head": 66 } }
+  ],
+  "plank": [
+    { "yaw": 78, "all": { "pelvis": [0, 0.47, -0.17], "pitch": 103, "head": 92 } },
+    { "yaw": 78, "all": { "pelvis": [0, 0.18, -0.1], "pitch": 91, "spine": -36, "head": 52 } }
+  ],
+  "lunge": [
+    { "yaw": 8, "deep": { "knee": [-0.5, 0, 1], "kneeR": [0.08, 0, 1] } },
+    { "yaw": 72, "deep": { "pitch": 46, "spine": 8, "head": 34 } },
+    { "yaw": 72, "deep": { "footR": [0.1, 0, -0.42], "footPitchR": 56, "pelvis": [0, 0.6, -0.12] } }
+  ],
+  "glute-bridge": [
+    { "yaw": 78, "deep": { "pitch": -133, "spine": 24 } },
+    { "yaw": 78, "base": { "foot": [0.13, 0, 0.68] }, "deep": { "pitch": -112, "spine": 18 } }
+  ],
+  "crunch": [
+    { "yaw": 74, "deep": { "spine": 24, "head": -4 } },
+    null,
+    { "yaw": 74, "deep": { "pitch": -58, "spine": 34, "head": -12 } }
+  ],
+  "dumbbell-row": [
+    { "yaw": 76, "base": { "pitch": 40, "spine": 54, "head": 78 } },
+    { "yaw": 72, "deep": { "pitch": 26, "head": 12, "hand": [0.27, 1.0, 0.05] } },
+    { "yaw": 40, "all": { "shrug": 26 } }
+  ],
+  "shoulder-press": [
+    { "yaw": 78, "deep": { "pitch": -5, "spine": -30, "head": -16, "hand": [0.2, 1.88, -0.12] } },
+    null,
+    { "yaw": 70, "deep": { "hand": [0.22, 1.78, 0.36] } }
+  ],
+  "biceps-curl": [
+    { "yaw": 74, "deep": { "aim": [0.17, -0.8, 0.75], "flex": 118 } },
+    { "yaw": 78, "deep": { "pitch": -6, "spine": -24, "head": -6, "pelvis": [0, 0.91, 0.05] } }
+  ],
+  "deadlift": [
+    { "yaw": 78, "at": { "0": { "pitch": 36, "spine": 58, "head": 74 }, "1": { "pitch": 26, "spine": 56, "head": 62 }, "4": { "pitch": 26, "spine": 56, "head": 62 }, "5": { "pitch": 36, "spine": 58, "head": 74 } } },
+    { "yaw": 74, "at": { "0": { "hand": [0.235, 0.314, 0.3] }, "1": { "hand": [0.235, 0.58, 0.33] }, "4": { "hand": [0.235, 0.58, 0.33] }, "5": { "hand": [0.235, 0.314, 0.3] } } },
+    { "yaw": 74, "at": { "1": { "pelvis": [0, 0.83, -0.26], "pitch": 84, "head": 60, "hand": [0.235, 0.43, 0.2] }, "4": { "pelvis": [0, 0.83, -0.26], "pitch": 84, "head": 60, "hand": [0.235, 0.43, 0.2] } } }
+  ],
+  "sumo-squat": [
+    { "yaw": 4, "deep": { "knee": [0.05, 0, 1] } },
+    { "yaw": 72, "deep": { "pitch": 52, "pelvis": [0, 0.52, -0.24], "head": 34 } },
+    { "yaw": 50, "deep": { "footPitch": 28 } }
+  ],
+  "side-lunge": [
+    { "yaw": 8, "deep": { "footPitchR": 32 } },
+    { "yaw": 8, "deep": { "knee": [-0.5, 0, 1] } },
+    { "yaw": 60, "deep": { "pitch": 16, "spine": 52, "head": 54 } }
+  ],
+  "calf-raise": [
+    { "yaw": 70, "duration": 0.9 },
+    { "yaw": 70, "deep": { "pelvis": [0, 0.9, 0.04] } }
+  ],
+  "high-knees": [
+    { "yaw": 76, "all": { "pitch": -14, "spine": -12, "head": -4 } },
+    { "yaw": 60, "at": { "1": { "foot": [0.1, 0.13, 0.24] } } }
+  ],
+  "jumping-jack": [
+    null,
+    { "yaw": 10, "at": { "1": { "aim": [0.7, -0.75, 0] }, "2": { "aim": [1, -0.15, 0] }, "3": { "aim": [0.7, -0.75, 0] } } }
+  ],
+  "pike-pushup": [
+    null,
+    { "yaw": 10, "deep": { "elbow": [1, 0.7, 0.4] } }
+  ],
+  "close-pushup": [
+    { "yaw": 4, "deep": { "elbow": [1, 0.7, 0.2] } },
+    { "yaw": 78, "all": { "pelvis": [0, 0.27, -0.105], "pitch": 74, "spine": -40, "head": 44 }, "deep": { "pelvis": [0, 0.135, -0.1], "pitch": 90, "spine": -34, "head": 58 } },
+    { "yaw": 30, "all": { "shrug": 26 } }
+  ],
+  "mountain-climber": [
+    { "yaw": 76, "all": { "pelvis": [0, 0.68, -0.27], "pitch": 104, "head": 100 } }
+  ],
+  "russian-twist": [
+    null,
+    { "yaw": 74, "base": { "pitch": -40, "spine": 56, "head": 34 } },
+    { "yaw": 30, "duration": 1 }
+  ],
+  "superman": [
+    { "yaw": 76, "deep": { "head": 22 } },
+    null,
+    { "yaw": 76, "deep": { "spine": -50, "legAim": [0.07, 0.45, -1], "aim": [0.24, 0.7, 1], "head": 36 } }
+  ],
+  "bird-dog": [
+    { "yaw": 76, "base": { "pitch": 96, "spine": -32, "head": 52 } },
+    null,
+    { "yaw": 76, "deep": { "legAimR": [0, 0.75, -1], "pitch": 92, "spine": -24 } }
+  ],
+  "donkey-kick": [
+    { "yaw": 78, "deep": { "pitch": 100, "spine": -40, "head": 48, "legAim": [0, 0.5, -1] } },
+    { "yaw": 78, "duration": 0.9 },
+    { "yaw": 150, "deep": { "legAim": [0.9, 0.05, -0.55], "roll": -10 } }
+  ],
+  "dumbbell-fly": [
+    { "yaw": 20, "deep": { "flex": 96 } },
+    { "yaw": 10, "deep": { "aim": [1, -0.42, 0.12] } }
+  ],
+  "pull-up": [
+    { "yaw": 100, "at": { "0": { "legAim": [0, -1, 0.75], "pelvis": [0, 1.03, -0.05], "pitch": -6 }, "1": { "legAim": [0, -1, -0.5], "pitch": 8 }, "2": { "legAim": [0, -1, -0.5], "pitch": 8 }, "3": { "legAim": [0, -1, 0.75], "pelvis": [0, 1.03, -0.05], "pitch": -6 } } },
+    { "yaw": 150, "at": { "0": { "pelvis": [0, 1.24, -0.08] }, "3": { "pelvis": [0, 1.24, -0.08] } } }
+  ],
+  "barbell-row": [
+    { "yaw": 74, "deep": { "pitch": 24, "head": 10, "hand": [0.26, 1.0, 0.17] } },
+    { "yaw": 78, "base": { "pitch": 40, "spine": 54, "head": 78 } }
+  ],
+  "shrug": [
+    null,
+    { "yaw": 150, "deep": { "flex": 62 } },
+    { "yaw": 82, "all": { "head": 30 } }
+  ],
+  "lateral-raise": [
+    { "yaw": 74, "deep": { "pitch": -5, "spine": -24, "pelvis": [0, 0.91, 0.05] } },
+    { "yaw": 10, "deep": { "aim": [0.7, 0.8, 0.1] } },
+    { "yaw": 10, "deep": { "shrug": 28 } }
+  ],
+  "front-raise": [
+    { "yaw": 78, "deep": { "pitch": -6, "spine": -28, "head": -8, "pelvis": [0, 0.91, 0.05] } },
+    { "yaw": 70, "duration": 1.1, "deep": { "spine": -14 } },
+    { "yaw": 70, "deep": { "aim": [0.08, 0.95, 0.55] } }
+  ],
+  "rear-fly": [
+    { "yaw": 110, "deep": { "pitch": 26, "head": 12 } }
+  ],
+  "barbell-press": [
+    { "yaw": 78, "deep": { "pitch": -5, "spine": -30, "head": -16, "hand": [0.27, 1.87, -0.1] } },
+    { "yaw": 74, "deep": { "hand": [0.27, 1.74, 0.36] } },
+    { "yaw": 60, "at": { "0": { "pelvis": [0, 0.76, -0.05] }, "5": { "pelvis": [0, 0.76, -0.05] } } }
+  ],
+  "hammer-curl": [
+    null,
+    { "yaw": 74, "deep": { "aim": [0.18, -0.8, 0.75], "flex": 116 } },
+    { "yaw": 78, "deep": { "pitch": -6, "spine": -24, "head": -6, "pelvis": [0, 0.91, 0.05] } }
+  ],
+  "barbell-curl": [
+    { "yaw": 36, "deep": { "pitch": -6, "spine": -28, "head": -8, "pelvis": [0, 0.91, 0.06] } },
+    { "yaw": 36, "deep": { "aim": [0.12, -0.8, 0.75], "flex": 112 } },
+    { "yaw": 60, "deep": { "flex": 74 } }
+  ],
+  "overhead-triceps": [
+    { "yaw": 170, "base": { "elbow": [1, 0.15, 0.3] } },
+    { "yaw": 82, "all": { "pitch": -5, "spine": -26, "head": -10 }, "at": { "0": { "hand": [0.085, 1.94, -0.16] }, "1": { "hand": [0.085, 1.56, -0.27] }, "2": { "hand": [0.085, 1.56, -0.27] }, "3": { "hand": [0.085, 1.94, -0.16] } } }
+  ],
+  "triceps-kickback": [
+    { "yaw": 78, "base": { "aim": [0.16, -1, -0.25] } },
+    { "yaw": 78, "duration": 1 },
+    { "yaw": 78, "base": { "pitch": 44, "spine": 52, "head": 78 } }
+  ],
+  "goblet-squat": [
+    { "yaw": 72, "all": { "hand": [0.085, -0.17, 0.44] } },
+    { "yaw": 78, "deep": { "footPitch": 26, "pelvis": [0, 0.5, -0.08] } },
+    { "yaw": 6, "deep": { "knee": [-0.12, 0, 1] } }
+  ],
+  "barbell-squat": [
+    null,
+    { "yaw": 6, "deep": { "knee": [-0.1, 0, 1] } },
+    { "yaw": 76, "deep": { "pitch": 66, "head": 44, "pelvis": [0, 0.56, -0.32] } }
+  ],
+  "dumbbell-lunge": [
+    { "yaw": 74, "deep": { "aim": [0.22, -0.8, 0.6] } },
+    { "yaw": 8, "deep": { "knee": [-0.5, 0, 1], "kneeR": [0.08, 0, 1] } },
+    { "yaw": 72, "deep": { "pitch": 46, "spine": 8, "head": 34 } }
+  ],
+  "romanian-deadlift": [
+    { "yaw": 74, "deep": { "pelvis": [0, 0.56, -0.26], "pitch": 42, "head": 24, "hand": [0.24, 0.5, 0.22] } },
+    { "yaw": 78, "deep": { "pitch": 46, "spine": 54, "head": 84 } },
+    { "yaw": 74, "deep": { "hand": [0.22, 0.64, 0.5] } }
+  ],
+  "dumbbell-twist": [
+    null,
+    { "yaw": 74, "base": { "pitch": -40, "spine": 56, "head": 34 } }
+  ],
+  "burpee": [
+    { "yaw": 78, "at": { "4": { "pelvis": [0, 0.27, -0.105], "pitch": 74, "spine": -40, "head": 44 }, "5": { "pelvis": [0, 0.135, -0.1], "pitch": 90, "spine": -34, "head": 58 }, "6": { "pelvis": [0, 0.27, -0.105], "pitch": 74, "spine": -40, "head": 44 } } },
+    null,
+    { "yaw": 78, "at": { "2": { "pelvis": [0, 0.78, -0.26], "pitch": 118, "spine": 22, "head": 110, "footPitch": 14 }, "8": { "pelvis": [0, 0.78, -0.26], "pitch": 114, "spine": 22, "head": 100, "footPitch": 14 } } }
+  ],
+  "skater": [
+    { "yaw": 6, "at": { "0": { "knee": [-0.6, 0, 1] }, "1": { "knee": [-0.6, 0, 1] }, "3": { "kneeR": [-0.6, 0, 1] }, "4": { "kneeR": [-0.6, 0, 1] } } },
+    { "yaw": 30, "at": { "0": { "pelvis": [0.42, 0.9, 0.02], "pitch": 6, "head": 0 }, "1": { "pelvis": [0.4, 0.895, 0.02], "pitch": 6, "head": 0 }, "3": { "pelvis": [-0.42, 0.9, 0.02], "pitch": 6, "head": 0 }, "4": { "pelvis": [-0.4, 0.895, 0.02], "pitch": 6, "head": 0 } } }
+  ],
+  "shoulder-tap": [
+    { "yaw": 14, "deep": { "pelvis": [-0.1, 0.4, -0.133], "roll": -20 } },
+    { "yaw": 78, "all": { "pelvis": [0, 0.6, -0.21], "pitch": 96, "head": 88 }, "deep": { "hand": [-0.06, 0.42, 0.42] } },
+    { "yaw": 40, "duration": 0.7 }
+  ],
+  "reverse-angel": [
+    { "yaw": 76, "all": { "head": 26 } },
+    null,
+    { "yaw": 76, "all": { "spine": -46, "head": 40 } }
+  ],
+  "single-leg-deadlift": [
+    { "yaw": 78, "deep": { "pitch": 54, "spine": 54, "head": 92 } },
+    { "yaw": 170, "deep": { "roll": 26, "footR": [0.3, 0.92, -0.86] } },
+    { "yaw": 78, "deep": { "pelvis": [0.06, 0.62, -0.26], "pitch": 62, "footR": [0.09, 0.52, -1.03], "head": 44 } }
+  ],
+  "hollow-hold": [
+    { "yaw": 78, "all": { "pitch": -76, "spine": -14, "head": -84, "legAim": [0.02, 0.12, 1] } },
+    { "yaw": 74, "all": { "head": -8 } }
+  ],
+  "kettlebell-swing": [
+    { "yaw": 74, "at": { "2": { "hand": [0.047, 1.36, 0.3], "elbow": [1, 0.1, 0] }, "3": { "hand": [0.047, 1.36, 0.3], "elbow": [1, 0.1, 0] } } },
+    { "yaw": 74, "at": { "0": { "pelvis": [0, 0.52, -0.2], "pitch": 32, "head": 14, "hand": [0.047, 0.56, 0.05] } } },
+    { "yaw": 78, "at": { "2": { "pitch": -8, "spine": -30, "head": -14, "pelvis": [0, 0.9, 0.06], "hand": [0.047, 1.42, 0.34] }, "3": { "pitch": -8, "spine": -30, "head": -14, "pelvis": [0, 0.9, 0.06], "hand": [0.047, 1.42, 0.34] } } }
+  ],
+  "hip-thrust": [
+    { "yaw": 74, "deep": { "pitch": -108, "spine": -22, "head": -96, "hand": [0.3, 0.74, 0.01] } },
+    { "yaw": 74, "base": { "foot": [0.17, 0, 0.8] }, "deep": { "pitch": -84, "hand": [0.3, 0.62, 0.01] } },
+    { "yaw": 74, "deep": { "pin": [0.57, -0.39], "pitch": -72, "head": -46, "hand": [0.3, 0.55, 0.0] } }
+  ],
+  "bench-dips": [
+    { "yaw": 40, "all": { "shrug": 28 }, "at": { "0": { "pelvis": [0, 0.415, 0.12] }, "3": { "pelvis": [0, 0.415, 0.12] } } },
+    { "yaw": 74, "all": { "pelvis": [0, 0.44, 0.3], "pitch": -22 }, "deep": { "pelvis": [0, 0.24, 0.34], "pitch": -22 } },
+    { "yaw": 74, "deep": { "pelvis": [0, 0.15, 0.16] } }
+  ],
+  "step-up": [
+    { "yaw": 10, "at": { "2": { "knee": [-0.5, 0, 1] }, "3": { "knee": [-0.5, 0, 1] }, "6": { "knee": [-0.5, 0, 1] } } },
+    { "yaw": 74, "at": { "2": { "pitch": 48, "head": 34, "spine": 14 }, "3": { "pitch": 44, "head": 30, "spine": 12, "pelvis": [0.04, 1.18, 0.22] } } }
+  ]
+}

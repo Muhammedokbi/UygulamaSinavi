@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,8 @@ import 'coach.dart';
 import 'movement_guides.dart';
 import 'sohbet.dart';
 import 'topluluk.dart';
+import '../hareket/bilgi.dart';
+import '../oyun/esya.dart';
 export 'coach.dart' show BodyProfile;
 
 /// Basit JSON anahtar-değer kaydı; dosya Android'in uygulama klasöründe durur.
@@ -108,6 +111,7 @@ class Exercise {
 
 /// Büyük hareket listesini (assets/egzersiz) kataloğa ekler.
 Future<void> loadExerciseCatalog() async {
+  await karakterleriYukle();
   if (exerciseCatalog.length > _basics.length) return;
   final raw = jsonDecode(await rootBundle.loadString('assets/egzersiz/hareketler.json')) as List;
   exerciseCatalog.addAll(raw.map((e) => Exercise.fromCatalog(e as Map<String, dynamic>)));
@@ -299,6 +303,13 @@ class AppStore extends ChangeNotifier {
   /// Oyun bölümünün kazançları. Arena XP'si spor seviyesine eklenmez.
   int arenaCoins = 0, arenaXp = 0, arenaWins = 0;
 
+  /// Dükkandan alınanlar, takılı olanlar ve sıradaki maçlar için iksirler.
+  final Set<String> arenaOwned = {}, arenaWorn = {};
+  final Map<String, int> arenaIksir = {};
+
+  /// Oyun bölümü son açıldığında ejderhanın kuvveti, enerjisi, dayanıklılığı, seviyesi.
+  List<int>? arenaSeen;
+
   /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafları.
   List<Uint8List> draftPhotos = [];
 
@@ -416,6 +427,16 @@ class AppStore extends ChangeNotifier {
     arenaCoins = a['c'] as int? ?? 0;
     arenaXp = a['x'] as int? ?? 0;
     arenaWins = a['w'] as int? ?? 0;
+    arenaIksir
+      ..clear()
+      ..addAll((a['i'] as Map? ?? const {}).cast<String, int>());
+    arenaOwned
+      ..clear()
+      ..addAll((a['o'] as List? ?? const []).cast<String>());
+    arenaWorn
+      ..clear()
+      ..addAll((a['t'] as List? ?? const []).cast<String>());
+    arenaSeen = (a['g'] as List?)?.cast<int>();
     coachNote = (signedIn ? _prefs.getString(_k('kocNotu')) : null) ?? '';
     draftPhotos = [];
     photo = null;
@@ -564,9 +585,61 @@ class AppStore extends ChangeNotifier {
     arenaCoins += coins;
     arenaXp += xp;
     if (won) arenaWins++;
+    await _saveArena();
+  }
+
+  List<Esya> get takilan => [for (final id in arenaWorn) ?esyaBul(id)];
+
+  /// Altın yetmezse ya da eşya zaten varsa bir şey yapmaz. Yeni eşya hemen takılır.
+  Future<void> esyaAl(Esya e) async {
+    if (arenaCoins < e.fiyat || arenaOwned.contains(e.id)) return;
+    arenaCoins -= e.fiyat;
+    if (e.tur == EsyaTuru.iksir) {
+      arenaIksir[e.id] = (arenaIksir[e.id] ?? 0) + 1;
+      await _saveArena();
+    } else {
+      arenaOwned.add(e.id);
+      await esyaTak(e);
+    }
+  }
+
+  /// Takar ya da takılıysa çıkarır; her türden tek eşya takılır.
+  Future<void> esyaTak(Esya e) async {
+    if (!arenaOwned.contains(e.id)) return;
+    final takili = arenaWorn.contains(e.id);
+    arenaWorn.removeWhere((id) => esyaBul(id)?.tur == e.tur);
+    if (!takili) arenaWorn.add(e.id);
+    await _saveArena();
+  }
+
+  /// Sıradaki maçta içilecekler; her çeşitten bir tane.
+  List<Esya> get iksirler => [for (final id in arenaIksir.keys) ?esyaBul(id)];
+
+  Future<void> iksirKullan() async {
+    if (arenaIksir.isEmpty) return;
+    arenaIksir
+      ..updateAll((_, n) => n - 1)
+      ..removeWhere((_, n) => n <= 0);
+    await _saveArena();
+  }
+
+  Future<void> ejderhaGoruldu(List<int> degerler) async {
+    arenaSeen = degerler;
+    await _saveArena();
+  }
+
+  Future<void> _saveArena() async {
     notifyListeners();
     await _prefs.put({
-      _k('arena'): jsonEncode({'c': arenaCoins, 'x': arenaXp, 'w': arenaWins})
+      _k('arena'): jsonEncode({
+        'c': arenaCoins,
+        'x': arenaXp,
+        'w': arenaWins,
+        'i': arenaIksir,
+        'o': arenaOwned.toList(),
+        't': arenaWorn.toList(),
+        'g': arenaSeen,
+      })
     });
   }
 
@@ -732,6 +805,24 @@ class AppStore extends ChangeNotifier {
     return ok || !on;
   }
 
+  /// Antrenman bildiriminin gün içindeki dakikası; null kapalı.
+  int? get workoutReminder => _prefs['workoutReminder'] as int?;
+
+  /// İlk girişte bir kez sorulur (home_shell.dart).
+  bool get workoutReminderAsked => _prefs.getBool('workoutReminderAsked') ?? false;
+
+  /// false: bildirim izni verilmedi.
+  Future<bool> setWorkoutReminder(int? minute) async {
+    await _prefs.put({'workoutReminderAsked': true});
+    var ok = false;
+    try {
+      ok = await _widget.invokeMethod<bool>('workoutReminder', minute ?? -1) ?? false;
+    } catch (_) {}
+    await _prefs.put({'workoutReminder': ok ? minute : null});
+    notifyListeners();
+    return ok || minute == null;
+  }
+
   // ---------------- Su, yemek, set ----------------
 
   static String dayKey(DateTime d) =>
@@ -856,6 +947,12 @@ class AppStore extends ChangeNotifier {
   }
 
   /// Bu hafta (pazartesiden bugüne) antrenman yapılan gün sayısı.
+  /// Bugüne kadar set girilen gün sayısı; seri bozulsa da azalmaz.
+  int get workoutDays => sets.map((s) => _day(s.at)).toSet().length;
+
+  /// Su hedefinin tutturulduğu gün sayısı. Hedef kiloyla değiştiği için en çok 8 bardak aranır.
+  int get waterDays => water.values.where((v) => v >= math.min(8, waterGoal)).length;
+
   int get weekWorkouts {
     final now = _day(DateTime.now());
     final start = DateTime(now.year, now.month, now.day - (now.weekday - 1));

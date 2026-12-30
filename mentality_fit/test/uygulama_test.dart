@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mentality_fit/data/accounts.dart';
 import 'package:mentality_fit/data/rep_counter.dart';
 import 'package:mentality_fit/data/store.dart';
+import 'package:mentality_fit/hareket/bilgi.dart';
 import 'package:mentality_fit/data/topluluk.dart';
 import 'package:mentality_fit/kopru/spor_yemek.dart';
 import 'package:mentality_fit/main.dart';
@@ -53,7 +54,7 @@ void main() {
     expect(homeExercises.length, greaterThan(100));
     expect(gymExercises.length, greaterThan(300));
     for (final e in exerciseCatalog) {
-      expect(hasMotion(e), isTrue, reason: '${e.id} ${e.pattern}');
+      expect(karakterOf(e), isNotNull, reason: '${e.id} ${e.pattern}');
       expect(e.steps.length, greaterThanOrEqualTo(3), reason: e.id);
     }
   });
@@ -357,6 +358,11 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Anladım'));
     await t.pumpAndSettle();
+    // Antrenman bildirimi bir kez sorulur.
+    expect(s.workoutReminderAsked, isFalse);
+    await t.tap(find.text('Şimdi değil'));
+    await t.pumpAndSettle();
+    expect((s.workoutReminderAsked, s.workoutReminder), (true, null));
 
     // Medya ve Liste: sıralama onaysız açılmaz, artı fotoğraf mı yazı mı diye sorar.
     await t.tap(find.text('Medya ve Liste'));

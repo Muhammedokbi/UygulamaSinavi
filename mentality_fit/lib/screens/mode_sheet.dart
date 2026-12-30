@@ -35,7 +35,7 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
                   color: MFColors.tile, borderRadius: BorderRadius.circular(20)),
-              child: ExerciseAnimation(exerciseId: e.id, strokeScale: 1.1),
+              child: ExerciseAnimation(exerciseId: e.id),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -62,7 +62,7 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
           _Choice(
             icon: Icons.smart_toy_rounded,
             title: 'Tek başına',
-            text: 'Figür hareketi gösterir, setleri kendin girersin. Yapay zeka kapalı kalır.',
+            text: '3D karakter hareketi gösterir, setleri kendin girersin. Yapay zeka kapalı kalır.',
             onTap: () => Navigator.pop(ctx, false),
           ),
         ]),

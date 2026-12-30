@@ -8,6 +8,8 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 
 <p>
 <img src="docs/ekran/antrenman.webp" alt="Antrenman ekranı" width="200">
+<img src="docs/ekran/hareket.webp" alt="Hareketi gösteren 3D karakter" width="200">
+<img src="docs/ekran/dukkan.webp" alt="Ejderha dükkanı" width="200">
 <img src="docs/ekran/sen.webp" alt="Sen ekranı" width="200">
 <img src="docs/ekran/tarifler.webp" alt="Tarifler ekranı" width="200">
 <img src="docs/ekran/koc.webp" alt="MF Koç sohbeti" width="200">
@@ -18,12 +20,12 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 
 | Bölüm | Ne yapar |
 |---|---|
-| **Antrenman** | Ev ve salon için 820 hareket. Set kaydı, günlük seri, su, yemek ve kilo özeti. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
+| **Antrenman** | Ev ve salon için 820 hareket. 3D karakter her hareketi yapar, döndürülür, çalışan kasları renklenir ve sık hataları gösterir. "Odanda göster" karakteri telefonun AR desteğiyle odanın zeminine koyar. Set kaydı, günlük seri, su, yemek ve kilo özeti. İstenirse her gün "Hadi antrenmana" bildirimi. "Birlikte yapalım" seçilirse kamera hareketi izler ve doğru tekrarları sayar. |
 | **Yemek** | Tarif Kutusu: 48 tarif, evdeki malzemeye göre arama, adım adım pişirme. Yenen porsiyon günlük kalori ve protein hedefine işlenir. |
 | **AI Koç** | Adı, boyu, kiloyu, favori yemekleri, serileri ve paylaşımları bilerek cevap veren sohbet. |
 | **Medya ve Liste** | Fotoğraf ve yazı paylaşımları, öncesi ve sonrası karşılaştırması, sıralama. Her paylaşımdan önce onay sorulur. |
 | **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, ana ekran widget'ları. |
-| **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderhanın gücü set, su, yemek ve seri kayıtlarından gelir. Rakibi bilgisayar oynar, internet gerekmez. |
+| **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderha set, su, yemek ve antrenman günleriyle kalıcı olarak gelişir, seviye atladıkça büyür. Savaşta kazanılan altınla dükkandan miğfer, zırh, renk ve iksir alınır. Rakibi bilgisayar oynar, internet gerekmez. |
 | **Kamera** | Hazırlanıyor. |
 
 ## Kurulum
@@ -65,6 +67,7 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 | `mentality_fit/lib/data` | Kayıtlar, hareketler, tekrar sayacı |
 | `mentality_fit/lib/koc` | Yapay zeka koçu |
 | `mentality_fit/lib/tarif_kutusu` | Yemek bölümü |
+| `mentality_fit/hareket` | 3D karakter, hareketleri ve üretim betikleri |
 | `mentality_fit/lib/oyun` | Oyunun ekranları ve telefondaki rakip |
 | `mentality_fit/oyun/arena_core` | Oyunun kuralları |
 | `mentality_fit/oyun/server` | Çevrimiçi maçlar için sunucu; uygulama henüz kullanmıyor |
@@ -73,6 +76,7 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 
 ## Kaynaklar
 
+- [hareket-rehberi](https://github.com/soups-sudo/hareket-rehberi): hareketleri yapan 3D karakter ve animasyonlarının çoğu. Ayrıntı [`mentality_fit/hareket`](mentality_fit/hareket) klasöründe.
 - [Tarif Kutusu](https://github.com/Alp-a-max/tarif_kutusu_flutter): Yemek bölümü. Fotoğraf, tarif ve yazı tipi atıfları [`lib/tarif_kutusu/licenses`](mentality_fit/lib/tarif_kutusu/licenses) klasöründe.
 - [free-exercise-db](https://github.com/yuhonas/free-exercise-db): hareket listesi.
 - [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker): kamerayla vücut takibi.

@@ -410,7 +410,7 @@ class _ExerciseRow extends StatelessWidget {
             decoration: BoxDecoration(
                 color: MFColors.tile, borderRadius: BorderRadius.circular(16)),
             padding: const EdgeInsets.all(4),
-            child: ExerciseAnimation(exerciseId: exercise.id, playing: false, strokeScale: 1.15),
+            child: ExerciseAnimation(exerciseId: exercise.id, playing: false),
           ),
           const SizedBox(width: 14),
           Expanded(

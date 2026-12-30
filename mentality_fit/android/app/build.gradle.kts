@@ -62,6 +62,8 @@ kotlin {
 dependencies {
     // 1.0.0: Android 7 destekleyen son sürümlerden; 1.4 ve sonrası Android 9 istiyor.
     implementation("com.google.mediapipe:tasks-vision:1.0.0")
+    // Zemini bulup karakteri odaya yerleştirir; desteklemeyen telefonda kullanılmaz.
+    implementation("com.google.ar:core:1.58.0")
 }
 
 flutter {
