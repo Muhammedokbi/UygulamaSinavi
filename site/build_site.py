@@ -26,6 +26,7 @@ GALLERY = [
 ]
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
 FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
+GAME = ["Miraç", "Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
 
@@ -85,6 +86,19 @@ def cook(i, name):
     )
 
 
+def gamer(i, name):
+    body, trim = (("#D30000", "#000"), ("#000", "#D30000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 150" aria-hidden="true">'
+        f'<path fill="{trim}" d="M46 22h32v16H46zM122 22h32v16h-32z"/>'
+        f'<path fill="{body}" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/>'
+        '<path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/>'
+        '<g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g>'
+        f'<text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
+    )
+
+
 BAR = "<span>Sponsor <b>Tarif Kutusu</b></span>" * 10
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
@@ -101,7 +115,7 @@ for key, value in {
         f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
         f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
-    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "BAR": BAR,
+    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
     html = html.replace("{{" + key + "}}", value)

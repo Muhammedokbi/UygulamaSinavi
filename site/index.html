@@ -127,6 +127,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 
 /* Kadro */
 .team ul{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.team .five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .team li{text-align:center}
 .team svg{width:100%;max-width:230px;margin:0 auto 18px}
 
@@ -169,6 +170,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .day .crop{aspect-ratio:1/.95}
   .food .t{padding-bottom:0}.pair{gap:14px;max-height:92vw}.pair .phone:last-child{margin-top:40px}
   .next ul,.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+  .team .five{grid-template-columns:repeat(2,minmax(0,1fr))}.five li:last-child{grid-column:1/-1}.five li:last-child svg{width:calc(50% - 10px)}
   .cmp{width:min(300px,100%);margin-inline:auto}
   .get .qr{margin-inline:auto}
 }
@@ -298,6 +300,14 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <li><svg viewBox="0 0 200 190" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="8" d="M74 44V28a26 22 0 0 1 52 0v16M50 92 22 104M150 92l28 12"/><path fill="#D30000" d="M70 40h60c0 26 8 42 26 50v84c0 6-4 10-10 10H54c-6 0-10-4-10-10V90c18-8 26-24 26-50z"/><path fill="none" stroke="#000" stroke-width="5" d="M66 146h68v24H66z"/><text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">B</text></svg><h3>Bilal</h3></li>
     <li><svg viewBox="0 0 200 190" aria-hidden="true"><path fill="none" stroke="#D30000" stroke-width="8" d="M74 44V28a26 22 0 0 1 52 0v16M50 92 22 104M150 92l28 12"/><path fill="#000" d="M70 40h60c0 26 8 42 26 50v84c0 6-4 10-10 10H54c-6 0-10-4-10-10V90c18-8 26-24 26-50z"/><path fill="none" stroke="#D30000" stroke-width="5" d="M66 146h68v24H66z"/><text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">A</text></svg><h3>Asım</h3></li>
     <li><svg viewBox="0 0 200 190" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="8" d="M74 44V28a26 22 0 0 1 52 0v16M50 92 22 104M150 92l28 12"/><path fill="#D30000" d="M70 40h60c0 26 8 42 26 50v84c0 6-4 10-10 10H54c-6 0-10-4-10-10V90c18-8 26-24 26-50z"/><path fill="none" stroke="#000" stroke-width="5" d="M66 146h68v24H66z"/><text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">E</text></svg><h3>Emirhan</h3></li>
+    </ul>
+    <h3 class="sub">Oyun kadrosu</h3>
+    <ul class="five">
+    <li><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#000" d="M46 22h32v16H46zM122 22h32v16h-32z"/><path fill="#D30000" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/><g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g><text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">M</text></svg><h3>Miraç</h3></li>
+    <li><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#D30000" d="M46 22h32v16H46zM122 22h32v16h-32z"/><path fill="#000" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/><g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g><text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">A</text></svg><h3>Ali</h3></li>
+    <li><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#000" d="M46 22h32v16H46zM122 22h32v16h-32z"/><path fill="#D30000" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/><g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g><text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">B</text></svg><h3>Berk</h3></li>
+    <li><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#D30000" d="M46 22h32v16H46zM122 22h32v16h-32z"/><path fill="#000" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/><g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g><text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">K</text></svg><h3>Kadir</h3></li>
+    <li><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#000" d="M46 22h32v16H46zM122 22h32v16h-32z"/><path fill="#D30000" d="M58 30h84c24 0 38 16 43 42l9 44c4 24-24 32-38 14l-16-22H60l-16 22c-14 18-42 10-38-14l9-44c5-26 19-42 43-42z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M46 56v24M34 68h24"/><g fill="#fff"><circle cx="154" cy="56" r="6"/><circle cx="154" cy="80" r="6"/><circle cx="142" cy="68" r="6"/><circle cx="166" cy="68" r="6"/></g><text x="98" y="92" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="58">B</text></svg><h3>Bertuğ</h3></li>
     </ul>
   </div>
 </section>
