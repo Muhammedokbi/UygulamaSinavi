@@ -1,7 +1,9 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store.dart' as spor;
+import '../screens/compose_screen.dart';
 import '../tarif_kutusu/baglanti.dart';
 
 /// Spor kayıtlarını Yemek bölümüne bağlayan köprü.
@@ -27,6 +29,22 @@ class SporYemekKoprusu implements SporBaglantisi {
   @override
   Future<void> ate(String name, int kcal, int protein) =>
       store.addMeal(spor.MealEntry(name, kcal, protein, DateTime.now()));
+
+  @override
+  Future<void> share(BuildContext context,
+      {required String name,
+      required List<(String, String)> facts,
+      required String photo,
+      required String credit}) async {
+    final bytes = (await rootBundle.load(photo)).buffer.asUint8List();
+    if (!context.mounted) return;
+    await shareToMedia(context,
+        tag: 'yemek',
+        text: '$name yaptım, çok beğendim.',
+        stats: facts,
+        photos: [bytes],
+        credit: credit);
+  }
 
   @override
   void addListener(VoidCallback listener) => store.addListener(listener);

@@ -35,6 +35,33 @@ Widget ateButton(BuildContext c, Book b, AppStore s, Recipe r) {
   );
 }
 
+/// Tarif sayfasında "Beğendim, medyada paylaş".
+Widget shareButton(BuildContext c, Book b, AppStore s, Recipe r) {
+  final spor = s.spor, v = _portion(b, s, r);
+  if (spor == null) return const SizedBox.shrink();
+  return Padding(
+    padding: const EdgeInsets.only(top: 14),
+    child: action(
+      c,
+      'Beğendim, medyada paylaş',
+      () => spor.share(
+        c,
+        name: r.name,
+        facts: [
+          if (v != null) ('Kalori', '${v.kcal} kcal'),
+          if (v != null) ('Protein', '${v.protein} g'),
+          ('Hazırlama', '${r.minutes} dk'),
+        ],
+        photo: 'assets/tarif_kutusu/images/food_${r.id}.jpg',
+        credit:
+            'Fotoğraf: ${r.credit['artist']}, Wikimedia Commons, ${r.credit['license']}',
+      ),
+      icon: CupertinoIcons.share,
+      soft: true,
+    ),
+  );
+}
+
 /// Spor hedefine uyan tarifler.
 List<Recipe> goalRecipes(Book b, AppStore s) {
   final spor = s.spor!;

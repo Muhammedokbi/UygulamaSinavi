@@ -271,6 +271,9 @@ class AppStore extends ChangeNotifier {
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
+
+  /// Öğreticisi gösterilmiş bölümler.
+  Set<String> seenGuides = {};
   UserProfile profile = UserProfile();
   final List<WorkoutSet> sets = [];
   final List<MealEntry> meals = [];
@@ -286,8 +289,8 @@ class AppStore extends ChangeNotifier {
   /// Onay yalnızca bu telefondaki liste içindir; liste internete açılırsa yeniden sorulmalı.
   String? listCountry;
 
-  /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafı.
-  Uint8List? draftPhoto;
+  /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafları.
+  List<Uint8List> draftPhotos = [];
 
   /// Gün (yyyy-aa-gg) başına bardak sayısı.
   final Map<String, int> water = {};
@@ -351,6 +354,7 @@ class AppStore extends ChangeNotifier {
     _prefs = await _Prefs.open();
     onboarded = _prefs.getBool('onboarded') ?? false;
     MFColors.dark = _prefs.getBool('dark') ?? false;
+    seenGuides = {...?(_prefs['ogretici'] as List?)?.cast<String>()};
     final raw = _prefs.getString('accounts');
     if (raw != null) {
       _accounts = (jsonDecode(raw) as List)
@@ -394,7 +398,7 @@ class AppStore extends ChangeNotifier {
       ..clear()
       ..addAll(list('posts', Post.fromJson));
     listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
-    draftPhoto = null;
+    draftPhotos = [];
     photo = null;
     unawaited(_loadPhoto());
     waterReminder = signedIn && (_prefs.getBool('waterReminder') ?? false);
@@ -448,43 +452,86 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  File? postPhoto(Post p) {
+  /// Paylaşımın fotoğrafları; dosya sistemi yoksa boş (bkz. [Post.bytes]).
+  List<File> postFiles(Post p) {
     final dir = _prefs.dir;
-    return dir == null || p.photo == null ? null : File('${dir.path}/${p.photo}');
+    return dir == null ? const [] : [for (final f in p.files) File('${dir.path}/$f')];
   }
 
-  Future<void> addPost(
-      {String text = '', Uint8List? photo, List<(String, String)> stats = const []}) async {
+  Future<List<Uint8List>> postBytes(Post p) async =>
+      [...p.bytes, for (final f in postFiles(p)) await f.readAsBytes()];
+
+  Future<Post> addPost(
+      {String text = '',
+      List<Uint8List> photos = const [],
+      List<(String, String)> stats = const [],
+      List<String> dates = const [],
+      String tag = '',
+      String credit = ''}) async {
     final now = DateTime.now();
     final dir = _prefs.dir;
-    String? name;
-    if (photo != null && dir != null) {
-      name = 'medya_${now.microsecondsSinceEpoch}.jpg';
-      await File('${dir.path}/$name').writeAsBytes(photo, flush: true);
+    final files = <String>[];
+    if (dir != null) {
+      try {
+        for (final (i, bytes) in photos.indexed) {
+          files.add('medya_${now.microsecondsSinceEpoch}_$i.jpg');
+          await File('${dir.path}/${files.last}').writeAsBytes(bytes, flush: true);
+        }
+      } catch (_) {
+        await _deleteFiles(dir, files); // yer bittiyse yarım dosya bırakma
+        rethrow;
+      }
     }
-    posts.add(Post(
+    final post = Post(
         at: now,
         text: text.trim(),
-        photo: name,
-        bytes: name == null ? photo : null,
-        stats: stats));
-    draftPhoto = null;
+        files: files,
+        bytes: dir == null ? photos : const [],
+        stats: stats,
+        dates: dates,
+        tag: tag,
+        credit: credit);
+    posts.add(post);
+    draftPhotos = [];
+    await _savePosts();
+    return post;
+  }
+
+  Future<void> editPost(Post p,
+      {required String text, required List<(String, String)> stats}) async {
+    final i = posts.indexOf(p);
+    if (i < 0) return;
+    posts[i] = p.edited(text: text.trim(), stats: stats);
     await _savePosts();
   }
 
   Future<void> removePost(Post p) async {
     posts.remove(p);
     await _savePosts();
-    try {
-      await postPhoto(p)?.delete();
-    } on FileSystemException {
-      // zaten silinmiş
+    final dir = _prefs.dir;
+    if (dir != null) await _deleteFiles(dir, p.files);
+  }
+
+  static Future<void> _deleteFiles(Directory dir, List<String> names) async {
+    for (final n in names) {
+      try {
+        await File('${dir.path}/$n').delete();
+      } on FileSystemException {
+        // zaten yok
+      }
     }
   }
 
-  void setDraftPhoto(Uint8List? bytes) {
-    draftPhoto = bytes;
+  void setDraftPhotos(List<Uint8List> photos) {
+    draftPhotos = photos;
     notifyListeners();
+  }
+
+  /// O gün bilinen kilo: o güne kadarki son kayıt, yoksa ilk kayıt.
+  double? weightOn(DateTime d) {
+    if (weights.isEmpty) return null;
+    final day = _day(d);
+    return (weights.where((w) => !_day(w.at).isAfter(day)).lastOrNull ?? weights.first).kg;
   }
 
   Future<void> _savePosts() async {
@@ -683,8 +730,14 @@ class AppStore extends ChangeNotifier {
 
   Future<void> resetOnboarding() async {
     onboarded = false;
-    await _prefs.put({'onboarded': false});
+    seenGuides = {};
+    await _prefs.put({'onboarded': false, 'ogretici': null});
     notifyListeners();
+  }
+
+  Future<void> markGuideSeen(String section) {
+    seenGuides.add(section);
+    return _prefs.put({'ogretici': seenGuides.toList()});
   }
 
   Future<void> addSet(WorkoutSet s) async {

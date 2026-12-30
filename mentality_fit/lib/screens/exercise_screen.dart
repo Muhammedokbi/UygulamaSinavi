@@ -4,6 +4,7 @@ import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exercise_animation.dart';
+import 'compose_screen.dart';
 import 'workout_tab.dart' show SetTile, fmtKg;
 
 /// Hareket sayfası: canlı gösterim, nasıl yapılır adımları ve set girişi.
@@ -112,8 +113,23 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             ),
             if (history.isNotEmpty) ...[
               const SizedBox(height: 26),
-              Text('Son setlerin', style: MFText.heading),
-              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: Text('Son setlerin', style: MFText.heading)),
+                TextButton.icon(
+                  onPressed: () => shareToMedia(context,
+                      tag: 'antrenman',
+                      text: '${e.name} yaptım.',
+                      stats: [
+                        ('Set', '${store.todaySets.where((s) => s.exerciseId == e.id).length}'),
+                        if (store.bestWeight(e.id) > 0)
+                          ('En iyi ağırlık', '${fmtKg(store.bestWeight(e.id))} kg'),
+                        ('Antrenman serisi', '${store.streak} gün'),
+                      ].where((s) => s != const ('Set', '0')).toList()),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text('Medyada paylaş'),
+                ),
+              ]),
+              const SizedBox(height: 4),
               MFCard(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Column(children: [

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mentality_fit/data/store.dart' as mf;
+import 'package:mentality_fit/screens/guide.dart';
 import 'package:mentality_fit/screens/home_shell.dart';
 import 'package:mentality_fit/tarif_kutusu/tarif_kutusu.dart';
 import 'package:mentality_fit/theme.dart';
@@ -17,7 +18,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await t.pumpWidget(mf.StoreScope(
-      store: mf.AppStore(),
+      store: mf.AppStore()..seenGuides.addAll(guides.keys),
       child: MaterialApp(theme: buildTheme(), home: const HomeShell()),
     ));
     await t.pump();

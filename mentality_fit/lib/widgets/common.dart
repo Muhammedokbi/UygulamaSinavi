@@ -120,3 +120,23 @@ class ComingSoonOverlay extends StatelessWidget {
     ]);
   }
 }
+
+/// Geri alınamayan adımdan önce sorar; onaylanırsa true.
+Future<bool> confirm(BuildContext context,
+        {required String title,
+        required String text,
+        required String action,
+        String stay = 'Vazgeç'}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: MFColors.bg,
+        title: Text(title),
+        content: Text(text),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(stay)),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(action)),
+        ],
+      ),
+    ) ??
+    false;

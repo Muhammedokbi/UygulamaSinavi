@@ -6,6 +6,7 @@ import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import 'auth_screen.dart';
 import 'get_to_know.dart';
+import 'guide.dart';
 import 'today_card.dart' show askWeight;
 import 'widget_gallery.dart';
 import 'workout_tab.dart' show fmtKg;
@@ -164,9 +165,22 @@ class _ProfileView extends StatelessWidget {
           ),
           Divider(height: 1, color: MFColors.line),
           ListTile(
+            leading: const Icon(Icons.school_rounded, color: MFColors.bright),
+            title: const Text('Öğreticiler', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: const Text('Bir bölümün nasıl kullanıldığına bak.'),
+            onTap: () async {
+              final section = await askOption(context, title: 'Hangi bölüm?', options: [
+                for (final MapEntry(:key, :value) in guides.entries) (value.first.$1, key, key),
+              ]);
+              if (section != null && context.mounted) await showGuide(context, section);
+            },
+          ),
+          Divider(height: 1, color: MFColors.line),
+          ListTile(
             leading: Icon(Icons.replay_rounded, color: MFColors.text),
             title: const Text('Tanıtımı tekrar göster',
                 style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: const Text('Bölümlerin öğreticileri de yeniden açılır.'),
             onTap: store.resetOnboarding,
           ),
           if (!store.isGuest) ...[
@@ -189,22 +203,11 @@ class _ProfileView extends StatelessWidget {
       kg >= 1000 ? '${(kg / 1000).toStringAsFixed(1)} t' : '${kg.toStringAsFixed(0)} kg';
 
   Future<void> _confirmSignOut(BuildContext context, AppStore store) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: MFColors.bg,
-        title: const Text('Çıkış yapılsın mı?'),
-        content: const Text('Kayıtların bu telefonda kalır, aynı hesapla girince geri gelir.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              style: TextButton.styleFrom(foregroundColor: MFColors.textSoft),
-              child: const Text('Çıkış yap')),
-        ],
-      ),
-    );
-    if (ok == true) await store.signOut();
+    final ok = await confirm(context,
+        title: 'Çıkış yapılsın mı?',
+        text: 'Kayıtların bu telefonda kalır, aynı hesapla girince geri gelir.',
+        action: 'Çıkış yap');
+    if (ok) await store.signOut();
   }
 }
 

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'compose_screen.dart';
 import 'workout_tab.dart' show fmtKg;
 
 /// Günün özeti: su, yemek (Yemek bölümünden gelir) ve kilo.
@@ -95,6 +96,21 @@ class TodayCard extends StatelessWidget {
                         tooltip: '${m.name} kaydını sil',
                         onPressed: () => store.removeMeal(m),
                         icon: const Icon(Icons.close_rounded)),
+                  ),
+                if (meals.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      shareToMedia(context,
+                          tag: 'yemek',
+                          text: 'Bugün yediklerim: ${meals.map((m) => m.name).join(', ')}',
+                          stats: [
+                            ('Bugünkü kalori', '${store.kcalToday} kcal'),
+                            ('Bugünkü protein', '${store.proteinToday} g'),
+                          ]);
+                    },
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: const Text('Bugün yenenleri medyada paylaş'),
                   ),
                 const SizedBox(height: 12),
                 FilledButton(

@@ -6,6 +6,7 @@ import '../widgets/avatar.dart';
 import 'ai_program_tab.dart';
 import 'food_scan_tab.dart';
 import 'game_tab.dart';
+import 'guide.dart';
 import 'meal_tab.dart';
 import 'media_list_tab.dart';
 import 'profile_tab.dart';
@@ -42,7 +43,18 @@ class _HomeShellState extends State<HomeShell> {
 
   static const _meal = 2;
 
-  void _go(int i) => setState(() => _index = i);
+  void _go(int i) {
+    setState(() => _index = i);
+    showGuideOnce(context, _tabs[i].label);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showGuideOnce(context, _tabs[_index].label);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

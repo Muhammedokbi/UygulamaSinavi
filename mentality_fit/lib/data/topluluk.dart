@@ -3,21 +3,56 @@ import 'dart:typed_data';
 /// Medya bölümündeki bir paylaşım. Telefonda durur; başkasına ancak
 /// "Gönder" ile, seçilen uygulama üzerinden gider.
 class Post {
+  static const maxPhotos = 4;
+
   final DateTime at;
   final String text;
-  final String? photo; // uygulama klasöründeki dosya adı
-  final Uint8List? bytes; // dosya sistemi yoksa fotoğrafın kendisi
+  final List<String> files; // uygulama klasöründeki fotoğraf dosyaları
+  final List<Uint8List> bytes; // dosya sistemi yoksa fotoğrafların kendisi
 
   /// Paylaşım anında karta eklenen bilgiler: (ad, değer).
   final List<(String, String)> stats;
-  const Post({required this.at, this.text = '', this.photo, this.bytes, this.stats = const []});
 
-  bool get hasPhoto => photo != null || bytes != null;
+  /// Öncesi ve sonrası karşılaştırmasında iki fotoğrafın tarihi, yoksa boş.
+  final List<String> dates;
+
+  /// Paylaşımın geldiği bölüm: 'yemek', 'antrenman' ya da boş.
+  final String tag;
+
+  /// Hazır fotoğrafın atıfı (ör. tarif fotoğrafı); kartta görünmek zorunda.
+  final String credit;
+  const Post(
+      {required this.at,
+      this.text = '',
+      this.files = const [],
+      this.bytes = const [],
+      this.stats = const [],
+      this.dates = const [],
+      this.tag = '',
+      this.credit = ''});
+
+  int get photoCount => files.length + bytes.length;
+  bool get hasPhoto => photoCount > 0;
+  bool get isComparison => dates.length == 2 && photoCount == 2;
+
+  Post edited({required String text, required List<(String, String)> stats}) =>
+      Post(
+          at: at,
+          text: text,
+          files: files,
+          bytes: bytes,
+          stats: stats,
+          dates: dates,
+          tag: tag,
+          credit: credit);
 
   Map<String, dynamic> toJson() => {
         't': at.millisecondsSinceEpoch,
         'x': text,
-        'f': ?photo,
+        if (files.isNotEmpty) 'f': files,
+        if (dates.isNotEmpty) 'd': dates,
+        if (tag.isNotEmpty) 'g': tag,
+        if (credit.isNotEmpty) 'c': credit,
         's': [
           for (final (k, v) in stats) [k, v]
         ],
@@ -25,7 +60,15 @@ class Post {
   factory Post.fromJson(Map<String, dynamic> j) => Post(
         at: DateTime.fromMillisecondsSinceEpoch(j['t'] as int),
         text: j['x'] as String,
-        photo: j['f'] as String?,
+        // Eski kayıtlarda tek dosya adı var.
+        files: switch (j['f']) {
+          final String one => [one],
+          final List<dynamic> many => many.cast<String>(),
+          _ => const [],
+        },
+        dates: (j['d'] as List?)?.cast<String>() ?? const [],
+        tag: j['g'] as String? ?? '',
+        credit: j['c'] as String? ?? '',
         stats: [
           for (final s in j['s'] as List) ((s as List)[0] as String, s[1] as String),
         ],

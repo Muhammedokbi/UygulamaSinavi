@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../data/topluluk.dart' show Post;
 import '../theme.dart';
 
 /// Profil fotoğrafı; yoksa adın ilk harfi.
@@ -41,8 +42,8 @@ Future<void> changePhoto(BuildContext context) async {
   final from = await askPhotoSource(context, canRemove: store.photo != null);
   if (from == null || !context.mounted) return;
   if (from == 'remove') return store.setPhoto(null);
-  final bytes = await pickPhoto(context, from, media: false);
-  if (bytes != null) await store.setPhoto(bytes);
+  final photos = await pickPhotos(context, from);
+  if (photos.isNotEmpty) await store.setPhoto(photos.first);
 }
 
 /// 'gallery', 'camera', 'remove' ya da null (vazgeçildi).
@@ -59,8 +60,11 @@ Future<String?> askOption(BuildContext context,
     showModalBottomSheet<String>(
       context: context,
       backgroundColor: MFColors.bg,
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (c) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -77,30 +81,44 @@ Future<String?> askOption(BuildContext context,
                   onTap: () => Navigator.pop(c, value),
                 ),
               const SizedBox(height: 12),
-            ]),
+            ])),
       ),
     );
 
-/// Seçilen fotoğraf küçültülmüş gelir; vazgeçilirse ya da alınamazsa null.
-Future<Uint8List?> pickPhoto(BuildContext context, String from, {required bool media}) async {
+/// Seçilen fotoğraflar küçültülmüş gelir; vazgeçilirse ya da alınamazsa liste boştur.
+/// [mediaLimit] medya için en çok kaç fotoğraf seçileceği; verilmezse profil fotoğrafıdır.
+Future<List<Uint8List>> pickPhotos(BuildContext context, String from, {int? mediaLimit}) async {
   final store = StoreScope.of(context);
   final messenger = ScaffoldMessenger.of(context);
+  final media = mediaLimit != null;
   final side = media ? 1440.0 : 640.0;
   try {
     await store.markPicking(media: media);
-    final file = await ImagePicker().pickImage(
+    final picker = ImagePicker();
+    if (media && from == 'gallery') {
+      final files = await picker.pickMultiImage(
+          maxWidth: side, maxHeight: side, imageQuality: 88, limit: mediaLimit);
+      // Eski Android sürümlerinde seçici sınırı uygulamıyor.
+      if (files.length > mediaLimit) {
+        messenger.showSnackBar(SnackBar(
+            content: Text('Bir paylaşıma en çok ${Post.maxPhotos} fotoğraf sığıyor, '
+                'ilk $mediaLimit tanesi alındı.')));
+      }
+      return [for (final f in files.take(mediaLimit)) await f.readAsBytes()];
+    }
+    final file = await picker.pickImage(
         source: from == 'camera' ? ImageSource.camera : ImageSource.gallery,
         preferredCameraDevice: media ? CameraDevice.rear : CameraDevice.front,
         maxWidth: side,
         maxHeight: side,
         imageQuality: 88);
-    return await file?.readAsBytes();
+    return [if (file != null) await file.readAsBytes()];
   } on PlatformException catch (e) {
     messenger.showSnackBar(SnackBar(
         content: Text(e.code == 'camera_access_denied'
             ? 'Kamera izni verilmedi. Telefon ayarlarından açılabilir.'
             : 'Fotoğraf alınamadı.')));
-    return null;
+    return [];
   }
 }
 
@@ -108,10 +126,10 @@ Future<Uint8List?> pickPhoto(BuildContext context, String from, {required bool m
 Future<void> recoverPhoto(AppStore store) async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
   try {
-    final file = (await ImagePicker().retrieveLostData()).file;
-    if (file == null || !store.signedIn) return;
-    final bytes = await file.readAsBytes();
-    store.pickingForMedia ? store.setDraftPhoto(bytes) : await store.setPhoto(bytes);
+    final files = (await ImagePicker().retrieveLostData()).files ?? const [];
+    if (files.isEmpty || !store.signedIn) return;
+    final photos = [for (final f in files.take(Post.maxPhotos)) await f.readAsBytes()];
+    store.pickingForMedia ? store.setDraftPhotos(photos) : await store.setPhoto(photos.first);
   } catch (e) {
     debugPrint('Kayıp fotoğraf alınamadı: $e');
   }

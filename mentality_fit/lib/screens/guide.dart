@@ -1,0 +1,133 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/store.dart';
+import '../theme.dart';
+
+typedef GuideStep = (IconData, String, String);
+
+/// Alt menüdeki bölümlerin öğreticileri; anahtar, bölümün menüdeki adıdır.
+const guides = <String, List<GuideStep>>{
+  'Medya ve Liste': [
+    (Icons.leaderboard_rounded, 'Sıralama',
+        'Soldaki yuvarlak listeyi açar. Listeye girmeden önce hangi bilgilerin görüneceği sorulur.'),
+    (Icons.add_rounded, 'Ekle',
+        'Ortadaki artıyla fotoğraf ya da yazı ekle, serilerini karta koy.'),
+    (Icons.photo_library_rounded, 'Medya',
+        'Sağdaki yuvarlakta paylaşımların durur. "Öncesi ve sonrası" ile iki fotoğrafı yan yana koy, kartı arkadaşlarına gönder.'),
+  ],
+  'Kamera': [
+    (Icons.photo_camera_rounded, 'Kamerayla yemek analizi',
+        'Yemeğini kameraya gösterince ne kadar faydalı olduğunu söyleyecek. Bu bölüm henüz kapalı, gelecekte açılacak.'),
+  ],
+  'Yemek': [
+    (Icons.restaurant_rounded, 'Tarif bul',
+        'Keşfet\'te öneriler, Tarifler\'de arama ve filtreler var. Mutfağım\'a evdeki malzemeleri koyunca yapabileceklerin çıkar.'),
+    (Icons.play_arrow_rounded, 'Pişir ve güne ekle',
+        'Tarifte "Pişirmeye başla" adım adım anlatır. "Yedim, güne ekle" kaloriyi ve proteini günlük hedefine işler.'),
+    (Icons.share_rounded, 'Beğendiğini paylaş',
+        'Beğendiğin yemeği tarif sayfasındaki "Beğendim, medyada paylaş" düğmesiyle Medya\'ya koy.'),
+  ],
+  'Sen': [
+    (Icons.person_rounded, 'Senin sayfan',
+        'Boyuna, kilona ve hedefine göre günün önerisi burada. Yuvarlağa dokunup fotoğrafını ekleyebilirsin.'),
+    (Icons.monitor_weight_rounded, 'Kilonu takip et',
+        'Aşağıdaki "Bugünkü kiloyu gir" ile değişimi izle.'),
+    (Icons.dark_mode_rounded, 'Tema ve widget\'lar',
+        'Üstteki ay simgesi karanlık temayı açar. Widget\'lar ve su hatırlatıcısı da bu sayfanın altında.'),
+  ],
+  'AI Program': [
+    (Icons.auto_awesome_rounded, 'Yapay zeka programı',
+        'Hedefine ve haftalık gün sayına göre sana özel program hazırlayacak. Bu bölüm henüz kapalı, gelecekte açılacak.'),
+  ],
+  'Oyun': [
+    (Icons.sports_esports_rounded, 'Set arası oyun',
+        'Dinlenirken oynanacak oyun buraya gelecek. Bu bölüm henüz hazırlanıyor.'),
+  ],
+  'Antrenman': [
+    (Icons.water_drop_rounded, 'Günün özeti',
+        'Suyunu artı düğmesiyle ekle. Yediklerin ve kilon da aynı kartta görünür.'),
+    (Icons.fitness_center_rounded, 'Hareketini seç',
+        'Ev ya da Salon\'u seç, listeden harekete dokun. Tek başına yaparsan figür gösterir, setini kaydedersin.'),
+    (Icons.videocam_rounded, 'Birlikte yapalım',
+        'Kamera hareketini izler, doğru ve yanlış tekrarları sayar. Her gün bir set girince serin uzar.'),
+  ],
+};
+
+/// Bölüm ilk kez açıldığında öğreticisini gösterir.
+Future<void> showGuideOnce(BuildContext context, String section) async {
+  final store = StoreScope.of(context);
+  if (store.seenGuides.contains(section)) return;
+  await store.markGuideSeen(section);
+  if (context.mounted) await showGuide(context, section);
+}
+
+Future<void> showGuide(BuildContext context, String section) => showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: MFColors.bg,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => _Guide(section: section),
+    );
+
+class _Guide extends StatefulWidget {
+  final String section;
+  const _Guide({required this.section});
+  @override
+  State<_Guide> createState() => _GuideState();
+}
+
+class _GuideState extends State<_Guide> {
+  int _i = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final steps = guides[widget.section]!;
+    final (icon, title, text) = steps[_i];
+    final last = _i == steps.length - 1;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+        child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 48,
+                child: Row(children: [
+                  Expanded(
+                    child: Text(
+                        steps.length == 1
+                            ? widget.section
+                            : '${widget.section}, ${_i + 1} / ${steps.length}',
+                        style: MFText.muted.copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                  if (!last)
+                    TextButton(
+                        onPressed: () => Navigator.pop(context), child: const Text('Geç')),
+                ]),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                width: 84,
+                height: 84,
+                decoration:
+                    const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
+                child: Icon(icon, size: 42, color: MFColors.onAccent),
+              ),
+              const SizedBox(height: 20),
+              Text(title, style: MFText.title),
+              const SizedBox(height: 8),
+              // Adımlar arasında düğme yerinden oynamasın.
+              ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 88),
+                  child: Text(text, style: MFText.body.copyWith(fontSize: 16))),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => last ? Navigator.pop(context) : setState(() => _i++),
+                child: Text(last ? 'Anladım' : 'İleri'),
+              ),
+            ]),
+      ),
+    );
+  }
+}

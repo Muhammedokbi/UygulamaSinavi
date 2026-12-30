@@ -7,7 +7,9 @@ import '../data/topluluk.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
-import 'post_screens.dart';
+import 'compare_screen.dart';
+import 'compose_screen.dart';
+import 'post_card.dart';
 import 'workout_tab.dart' show fmtKg;
 
 /// Medya ve Liste: üstte üç yuvarlak (sıralama, artı, medya), altında seçilen sayfa.
@@ -19,6 +21,8 @@ class MediaListTab extends StatefulWidget {
 
 class _MediaListTabState extends State<MediaListTab> {
   bool _ranking = false;
+  bool _grid = false;
+  String _tag = '';
 
   Future<void> _openRanking() async {
     setState(() => _ranking = true);
@@ -44,25 +48,33 @@ class _MediaListTabState extends State<MediaListTab> {
       (Icons.edit_rounded, 'Yazı', 'text'),
     ]);
     if (kind == null || !mounted) return;
-    if (kind == 'text') return _compose(null);
+    if (kind == 'text') return _compose(const []);
     final from = await askPhotoSource(context);
     if (from == null || !mounted) return;
-    final bytes = await pickPhoto(context, from, media: true);
-    if (bytes != null && mounted) await _compose(bytes);
+    final photos = await pickPhotos(context, from, mediaLimit: Post.maxPhotos);
+    if (photos.isNotEmpty && mounted) await _compose(photos);
   }
 
-  Future<void> _compose(Uint8List? photo) async {
-    final added = await Navigator.of(context)
-        .push<bool>(MaterialPageRoute(builder: (_) => ComposeScreen(photo: photo)));
+  Future<void> _compose(List<Uint8List> photos) =>
+      _pushAndShow(ComposeScreen(photos: photos));
+
+  /// Ekran yeni bir paylaşımla dönerse medyayı açar.
+  Future<void> _pushAndShow(Widget screen) async {
+    final added =
+        await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => screen));
     if (added == true && mounted) setState(() => _ranking = false);
   }
 
   @override
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
-    return ListView(
-        padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 20, 20, 28),
-        children: [
+    if (!store.posts.any((p) => p.tag == _tag)) _tag = '';
+    final posts =
+        store.posts.reversed.where((p) => _tag.isEmpty || p.tag == _tag).toList();
+    return CustomScrollView(slivers: [
+      SliverPadding(
+        padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 20, 20, 0),
+        sliver: SliverList.list(children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
             _Circle(
                 icon: Icons.leaderboard_rounded,
@@ -77,8 +89,30 @@ class _MediaListTabState extends State<MediaListTab> {
                 onTap: () => setState(() => _ranking = false)),
           ]),
           const SizedBox(height: 26),
-          if (_ranking) ..._rankingPage(store) else ..._mediaPage(store),
-        ]);
+          if (_ranking) ..._rankingPage(store) else ..._mediaHeader(store),
+        ]),
+      ),
+      if (!_ranking)
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          sliver: _grid
+              ? SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3, mainAxisSpacing: 6, crossAxisSpacing: 6),
+                  itemCount: posts.length,
+                  itemBuilder: (_, i) => PostTile(
+                      post: posts[i],
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                          builder: (_) => PostScreen(at: posts[i].at)))),
+                )
+              : SliverList.separated(
+                  itemCount: posts.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 16),
+                  itemBuilder: (_, i) => PostCard(key: ValueKey(posts[i].at), post: posts[i]),
+                ),
+        ),
+      const SliverToBoxAdapter(child: SizedBox(height: 28)),
+    ]);
   }
 
   // ---------------- Sıralama ----------------
@@ -159,20 +193,21 @@ class _MediaListTabState extends State<MediaListTab> {
 
   // ---------------- Medya ----------------
 
-  List<Widget> _mediaPage(AppStore store) {
-    final draft = store.draftPhoto;
+  List<Widget> _mediaHeader(AppStore store) {
+    final drafts = store.draftPhotos;
+    final photos = store.posts.fold(0, (n, p) => n + p.photoCount);
     return [
-      if (draft != null) ...[
+      if (drafts.isNotEmpty) ...[
         MFCard(
           padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
           child: Row(children: [
             const Expanded(
-                child: Text('Yarım kalan bir fotoğraf var.',
+                child: Text('Yarım kalan bir paylaşım var.',
                     style: TextStyle(fontWeight: FontWeight.w700))),
-            TextButton(onPressed: () => _compose(draft), child: const Text('Devam et')),
+            TextButton(onPressed: () => _compose(drafts), child: const Text('Devam et')),
             IconButton(
-                tooltip: 'Fotoğraftan vazgeç',
-                onPressed: () => store.setDraftPhoto(null),
+                tooltip: 'Paylaşımdan vazgeç',
+                onPressed: () => store.setDraftPhotos([]),
                 icon: Icon(Icons.close_rounded, color: MFColors.textSoft)),
           ]),
         ),
@@ -188,15 +223,81 @@ class _MediaListTabState extends State<MediaListTab> {
           onTap: _add,
         )
       else ...[
-        Text('Medya', style: MFText.title),
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Medya', style: MFText.title),
+              Text('${store.posts.length} paylaşım, $photos fotoğraf', style: MFText.muted),
+            ]),
+          ),
+          _ViewButton(
+              icon: Icons.view_agenda_rounded,
+              tooltip: 'Akış görünümü',
+              selected: !_grid,
+              onTap: () => setState(() => _grid = false)),
+          _ViewButton(
+              icon: Icons.grid_view_rounded,
+              tooltip: 'Izgara görünümü',
+              selected: _grid,
+              onTap: () => setState(() => _grid = true)),
+        ]),
         const SizedBox(height: 14),
-        for (final p in store.posts.reversed) ...[
-          _PostCard(key: ObjectKey(p), post: p),
-          const SizedBox(height: 16),
+        MFCard(
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            leading: const Icon(Icons.compare_rounded, color: MFColors.bright),
+            title: const Text('Öncesi ve sonrası',
+                style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: const Text('İki fotoğrafı seç, değişimi yan yana gör.'),
+            trailing: Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
+            onTap: () => _pushAndShow(const CompareScreen()),
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (store.posts.any((p) => p.tag.isNotEmpty)) ...[
+          Wrap(spacing: 8, children: [
+            for (final (tag, label) in const [
+              ('', 'Tümü'),
+              ('yemek', 'Yemek'),
+              ('antrenman', 'Antrenman')
+            ])
+              if (tag.isEmpty || store.posts.any((p) => p.tag == tag))
+                ChoiceChip(
+                  label: Text(label),
+                  selected: _tag == tag,
+                  onSelected: (_) => setState(() => _tag = tag),
+                  showCheckmark: false,
+                  selectedColor: MFColors.accent,
+                  backgroundColor: MFColors.surface,
+                  side: BorderSide.none,
+                  labelStyle: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: _tag == tag ? MFColors.onAccent : MFColors.text),
+                ),
+          ]),
+          const SizedBox(height: 12),
         ],
       ],
     ];
   }
+}
+
+class _ViewButton extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final bool selected;
+  final VoidCallback onTap;
+  const _ViewButton(
+      {required this.icon, required this.tooltip, required this.selected, required this.onTap});
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: tooltip,
+        isSelected: selected,
+        onPressed: onTap,
+        style: IconButton.styleFrom(
+            backgroundColor: selected ? MFColors.text : Colors.transparent),
+        icon: Icon(icon, color: selected ? MFColors.bg : MFColors.textSoft),
+      );
 }
 
 class _Circle extends StatelessWidget {
@@ -280,62 +381,6 @@ class _Empty extends StatelessWidget {
           Text(text, style: MFText.body),
           const SizedBox(height: 20),
           FilledButton(onPressed: onTap, child: Text(button)),
-        ]),
-      );
-}
-
-class _PostCard extends StatelessWidget {
-  final Post post;
-  const _PostCard({super.key, required this.post});
-
-  Future<void> _delete(BuildContext context) async {
-    final store = StoreScope.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        backgroundColor: MFColors.bg,
-        title: const Text('Paylaşım silinsin mi?'),
-        content: const Text('Bu telefondan silinir ve geri gelmez.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sil')),
-        ],
-      ),
-    );
-    if (ok == true) await store.removePost(post);
-  }
-
-  @override
-  Widget build(BuildContext context) => MFCard(
-        padding: EdgeInsets.zero,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 6, 10),
-            child: Row(children: [
-              const Avatar(size: 40),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(StoreScope.of(context).profile.name,
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-                  Text(postDate(post.at), style: MFText.small),
-                ]),
-              ),
-              IconButton(
-                  tooltip: 'Paylaşımı sil',
-                  onPressed: () => _delete(context),
-                  icon: Icon(Icons.delete_outline_rounded, color: MFColors.textSoft)),
-            ]),
-          ),
-          PostBody(post: post),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: FilledButton.icon(
-              onPressed: () => sharePost(context, post),
-              icon: const Icon(Icons.share_rounded),
-              label: const Text('Arkadaşlara gönder'),
-            ),
-          ),
         ]),
       );
 }

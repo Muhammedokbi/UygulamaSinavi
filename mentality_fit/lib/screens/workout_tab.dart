@@ -4,6 +4,7 @@ import '../data/store.dart';
 import '../data/topluluk.dart' show foldTr;
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'compose_screen.dart';
 import '../widgets/exercise_animation.dart';
 import 'auth_screen.dart';
 import 'live_coach_screen.dart';
@@ -61,10 +62,21 @@ class _WorkoutTabState extends State<WorkoutTab> {
           box(
               Row(children: [
                 Expanded(child: Text('Bugünkü setler', style: MFText.heading)),
-                Text('${today.length} set', style: MFText.small),
+                TextButton.icon(
+                  onPressed: () => shareToMedia(context,
+                      tag: 'antrenman',
+                      text: 'Bugün çalıştıklarım: '
+                          '${{for (final s in today.reversed) exerciseById(s.exerciseId).name}.join(', ')}',
+                      stats: [
+                        ('Bugünkü antrenman', '${today.length} set'),
+                        ('Antrenman serisi', '${store.streak} gün'),
+                      ]),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text('Medyada paylaş'),
+                ),
               ]),
               top: 26,
-              bottom: 10),
+              bottom: 4),
           box(MFCard(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(children: [

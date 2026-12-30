@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mentality_fit/data/accounts.dart';
 import 'package:mentality_fit/data/rep_counter.dart';
 import 'package:mentality_fit/data/store.dart';
+import 'package:mentality_fit/data/topluluk.dart';
 import 'package:mentality_fit/kopru/spor_yemek.dart';
 import 'package:mentality_fit/main.dart';
 import 'package:mentality_fit/screens/exercise_screen.dart';
@@ -239,6 +240,8 @@ void main() {
     expect(s.todayMeals.single.name, r.name);
     expect(s.kcalToday, greaterThan(0));
     expect(s.proteinToday, greaterThan(0));
+    // Beğenilen tarif, fotoğrafı ve atıfıyla paylaşım ekranına gider.
+    expect(find.text('Beğendim, medyada paylaş', skipOffstage: false), findsOneWidget);
     // Yağ yakma hedefinde önerilen tarifler kalan kaloriye sığar.
     for (final x in tkui.goalRecipes(book, kitchen)) {
       expect(x.basis(book, 0, kitchen.edit(x), true)!, lessThan(s.targets!.calories));
@@ -253,7 +256,7 @@ void main() {
     await s.register('ali', 'gizli123');
     await s.saveBody(_body);
     await s.setListCountry('TR');
-    await s.addPost(text: ' Merhaba ', photo: Uint8List.fromList([1, 2, 3]), stats: [('Kilo', '80 kg')]);
+    await s.addPost(text: ' Merhaba ', photos: [Uint8List.fromList([1, 2, 3]), Uint8List.fromList([4])], stats: [('Kilo', '80 kg')]);
     await s.signOut();
     expect(s.posts, isEmpty);
     expect(s.listCountry, isNull);
@@ -264,14 +267,40 @@ void main() {
     final p = s.posts.single;
     expect(p.text, 'Merhaba');
     expect(p.stats.single, ('Kilo', '80 kg'));
-    final file = s.postPhoto(p)!;
-    expect(file.readAsBytesSync(), [1, 2, 3]);
-    await s.removePost(p);
-    expect(file.existsSync(), isFalse);
+    expect(await s.postBytes(p), [
+      [1, 2, 3],
+      [4]
+    ]);
+    await s.editPost(p, text: 'Yeni ', stats: const []);
+    final edited = s.posts.single;
+    expect((edited.text, edited.at), ('Yeni', p.at));
+    expect(edited.stats, isEmpty);
+    final files = s.postFiles(edited);
+    expect(files.every((f) => f.existsSync()), isTrue);
+    await s.removePost(edited);
+    expect(files.any((f) => f.existsSync()), isFalse);
     await s.setListCountry(null);
     s = await open();
     expect(s.posts, isEmpty);
     expect(s.listCountry, isNull);
+  });
+
+  test('Paylaşım: eski kayıttaki tek fotoğraf okunur, karşılaştırma ve gün kilosu', () async {
+    final old = Post.fromJson({'t': 5, 'x': 'a', 'f': 'medya_1.jpg', 's': <dynamic>[]});
+    expect(old.files, ['medya_1.jpg']);
+    expect(old.isComparison, isFalse);
+    final c = Post.fromJson(Post(at: DateTime(2026), files: ['a', 'b'], dates: ['x', 'y']).toJson());
+    expect(c.isComparison, isTrue);
+
+    final s = await open();
+    await s.continueAsGuest();
+    s.weights.addAll([
+      WeightEntry(90, DateTime(2026, 1, 10, 9)),
+      WeightEntry(85, DateTime(2026, 2, 10, 20)),
+    ]);
+    expect(s.weightOn(DateTime(2026, 1, 1)), 90);
+    expect(s.weightOn(DateTime(2026, 2, 9)), 90);
+    expect(s.weightOn(DateTime(2026, 2, 10, 8)), 85);
   });
 
   test('Su serisi: hedefin tutulduğu günler, bugün tamamlanmadıysa dünden sayılır', () async {
@@ -320,9 +349,21 @@ void main() {
     t.takeException(); // test yazı tipi üst karta geniş geliyor
     expect(s.body!.heightCm, 180);
 
+    // İlk açılan bölümün öğreticisi; ikinci girişte çıkmaz.
+    expect(find.text('Günün özeti'), findsOneWidget);
+    await t.tap(find.text('İleri'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('İleri'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Anladım'));
+    await t.pumpAndSettle();
+
     // Medya ve Liste: sıralama onaysız açılmaz, artı fotoğraf mı yazı mı diye sorar.
     await t.tap(find.text('Medya ve Liste'));
     await t.pumpAndSettle();
+    await t.tap(find.text('Geç'));
+    await t.pumpAndSettle();
+    expect(s.seenGuides, {'Antrenman', 'Medya ve Liste'});
     await t.tap(find.text('Sıralama'));
     await t.pumpAndSettle();
     expect(find.text('Listede görünmek istediğinden emin misin?'), findsOneWidget);
