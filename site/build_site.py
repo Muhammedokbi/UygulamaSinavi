@@ -132,7 +132,7 @@ def trio(label, shots):
         f"<figcaption>{c}</figcaption></figure>" for f, c in shots) + "\n    </div>" if shots else ""
 
 
-BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span>" * 5
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span><span>Sponsor <b>Antrenman</b></span>" * 4
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
