@@ -30,11 +30,13 @@ GALLERY = [
     ("antrenman-karanlik", "Karanlık tema"),
 ]
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
+TRAIN = ["Said", "Yiğit", "Devrim", "Eymen"]  # Antrenman, set ve hareketler
 FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
 GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 # Her kadronun yaptığı bölümden üç ekran
 TRIO = {
-    "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("antrenman", "Antrenman"), ("koc", "MF Koç"), ("medya", "Medya")]),
+    "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("sen", "Sen"), ("koc", "MF Koç"), ("medya", "Medya")]),
+    "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("antrenman", "Antrenman"), ("hareketler", "Hareketler"), ("hareket", "Hareket sayfası")]),
     "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
     "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-lobi", "Lobi"), ("oyun-savas", "Savaş"), ("oyun-zafer", "Maç sonu")]),
 }
@@ -82,6 +84,17 @@ def player(i, name):
         f'<path fill="{trim}" d="M4 74l34 18 5-9L9 64zM196 74l-34 18-5-9 34-19zM66 8c6 14 20 20 34 20s28-6 34-20l-8-3c-5 10-15 15-26 15S79 15 74 5z"/>'
         f'<text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">{first[0]}{last[0]}</text>'
         f'</svg><h3>{first}<br>{last}</h3></li>'
+    )
+
+
+def lifter(i, name):
+    body, trim = (("#D30000", "#000"), ("#000", "#D30000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 190" aria-hidden="true">'
+        f'<path fill="none" stroke="{trim}" stroke-width="17" stroke-linejoin="round" d="M64 88 56 32q-2-16 14-16h60q16 0 14 16l-8 56"/>'
+        f'<path fill="{body}" d="M100 58c40 0 66 28 66 64 0 27-14 48-32 62H66c-18-14-32-35-32-62 0-36 26-64 66-64z"/>'
+        f'<text x="98" y="143" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
     )
 
 
@@ -134,6 +147,7 @@ for key, value in {
         f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
     **{f"TRIO_{k}": trio(*v) for k, v in TRIO.items()},
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
+    "SQUAD_TRAIN": "\n".join(lifter(i, n) for i, n in enumerate(TRAIN)),
     "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
