@@ -262,7 +262,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     </div>
     <div class="duo">
       <div class="slash"></div>
-      <div class="phone a"><img src="{{IMG:antrenman}}" width="780" height="1688" alt="Krem temada antrenman ekranı: 13 günlük seri, günlük set hedefi, su, yemek ve kilo"></div>
+      <div class="phone a"><img src="{{IMG:antrenman}}" width="780" height="1688" alt="Krem temada antrenman ekranı: 13 günlük seri, hareket arama ve bugünün listesi"></div>
       <div class="phone z"><img src="{{IMG:sen-karanlik}}" width="780" height="1688" alt="Karanlık temada Sen ekranı: günün önerisi ve hareketleri"></div>
     </div>
   </div>
@@ -272,7 +272,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <section class="nums"><div class="in"><dl>
   <div><dt>hareket, kas grubuna göre aranır</dt><dd>820</dd></div>
   <div><dt>hareket evde, ekipmansız yapılır</dt><dd>164</dd></div>
-  <div><dt>ana ekran widget'ı: su, hafta, seri, yemek, kilo</dt><dd>5</dd></div>
+  <div><dt>ana ekran widget'ı: günün listesi, ejderha, su, seri ve diğerleri</dt><dd>10</dd></div>
   <div><dt>kayıt sunucuya gider, hepsi telefonda durur</dt><dd>0</dd></div>
 </dl></div></section>
 
@@ -280,6 +280,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div>
     <h2>Yarım tekrar sayılmaz</h2>
     <p>"Birlikte yapalım" açılınca kamera omuz, dirsek, kalça, diz ve ayakları izler. Hareket tam noktaya gelirse tekrar yazılır, gelmezse neyin eksik kaldığını söyler.</p>
+    <p>Kamera 820 hareketin hepsinde açılır, 413 harekette duruş da ayrıntılı denetlenir.</p>
     <p>Takip telefonun içinde ve internetsiz çalışır.</p>
     <div class="ctl" id="mv" role="group" aria-label="Hareket seç"></div>
     <div class="ctl how" id="how" role="group" aria-label="Tekrar türü">
@@ -310,11 +311,11 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <h2>Antrenman, su ve yemek aynı günde buluşur</h2>
   <div class="day">
     <article><div class="crop"><div class="phone"><img src="{{IMG:sen}}" width="780" height="1688" loading="lazy" alt="Bugün için önerim: kalori, protein, su, adım ve hareket listesi"></div></div>
-      <h3>Gün bir öneriyle başlar</h3><p>Boy, kilo, yaş ve hedefe göre günün hareketleri, kalorisi, proteini ve suyu çıkar. Dün çalışan bölge bugün dinlenir.</p></article>
+      <h3>Gün bir öneriyle başlar</h3><p>Boy, kilo, yaş ve hedefe göre günün hareketleri, kalorisi, proteini ve suyu çıkar. Haftalık liste, girilen setlere göre kendini günceller.</p></article>
     <article><div class="crop"><div class="phone"><img src="{{IMG:birlikte-mi}}" width="780" height="1688" loading="lazy" style="margin-top:-78%" alt="Birlikte mi, tek başına mı sorusu"></div></div>
       <h3>Birlikte mi, tek başına mı?</h3><p>Birlikte seçilince kamera açılır. Tek başına seçilince 3D karakter hareketi gösterir, ağırlık ve tekrar elle girilir.</p></article>
-    <article><div class="crop"><div class="phone"><img src="{{IMG:widgetlar}}" width="780" height="1688" loading="lazy" alt="Ana ekran widget'ları listesi ve su hatırlatıcısı"></div></div>
-      <h3>Gün ana ekranda sürer</h3><p>Su widget'ındaki düğme, uygulamayı açmadan bardak ekler. Seçilen saatte "Hadi antrenmana" bildirimi gelir, o gün set girildiyse gelmez.</p></article>
+    <article><div class="crop"><div class="phone"><img src="{{IMG:widgetlar}}" width="780" height="1688" loading="lazy" alt="Ana ekran widget'ları: günün listesi, günün özeti, ejderha, takvim ve su"></div></div>
+      <h3>Gün ana ekranda sürer</h3><p>Günün listesi, ejderha ve su ana ekranda durur. Su widget'ı uygulamayı açmadan bardak ekler. Seçilen saatte "Hadi antrenmana" bildirimi gelir, o gün set girildiyse gelmez.</p></article>
   </div>
 </div></section>
 
@@ -333,8 +334,9 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 </div></section>
 
 <section class="coach" id="koc"><div class="in g">
-  <div class="phone"><img src="{{IMG:koc}}" width="780" height="1688" loading="lazy" alt="MF Koç sohbeti: bugün ne yenebileceğini, kiloyu ve serileri kayıtlardan cevaplıyor"></div>
+  <div class="phone"><img src="{{IMG:koc}}" width="780" height="1688" loading="lazy" alt="MF Koç sohbeti: Dizim ağrıyor yazısına bugün yapılmayacak ve yapılacak hareketlerle cevap veriyor"></div>
   <div><h2>Koç, kayıtlara bakıp cevap verir</h2>
+    <p>Hareketi anlatmak yeter, koç onu bulur ve düğmesini verir. Bir yer ağrıyorsa bugün yapılmayacakları, yerine yapılacakları söyler ve haftalık listeyi buna göre değiştirir. Doktor yerine geçmez.</p>
     <p>MF Koç adı, boyu, kiloyu, hedefi, serileri, yenenleri ve son paylaşımları bilir. Sohbette söylenen en sevilen yemeği ya da alerjiyi de aklında tutar.</p>
     <p>Yapay zeka modeli telefonun içinde çalışır, yazılanlar dışarı çıkmaz. Model APK'ya dahil değildir, AI Koç bölümünden bir kez iner: yaklaşık 4,2 GB. Sonrasında internet gerekmez.</p>
     <p>Model en az 8 GB bellekli telefon ister. Model yokken koç, bu ekranda olduğu gibi kayıtlardan hazır cevap verir ve bunu altına yazar.</p>
@@ -369,8 +371,8 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
       <li><b>Enerji</b> su serisi ve yemek kayıtlarıyla artar</li>
       <li><b>Dayanıklılık</b> antrenman serisi ve haftalık antrenman günleriyle artar</li>
     </ul>
-    <p>Kazanılan altınla dükkandan 26 eşya alınır: taç, kılıç, zırh, gözlük, aura, renk ve iksirler. Gerçek para kullanılmaz. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:oyun-ejderha}}" width="780" height="1688" loading="lazy" alt="My Fit Arena: taçlı ve kılıçlı genç ejderha, seviye 7, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-dukkan}}" width="780" height="1688" loading="lazy" alt="Ejderha dükkanı: altınla alınan başlıklar"></div></div>
+    <p>Kazanılan altınla dükkandan 26 eşya alınır: taç, kılıç, zırh, gözlük, aura, renk ve iksirler. Gerçek para kullanılmaz. Rakip bazen zayıf, bazen çok güçlü gelir; güçlüyü yenmek daha çok altın getirir. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:oyun-ejderha}}" width="780" height="1688" loading="lazy" alt="My Fit Arena: dükkan düğmesi, genç ejderha, seviye 7, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-dukkan}}" width="780" height="1688" loading="lazy" alt="Ejderha dükkanı: altınla alınan başlıklar"></div></div>
 </div></section>
 
 <section class="shots" id="ekranlar">
@@ -428,7 +430,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Sürüm 1.4.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
+    <p class="note">Sürüm 1.5.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
