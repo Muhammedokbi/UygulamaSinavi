@@ -26,7 +26,7 @@ GALLERY = [
 ]
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
 FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
-GAME = ["Miraç", "Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
+GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
 
