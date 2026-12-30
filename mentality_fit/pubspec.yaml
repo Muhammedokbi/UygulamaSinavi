@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.14.0
@@ -45,6 +45,10 @@ dependencies:
   flutter_svg: ^2.2.0
   image_picker: ^1.2.4
   share_plus: ^13.3.1
+  # Oyun: kurallar oyun/arena_core paketinde.
+  arena_core:
+    path: oyun/arena_core
+  flame: ^1.22.0
   # Koç: Bilge modelini telefonun içinde çalıştırır.
   llamadart: ^0.38.0
 
@@ -82,6 +86,7 @@ flutter:
   assets:
     - assets/logo.png
     - assets/logo_acik.png
+    - assets/oyun/
     - assets/egzersiz/
     - assets/tarif_kutusu/data/
     - assets/tarif_kutusu/images/

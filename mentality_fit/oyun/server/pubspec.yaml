@@ -1,0 +1,15 @@
+name: arena_server
+description: Authoritative Dart WebSocket server for My Fit Arena battles and matchmaking.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  arena_core:
+    path: ../arena_core
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

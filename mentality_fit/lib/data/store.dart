@@ -268,7 +268,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -295,6 +295,9 @@ class AppStore extends ChangeNotifier {
 
   /// Kullanıcının koça kendisi hakkında söyledikleri; her satır ayrı bilgi.
   String coachNote = '';
+
+  /// Oyun bölümünün kazançları. Arena XP'si spor seviyesine eklenmez.
+  int arenaCoins = 0, arenaXp = 0, arenaWins = 0;
 
   /// Fotoğraf seçilirken Android uygulamayı kapattıysa geri alınan medya fotoğrafları.
   List<Uint8List> draftPhotos = [];
@@ -408,6 +411,11 @@ class AppStore extends ChangeNotifier {
     chat
       ..clear()
       ..addAll(list('sohbet', KocMesaji.fromJson));
+    final arena = signedIn ? _prefs.getString(_k('arena')) : null;
+    final a = arena == null ? const <String, dynamic>{} : jsonDecode(arena) as Map<String, dynamic>;
+    arenaCoins = a['c'] as int? ?? 0;
+    arenaXp = a['x'] as int? ?? 0;
+    arenaWins = a['w'] as int? ?? 0;
     coachNote = (signedIn ? _prefs.getString(_k('kocNotu')) : null) ?? '';
     draftPhotos = [];
     photo = null;
@@ -548,6 +556,18 @@ class AppStore extends ChangeNotifier {
   Future<void> _savePosts() async {
     await _prefs.put({_k('posts'): _encode(posts.map((e) => e.toJson()))});
     notifyListeners();
+  }
+
+  // ---------------- Oyun ----------------
+
+  Future<void> addArenaResult({required bool won, required int coins, required int xp}) async {
+    arenaCoins += coins;
+    arenaXp += xp;
+    if (won) arenaWins++;
+    notifyListeners();
+    await _prefs.put({
+      _k('arena'): jsonEncode({'c': arenaCoins, 'x': arenaXp, 'w': arenaWins})
+    });
   }
 
   // ---------------- Koç ----------------

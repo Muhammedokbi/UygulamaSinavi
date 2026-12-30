@@ -44,8 +44,12 @@ const guides = <String, List<GuideStep>>{
         'Sohbet ve kayıtların hiçbir yere gönderilmez. Koçun neleri bildiğine üstteki kişi simgesinden bak.'),
   ],
   'Oyun': [
-    (Icons.sports_esports_rounded, 'Set arası oyun',
-        'Dinlenirken oynanacak oyun buraya gelecek. Bu bölüm henüz hazırlanıyor.'),
+    (Icons.sports_esports_rounded, 'Ejderhanla savaş',
+        '"Savaş bul"a dokun, üç yetenekle rakibi yen. Rakibi bilgisayar oynar, internet gerekmez.'),
+    (Icons.fitness_center_rounded, 'Gücü spordan gelir',
+        'Setler kuvveti, su ve yemek kayıtları enerjiyi, antrenman serin dayanıklılığı artırır.'),
+    (Icons.emoji_events_rounded, 'Altın ve XP kazan',
+        'Her maçın sonunda ödül gelir. Sonucu Medya\'da paylaşabilirsin.'),
   ],
   'Antrenman': [
     (Icons.water_drop_rounded, 'Günün özeti',

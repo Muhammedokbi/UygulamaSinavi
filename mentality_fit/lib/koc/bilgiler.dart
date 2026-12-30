@@ -61,6 +61,8 @@ class KocBilgisi {
       ('Kilo değişimi', fark == 0 ? 'Değişim yok' : '${fark > 0 ? '+' : ''}${_kg(fark)} kg'),
       ('Antrenman serisi', '${store.streak} gün'),
       ('Su serisi', '${store.waterStreak} gün'),
+      if (store.arenaXp > 0)
+        ('Oyundaki arena', '${store.arenaWins} galibiyet, ${store.arenaCoins} altın'),
       if (paylasim.isNotEmpty) ('Son paylaşımları', paylasim.join(', ')),
       (
         'Bugünkü setleri',
