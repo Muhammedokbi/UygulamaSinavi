@@ -18,7 +18,7 @@ class Welcome extends StatefulWidget {
 class _WelcomeState extends State<Welcome> {
   AppStore get store => widget.store;
   late bool dark = store.dark, quick = store.quick, veg = store.vegetarian;
-  late int tint = sealNames.indexOf(store.seal).clamp(0, 3);
+  late final int tint = sealNames.indexOf(store.seal).clamp(0, 3);
   late Set<String> tastes = {...store.tastes};
   int stage = 0;
   bool busy = false;
@@ -54,7 +54,6 @@ class _WelcomeState extends State<Welcome> {
       store.shake = shake;
       store.favorites = hearts;
       store.dark = dark;
-      store.seal = sealNames[tint];
       store.quick = quick;
       store.vegetarian = veg;
       store.tastes = tastes;
@@ -82,12 +81,12 @@ class _WelcomeState extends State<Welcome> {
 
   @override
   Widget build(BuildContext c) {
-    final paper = dark ? const Color(0xff10141b) : const Color(0xfff0f2f6);
-    final card = dark ? const Color(0xff222a35) : const Color(0xfffbfcfe);
-    final fg = dark ? const Color(0xfff0f3f7) : const Color(0xff141d2b);
-    final detail = dark ? const Color(0xffb7c1d4) : const Color(0xff536074);
-    final colors = dark ? nightPalette : palette;
-    final accent = colors[tint];
+    final paper = dark ? const Color(0xff1a100a) : MFColors.cream;
+    final card = dark ? const Color(0xff2e1d12) : MFColors.paper;
+    final fg = dark ? MFColors.cream : MFColors.ink;
+    final detail = dark ? const Color(0xffd3b8a0) : MFColors.inkSoft;
+    final accent = accentFor(dark);
+    final fill = dark ? accent : MFColors.blaze;
     final short = MediaQuery.sizeOf(c).height < 760;
     final candidates = widget.book.recipes.where(
       (r) => (!quick || r.minutes < 30) && (!veg || r.vegetarian),
@@ -121,7 +120,7 @@ class _WelcomeState extends State<Welcome> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           duration: pace(c),
           decoration: BoxDecoration(
-            color: selected ? accent : card,
+            color: selected ? fill : card,
             borderRadius: rad(19),
           ),
           child: Row(
@@ -147,39 +146,6 @@ class _WelcomeState extends State<Welcome> {
     Widget sub(String text) => Padding(
       padding: const EdgeInsets.only(top: 22, bottom: 12),
       child: Text(text, style: body(16, fg, FontWeight.w700)),
-    );
-    Widget swatch(int i) => Expanded(
-      child: Semantics(
-        selected: i == tint,
-        child: Press(
-          AnimatedContainer(
-            height: 58,
-            duration: pace(c),
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              borderRadius: rad(24),
-              border: Border.all(
-                color: i == tint ? accent : Colors.transparent,
-                width: 2,
-              ),
-            ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors[i],
-                borderRadius: rad(17),
-              ),
-              child: i == tint
-                  ? Icon(CupertinoIcons.check_mark, color: paper)
-                  : null,
-            ),
-          ),
-          () {
-            HapticFeedback.selectionClick();
-            setState(() => tint = i);
-          },
-          label: sealLabels[i],
-        ),
-      ),
     );
     final dishes = widget.book.search(query.text, {}).toList();
     int rank(Recipe r) =>
@@ -453,7 +419,7 @@ class _WelcomeState extends State<Welcome> {
                                   ),
                                   gap(5),
                                   Text(
-                                    'Önce mutfağının ışığını ve rengini seç.',
+                                    'Önce mutfağının ışığını seç.',
                                     style: body(16, detail, FontWeight.w500),
                                   ),
                                   sub('Görünüm'),
@@ -476,12 +442,6 @@ class _WelcomeState extends State<Welcome> {
                                           icon: CupertinoIcons.moon,
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                  sub('Vurgu rengi  ·  ${sealLabels[tint]}'),
-                                  Row(
-                                    children: [
-                                      for (int i = 0; i < 4; i++) swatch(i),
                                     ],
                                   ),
                                 ]
@@ -607,7 +567,7 @@ class _WelcomeState extends State<Welcome> {
                         constraints: const BoxConstraints(minHeight: 58),
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: accent,
+                          color: fill,
                           borderRadius: rad(23),
                         ),
                         child: Text(
@@ -671,7 +631,7 @@ class _DishFan extends StatelessWidget {
                         width: i == 0 ? d : d * .73,
                         height: i == 0 ? d : d * .73,
                         decoration: BoxDecoration(
-                          color: const Color(0xfff8fafc),
+                          color: const Color(0xffffffff),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(

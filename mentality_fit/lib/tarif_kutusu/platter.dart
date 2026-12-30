@@ -189,11 +189,11 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                                           shape: BoxShape.circle,
                                           color: snow,
                                           border: Border.all(
-                                            color: const Color(0xffd7dfeb),
+                                            color: const Color(0xfff1dec4),
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Color(0x412f4058),
+                                              color: Color(0x4124140a),
                                               blurRadius: 19,
                                               offset: Offset(
                                                 -delta * 8,
@@ -297,7 +297,7 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                     CupertinoIcons.arrow_up_right,
                     'Tarifi görüntüle',
                     () => widget.show(r, 'daily-${r.id}'),
-                    bg: tone(c),
+                    bg: blaze,
                     fg: snow,
                   ),
                 ],
@@ -313,8 +313,8 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                       margin: const EdgeInsets.symmetric(horizontal: 3),
                       decoration: BoxDecoration(
                         color: i == current % 7
-                            ? tone(c)
-                            : const Color(0xffb7c1d0),
+                            ? blaze
+                            : const Color(0xffe3c6a6),
                         borderRadius: rad(6),
                       ),
                     ),

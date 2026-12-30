@@ -307,7 +307,7 @@ class _HomeState extends State<Home> {
                       child: Icon(
                         CupertinoIcons.heart_fill,
                         size: 16,
-                        color: slate,
+                        color: blaze,
                       ),
                     ),
                   ),
@@ -999,6 +999,6 @@ Widget bar(BuildContext c, double v, [Color? color]) =>
         borderRadius: rad(6),
         minHeight: 6,
         backgroundColor: line,
-        color: color ?? tone(c),
+        color: color ?? blaze,
       ),
     );

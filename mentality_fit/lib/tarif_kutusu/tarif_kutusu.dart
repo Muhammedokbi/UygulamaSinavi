@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../theme.dart' show MFColors;
 import 'baglanti.dart';
 import 'models.dart';
 import 'store.dart';
@@ -34,30 +35,33 @@ part 'kitchen.dart';
 part 'island.dart';
 part 'motion.dart';
 
-// The app has a single window and one shared palette across all routes.
+// Renkler MENTALITY FIT ile aynıdır (lib/theme.dart): turuncu, krem, beyaz.
+// Koyu görünüm aynı paletin sıcak kahve halidir.
 bool _night = false;
-Color get mist => _night ? const Color(0xff10141b) : const Color(0xfff0f2f6);
-Color get snow => _night ? const Color(0xff202731) : const Color(0xfffafbfe);
-Color get ink => _night ? const Color(0xffeef1f6) : const Color(0xff181e29);
-Color get muted => _night ? const Color(0xffb3becd) : const Color(0xff596373);
-Color get line => _night ? const Color(0xff39404d) : const Color(0xffdce1e9);
-const slate = Color(0xff405979);
+Color get mist => _night ? const Color(0xff1a100a) : MFColors.cream;
+Color get snow => _night ? const Color(0xff2e1d12) : MFColors.paper;
+Color get ink => _night ? MFColors.cream : MFColors.ink;
+Color get muted => _night ? const Color(0xffd3b8a0) : MFColors.inkSoft;
+Color get line => _night ? const Color(0xff4a3324) : MFColors.line;
+
+/// Dolgulu düğme ve çubukların turuncusu.
+Color get blaze => _night ? MFColors.apricot : MFColors.blaze;
+Color accentFor(bool dark) => dark ? MFColors.apricot : MFColors.ember;
+Color accent(AppStore s) => accentFor(s.dark);
 const sealNames = ['Pot', 'Compass', 'Tomato', 'Apron'];
-const sealLabels = ['Lavanta', 'Ladin', 'Sumak', 'Arduvaz'];
+// Rozetlerin turuncu ailesinden tonları.
 const palette = [
-  Color(0xff695778),
-  Color(0xff396461),
-  Color(0xff804f61),
-  slate,
+  MFColors.ember,
+  MFColors.blaze,
+  Color(0xff8a4a1f),
+  Color(0xffd9822b),
 ];
 const nightPalette = [
-  Color(0xffccbada),
-  Color(0xffa4cac6),
-  Color(0xffd6b3bc),
-  Color(0xffabc0dd),
+  MFColors.apricot,
+  Color(0xffff9a66),
+  Color(0xffe0b48a),
+  Color(0xffffd9a8),
 ];
-Color accent(AppStore s) =>
-    (s.dark ? nightPalette : palette)[sealNames.indexOf(s.seal).clamp(0, 3)];
 const badgeTitles = [
   'İlk Tarif',
   'Tarif Kaşifi',

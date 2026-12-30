@@ -116,8 +116,7 @@ class Profile extends StatefulWidget {
 class _ProfileState extends State<Profile> {
   int section = 0;
   AppStore get s => widget.s;
-  Widget identity(String name, String seal) {
-    final col = palette[sealNames.indexOf(seal).clamp(0, 3)];
+  Widget identity(String name) {
     return AnimatedContainer(
       duration: pace(context),
       padding: const EdgeInsets.all(23),
@@ -126,7 +125,7 @@ class _ProfileState extends State<Profile> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [col, Color.lerp(col, const Color(0xff141a24), .6)!],
+          colors: const [MFColors.ember, MFColors.ink],
         ),
         boxShadow: shadow,
       ),
@@ -161,37 +160,20 @@ class _ProfileState extends State<Profile> {
   }
 
   void edit() {
-    var name = s.name, seal = s.seal;
+    var name = s.name;
     sheet(
       context,
       StatefulBuilder(
         builder: (c, set) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            identity(name.trim().isEmpty ? 'Aşçı' : name.trim(), seal),
+            identity(name.trim().isEmpty ? 'Aşçı' : name.trim()),
             gap(20),
             TextFormField(
               initialValue: name,
               maxLength: 32,
               decoration: const InputDecoration(labelText: 'Görünen ad'),
               onChanged: (v) => set(() => name = v),
-            ),
-            gap(8),
-            Text('Vurgu rengi', style: body(17)),
-            gap(14),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (int i = 0; i < 4; i++)
-                  choice(
-                    c,
-                    sealLabels[i],
-                    sealNames[i] == seal,
-                    () => set(() => seal = sealNames[i]),
-                    leading: sealArt(sealNames[i], 23),
-                  ),
-              ],
             ),
             gap(24),
             action(
@@ -201,7 +183,6 @@ class _ProfileState extends State<Profile> {
                   ? null
                   : () {
                       s.name = name.trim();
-                      s.seal = seal;
                       s.save();
                       Navigator.pop(c);
                     },
@@ -340,7 +321,7 @@ class _ProfileState extends State<Profile> {
           .where((r) => (section == 2 ? s.favorites : s.tried).contains(r.id))
           .toList();
       return page('Profilim', [
-        identity(s.name, s.seal),
+        identity(s.name),
         if (Household._of(c) != null) ...[
           gap(12),
           action(

@@ -9,7 +9,7 @@ import 'profile_tab.dart';
 import 'workout_tab.dart';
 
 /// Alt menü, soldan sağa: Medya ve Liste (girilmez), Kamera, Yemek, Sen,
-/// AI Program, Antrenman.
+/// AI ve Oyun, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
   @override
@@ -29,7 +29,7 @@ const _tabs = [
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
-  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Program', locked: true),
+  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI ve Oyun', locked: true),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
 ];
 
