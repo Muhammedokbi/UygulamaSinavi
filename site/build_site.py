@@ -11,8 +11,6 @@ import segno
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APK_LINK = "https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentality_fit.apk"
-# mentality_fit.apk yeni (krem ve karanlık temalı) sürümle değişince False yap.
-ESKI_APK = True
 
 GALLERY = [
     ("antrenman", "Antrenman"),
@@ -20,10 +18,14 @@ GALLERY = [
     ("hareket", "Hareket sayfası"),
     ("sen", "Sen"),
     ("birlikte-mi", "Birlikte mi, tek başına mı?"),
+    ("yemek", "Yemek"),
+    ("tarifler", "Tarifler"),
+    ("mutfagim", "Mutfağım"),
     ("widgetlar", "Ana ekran widget'ları"),
     ("antrenman-karanlik", "Karanlık tema"),
 ]
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
+FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi, Alperen'in tayfası
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
 
@@ -71,12 +73,24 @@ def player(i, name):
     )
 
 
+def cook(i, name):
+    body, trim = (("#000", "#D30000"), ("#D30000", "#000"))[i % 2]
+    return (
+        '    <li><svg viewBox="0 0 200 190" aria-hidden="true">'
+        f'<path fill="none" stroke="{trim}" stroke-width="8" d="M74 44V28a26 22 0 0 1 52 0v16M50 92 22 104M150 92l28 12"/>'
+        f'<path fill="{body}" d="M70 40h60c0 26 8 42 26 50v84c0 6-4 10-10 10H54c-6 0-10-4-10-10V90c18-8 26-24 26-50z"/>'
+        f'<path fill="none" stroke="{trim}" stroke-width="5" d="M66 146h68v24H66z"/>'
+        f'<text x="100" y="128" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="800" font-size="62">{name[0]}</text>'
+        f'</svg><h3>{name}</h3></li>'
+    )
+
+
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Alperen'in tayfası</span>" + "".join(
+    f"<span>{n}</span>" for n in FOOD)
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
 size = f"{os.path.getsize(os.path.join(HERE, 'mentality_fit.apk')) / 1024 / 1024:.0f} MB"
-note = ('<p class="note">İndirilen dosya şimdilik önceki sürüm. Buradaki yeni görünüm sonraki sürümle gelecek.</p>'
-        if ESKI_APK else "")
 
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 for key, value in {
@@ -88,7 +102,8 @@ for key, value in {
         f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
         f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
-    "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size, "OLD_NOTE": note,
+    "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "BAR": BAR * 2,
+    "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
     html = html.replace("{{" + key + "}}", value)
 html = re.sub(r"\{\{IMG:([\w-]+)\}\}", lambda m: "data:image/webp;base64," + b64("ekran", m[1] + ".webp"), html)

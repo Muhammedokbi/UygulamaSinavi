@@ -86,6 +86,14 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .day article:nth-child(3) .crop{background:var(--ink)}
 .day p{margin-top:10px}
 
+/* Yemek */
+.food{background:var(--red);color:#fff;overflow:hidden;padding-bottom:0}
+.food .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.food p{margin-top:20px}
+.food .t{padding-bottom:clamp(40px,8vw,110px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-height:620px}
+.pair .phone{align-self:start}.pair .phone:last-child{margin-top:70px}
+
 /* Tema */
 .theme{background:var(--sand)}
 .theme .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) ;gap:clamp(32px,7vw,120px);align-items:center;width:min(980px,100% - 40px);margin-inline:auto}
@@ -117,6 +125,20 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .team li{text-align:center}
 .team svg{width:100%;max-width:230px;margin:0 auto 18px}
 
+.team .sub{font-size:clamp(27px,3vw,38px);margin-top:clamp(44px,5vw,72px)}
+.team .sub+p{margin-top:8px}
+.team .sub~ul{margin-top:28px}
+.bar{position:relative;background:var(--ink);color:#fff;margin-top:clamp(28px,4vw,44px);overflow:hidden}
+.run{display:flex;width:max-content;animation:run 28s linear infinite}
+.run p{display:flex;flex:none;max-width:none;font:italic 800 clamp(24px,2.6vw,34px)/1 var(--d);padding-block:20px;white-space:nowrap}
+.run span{padding-right:26px}.run span::after{content:"/";color:var(--red);padding-left:26px}
+.run b{font-weight:800;background:var(--red);padding:4px 14px;margin-left:10px}
+.bar.off .run{animation-play-state:paused}
+.bar button{position:absolute;right:0;top:0;bottom:0;width:60px;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.bar button:focus-visible{outline-offset:-6px}
+.team .bar button svg{width:24px;margin:0}.bar .pl,.bar.off .pa{display:none}.bar.off .pl{display:inline}
+@keyframes run{to{transform:translateX(-50%)}}
+
 /* İndir */
 .get{background:var(--ink);color:#fff}
 .get .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,96px);align-items:center}
@@ -131,7 +153,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 @media(max-width:860px){
   body{font-size:17px}
   nav{display:none}
-  .hero .g,.cam .g,.get .g,.theme .g{grid-template-columns:minmax(0,1fr)}
+  .hero .g,.cam .g,.get .g,.theme .g,.food .g{grid-template-columns:minmax(0,1fr)}
   .hero .t{padding-block:14px 0}
   .hero .g{gap:30px}
   .duo{min-height:0;height:min(112vw,560px)}
@@ -140,12 +162,13 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day{grid-template-columns:minmax(0,1fr);max-width:440px}
   .day .crop{aspect-ratio:1/.95}
+  .food .t{padding-bottom:0}.pair{gap:14px;max-height:92vw}.pair .phone:last-child{margin-top:40px}
   .next ul,.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
   .cmp{width:min(300px,100%);margin-inline:auto}
   .get .qr{margin-inline:auto}
 }
 @media(max-width:480px){.btn{width:100%}.next ul{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.run{animation:none}.bar button{display:none}}
 </style>
 </head>
 <body>
@@ -153,14 +176,14 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
       <h1><span>MENTALITY FIT</span> tekrarını sayar, serini tutar</h1>
       <p>Evde ya da salonda, 820 hareket. Telefonu karşıya koy, kamera doğru ve yanlış tekrarları ayırsın.</p>
       <a class="btn" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android, {{APK_SIZE}}</small></span></a>
-      {{OLD_NOTE}}
+      
     </div>
     <div class="duo">
       <div class="slash"></div>
@@ -208,6 +231,11 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   </div>
 </div></section>
 
+<section class="food" id="yemek"><div class="in g">
+  <div class="t"><h2>Yemek de hedefe sayılır</h2><p>48 tarif, adım adım pişirme ve evdeki malzemeye göre arama. Spor hedefine uygun tarifler önerilir.</p><p>"Yedim, güne ekle" düğmesi porsiyonun kalorisini ve proteinini günün hedefine yazar.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, domatesli bulgur pilavı"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
+</div></section>
+
 <section class="theme"><div class="g">
   <div><h2>Gündüz krem, gece siyah</h2><p>Uygulama krem zeminle açılır. Sen bölümündeki ay simgesi bütün ekranları siyaha çevirir.</p><p>Çizgiyi kaydırınca aynı ekranın iki hali görünür.</p></div>
   <div class="cmp" id="cmp"><div class="phone"><div class="st">
@@ -235,24 +263,36 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   </ul>
 </div></section>
 
-<section class="team" id="kadro"><div class="in">
-  <h2>Kadro</h2>
-  <ul>
+<section class="team" id="kadro">
+  <div class="in"><h2>Kadro</h2></div>
+  <div class="bar" id="bar">
+    <div class="run"><p>{{BAR}}</p><p aria-hidden="true">{{BAR}}</p></div>
+    <button type="button" id="barp" aria-label="Kayan yazıyı durdur"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button>
+  </div>
+  <div class="in">
+    <h3 class="sub">Uygulama kadrosu</h3>
+    <ul>
 {{SQUAD}}
-  </ul>
-</div></section>
+    </ul>
+    <h3 class="sub">Yemek sekmesi kadrosu</h3>
+    <p>Alperen'in tayfası. Sponsor: Tarif Kutusu.</p>
+    <ul>
+{{SQUAD_FOOD}}
+    </ul>
+  </div>
+</section>
 
 <section class="get" id="indir"><div class="in g">
   <div>
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    {{OLD_NOTE}}
+    <p class="note">Eski sürüm yüklüyse yenisi üstüne kurulmaz. Önce eskisini kaldırmak gerekir, içindeki kayıtlar da silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
 </main>
-<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span></div></footer>
+<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Pilav fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
 
 <script>
 {
@@ -296,6 +336,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     full=b.dataset.h==='1';for(const x of $('how').querySelectorAll('[data-h]'))x.setAttribute('aria-pressed',x===b);restart(!run)};
   $('play').removeAttribute('aria-pressed');
   if(run)requestAnimationFrame(loop);else{$('play').textContent='Oynat';restart(true)}
+  $('barp').onclick=e=>{const off=$('bar').classList.toggle('off');e.currentTarget.setAttribute('aria-label',off?'Kayan yazıyı oynat':'Kayan yazıyı durdur')};
   $('cmpr').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
 }
 </script>
