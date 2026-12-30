@@ -285,7 +285,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <div class="ctl how" id="how" role="group" aria-label="Tekrar türü">
       <button type="button" data-h="1" aria-pressed="true">Tam tekrar</button><button type="button" data-h="0" aria-pressed="false">Yarım tekrar</button><button type="button" id="play" aria-pressed="false">Durdur</button>
     </div>
-    <p class="tiny">Çizim, uygulamadaki figürün hareketleriyle yapılan bir canlandırmadır.</p>
+    <p class="tiny">Çizim, kameranın izlediği eklemleri gösteren bir canlandırmadır.</p>
   </div>
   <div class="stage">
     <svg class="fig" id="fig" viewBox="0 0 100 100" role="img" aria-label="Hareket yapan figür ve izlenen eklemler"></svg>
@@ -300,9 +300,9 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <article><div class="crop"><div class="phone"><img src="{{IMG:sen}}" width="780" height="1688" loading="lazy" alt="Bugün için önerim: kalori, protein, su, adım ve hareket listesi"></div></div>
       <h3>Gün bir öneriyle başlar</h3><p>Boy, kilo, yaş ve hedefe göre günün hareketleri, kalorisi, proteini ve suyu çıkar. Dün çalışan bölge bugün dinlenir.</p></article>
     <article><div class="crop"><div class="phone"><img src="{{IMG:birlikte-mi}}" width="780" height="1688" loading="lazy" style="margin-top:-78%" alt="Birlikte mi, tek başına mı sorusu"></div></div>
-      <h3>Birlikte mi, tek başına mı?</h3><p>Birlikte seçilince kamera açılır. Tek başına seçilince figür hareketi gösterir, ağırlık ve tekrar elle girilir.</p></article>
+      <h3>Birlikte mi, tek başına mı?</h3><p>Birlikte seçilince kamera açılır. Tek başına seçilince 3D karakter hareketi gösterir, ağırlık ve tekrar elle girilir.</p></article>
     <article><div class="crop"><div class="phone"><img src="{{IMG:widgetlar}}" width="780" height="1688" loading="lazy" alt="Ana ekran widget'ları listesi ve su hatırlatıcısı"></div></div>
-      <h3>Gün ana ekranda sürer</h3><p>Su widget'ındaki düğme, uygulamayı açmadan bardak ekler. Hatırlatıcı günlük su hedefi dolunca susar.</p></article>
+      <h3>Gün ana ekranda sürer</h3><p>Su widget'ındaki düğme, uygulamayı açmadan bardak ekler. Seçilen saatte "Hadi antrenmana" bildirimi gelir, o gün set girildiyse gelmez.</p></article>
   </div>
 </div></section>
 
@@ -351,14 +351,14 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 
 <section class="play" id="oyun"><div class="in g">
   <div><h2>Setler ejderhayı güçlendirir</h2>
-    <p>My Fit Arena, üç yetenekle oynanan ve en çok 90 saniye süren bir ejderha savaşı. Ejderhanın gücü spor kayıtlarından gelir:</p>
+    <p>My Fit Arena, üç yetenekle oynanan ve en çok 90 saniye süren bir ejderha savaşı. Ejderha spor yaptıkça kalıcı güçlenir; seviye 5, 10 ve 20'de büyür. Gücü kayıtlardan gelir:</p>
     <ul class="feat">
       <li><b>Kuvvet</b> yapılan setlerle artar</li>
       <li><b>Enerji</b> su serisi ve yemek kayıtlarıyla artar</li>
       <li><b>Dayanıklılık</b> antrenman serisi ve haftalık antrenman günleriyle artar</li>
     </ul>
-    <p>Maç bitince altın ve XP gelir, sonuç Medya'da paylaşılabilir. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:oyun-lobi}}" width="780" height="1688" loading="lazy" alt="My Fit Arena lobisi: mavi ejderha, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-savas}}" width="780" height="1688" loading="lazy" alt="Arenada iki ejderhanın savaşı ve üç yetenek düğmesi"></div></div>
+    <p>Kazanılan altınla dükkandan 26 eşya alınır: taç, kılıç, zırh, gözlük, aura, renk ve iksirler. Gerçek para kullanılmaz. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:oyun-ejderha}}" width="780" height="1688" loading="lazy" alt="My Fit Arena: taçlı ve kılıçlı genç ejderha, seviye 7, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-dukkan}}" width="780" height="1688" loading="lazy" alt="Ejderha dükkanı: altınla alınan başlıklar"></div></div>
 </div></section>
 
 <section class="shots" id="ekranlar">
@@ -395,7 +395,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 {{SQUAD_TRAIN}}
     </ul>
 {{TRIO_SQUAD_TRAIN}}
-    <p class="tiny" style="margin-top:24px">Ekranlar kadronun Hareket Rehberi projesinden. Bu karakter uygulamaya sonraki sürümde geliyor.</p>
+    <p class="tiny" style="margin-top:24px">820 hareketin hepsini bu 3D karakter yapar. Parmakla döner, çalışan kasları renklenir, hareketlerin çoğunda sık yapılan hataları da gösterir. Karakter, <a href="https://github.com/soups-sudo/hareket-rehberi">Hareket Rehberi</a> projesinden.</p>
     <h3 class="sub">Yemek sekmesi kadrosu</h3>
     <p>Sponsor: Tarif Kutusu</p>
     <ul>
@@ -416,7 +416,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <h2>Telefona kur</h2>
     <ol><li>APK'yı indir ya da karekodu telefonun kamerasıyla tara.</li><li>İnen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver.</li><li>Uygulamayı aç. Hesap açmadan da kullanılır.</li></ol>
     <a class="btn r" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android 7 ve üzeri, {{APK_SIZE}}</small></span></a>
-    <p class="note">Sürüm 1.2.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
+    <p class="note">Sürüm 1.3.0. Yüklü uygulamanın üstüne kurulur, kayıtlar kalır. Android eski bir sürümde kurmayı reddederse önce onu kaldırmak gerekir, o zaman içindeki kayıtlar silinir.</p>
   </div>
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>

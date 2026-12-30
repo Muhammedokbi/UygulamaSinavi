@@ -15,13 +15,17 @@ APK_LINK = "https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentali
 GALLERY = [
     ("antrenman", "Antrenman"),
     ("hareketler", "Ev ve salon hareketleri"),
+    ("hareket", "3D hareket sayfası"),
+    ("bildirim", "Antrenman bildirimi"),
     ("sen", "Sen"),
     ("birlikte-mi", "Birlikte mi, tek başına mı?"),
     ("yemek", "Yemek"),
     ("tarifler", "Tarifler"),
     ("mutfagim", "Mutfağım"),
     ("koc", "MF Koç"),
-    ("oyun-lobi", "My Fit Arena"),
+    ("oyun-ejderha", "My Fit Arena"),
+    ("oyun-dukkan", "Ejderha dükkanı"),
+    ("oyun-zafer", "Maç sonu"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
     ("ogretici", "Bölüm öğreticisi"),
@@ -35,9 +39,9 @@ GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 # Her kadronun yaptığı bölümden üç ekran
 TRIO = {
     "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("sen", "Sen"), ("koc", "MF Koç"), ("medya", "Medya")]),
-    "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("rehber-squat", "Barla squat"), ("rehber-curl", "Biceps curl"), ("rehber-barfiks", "Barfiks")]),
+    "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("hareket", "3D hareket"), ("hareket-hatalar", "Sık yapılan hatalar"), ("hareket-listesi", "Hareket listesi")]),
     "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
-    "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-lobi", "Lobi"), ("oyun-savas", "Savaş"), ("oyun-zafer", "Maç sonu")]),
+    "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-ejderha", "Büyüyen ejderha"), ("oyun-dukkan", "Dükkan"), ("oyun-savas", "Savaş")]),
 }
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
