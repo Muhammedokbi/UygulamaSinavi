@@ -7,6 +7,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Antrenman hatırlatıcısı seçilen dakikada çalsın diye. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.ar" android:required="false"/>
     <application
@@ -96,6 +100,61 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/mf_meal_info" />
+        </receiver>
+        <receiver
+            android:name=".PlanWidget"
+            android:exported="false"
+            android:label="MENTALITY FIT: Bugünün listesi">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mf_plan_info" />
+        </receiver>
+        <receiver
+            android:name=".PetWidget"
+            android:exported="false"
+            android:label="MENTALITY FIT: Ejderha">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mf_pet_info" />
+        </receiver>
+        <receiver
+            android:name=".CalendarWidget"
+            android:exported="false"
+            android:label="MENTALITY FIT: Takvim">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mf_calendar_info" />
+        </receiver>
+        <receiver
+            android:name=".DayWidget"
+            android:exported="false"
+            android:label="MENTALITY FIT: Günün özeti">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mf_day_info" />
+        </receiver>
+        <receiver
+            android:name=".ProteinWidget"
+            android:exported="false"
+            android:label="MENTALITY FIT: Protein">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mf_protein_info" />
         </receiver>
         <receiver
             android:name=".WaterReceiver"

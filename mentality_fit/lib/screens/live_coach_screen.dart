@@ -7,8 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import '../data/pose_engine.dart';
 import '../data/rep_counter.dart';
 import '../data/store.dart';
+import '../hareket/bilgi.dart';
 import '../theme.dart';
 import '../widgets/exercise_animation.dart';
+import 'hareket_ara.dart';
 
 const _bones = [
   [J.lShoulder, J.rShoulder],
@@ -41,14 +43,11 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
   int _failed = 0; // üst üste işlenemeyen kare
   String? _error;
 
-  late String _exerciseId =
-      _specOf(widget.initialExerciseId) != null ? widget.initialExerciseId : 'airsquat';
-  late RepCounter _counter = RepCounter(_specOf(_exerciseId)!);
-
-  static TrackSpec? _specOf(String id) => trackSpecFor(id, exerciseById(id).pattern);
+  late String _exerciseId = widget.initialExerciseId;
+  late Sayac _counter = kameraTakibi(exerciseById(_exerciseId)).yap();
 
   /// Üstteki hızlı seçim: açılan hareket ve temel hareketler.
-  late final _choices = {
+  late var _choices = {
     _exerciseId,
     'airsquat', 'pushup', 'lunge', 'jack', 'crunch', 'bridge', 'curl', 'ohp', 'squat', 'deadlift',
   }.toList();
@@ -142,10 +141,16 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
     }
   }
 
+  Future<void> _ara() async {
+    final e = await hareketAra(context);
+    if (e != null && mounted) _select(e.id);
+  }
+
   void _select(String id) {
     setState(() {
+      if (!_choices.contains(id)) _choices = [id, ..._choices];
       _exerciseId = id;
-      _counter = RepCounter(_specOf(id)!);
+      _counter = kameraTakibi(exerciseById(id)).yap();
       _state = null;
       _savedReps = 0;
     });
@@ -154,11 +159,13 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
   Future<void> _saveSet() async {
     final reps = _counter.good - _savedReps;
     if (reps <= 0) return;
-    await StoreScope.of(context).addSet(WorkoutSet(_exerciseId, 0, reps, DateTime.now()));
+    await StoreScope.of(context).addSet(WorkoutSet(_exerciseId, 0, reps, DateTime.now(),
+        sure: _counter.sureli));
     _savedReps = _counter.good;
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$reps doğru tekrar set olarak kaydedildi, +10 XP')));
+        SnackBar(
+            content: Text('$reps ${_counter.sureli ? 'saniye' : 'doğru tekrar'} set olarak kaydedildi, +10 XP')));
     setState(() {});
   }
 
@@ -204,9 +211,9 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                     style: TextStyle(
                         color: MFDark.text, fontSize: 18, fontWeight: FontWeight.w900)),
                 const Spacer(),
-                _Count(value: s?.good ?? 0, label: 'doğru', color: const Color(0xFF2E7D32)),
+                _Count(value: s?.good ?? 0, label: _counter.sureli ? 'saniye' : 'doğru', color: const Color(0xFF2E7D32)),
                 const SizedBox(width: 8),
-                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFDark.accent),
+                _Count(value: s?.partial ?? 0, label: _counter.sureli ? 'ara' : 'yanlış', color: MFDark.accent),
               ]),
               const SizedBox(height: 6),
               SizedBox(
@@ -215,6 +222,17 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        avatar: const Icon(Icons.search_rounded, color: MFDark.text, size: 20),
+                        label: const Text('Hareket ara'),
+                        onPressed: _ara,
+                        backgroundColor: MFDark.tile,
+                        side: BorderSide.none,
+                        labelStyle: const TextStyle(color: MFDark.text, fontWeight: FontWeight.w800),
+                      ),
+                    ),
                     for (final id in _choices)
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
@@ -263,7 +281,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                     Text(ex.name, style: MFText.heading.copyWith(color: MFDark.text)),
                     const SizedBox(height: 2),
                     Text(
-                      _error ?? s?.cue ?? _specOf(_exerciseId)!.setup,
+                      _error ?? s?.cue ?? _counter.setup,
                       style: TextStyle(
                         fontSize: 14,
                         height: 1.35,
@@ -295,8 +313,10 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                     disabledForegroundColor: MFDark.textSoft),
                 onPressed: (s?.good ?? 0) > _savedReps ? _saveSet : null,
                 child: Text((s?.good ?? 0) > _savedReps
-                    ? '${(s?.good ?? 0) - _savedReps} tekrarı set olarak kaydet'
-                    : 'Doğru tekrarlar burada birikir'),
+                    ? '${(s?.good ?? 0) - _savedReps} ${_counter.sureli ? 'saniyeyi' : 'tekrarı'} set olarak kaydet'
+                    : _counter.sureli
+                        ? 'Doğru süre burada birikir'
+                        : 'Doğru tekrarlar burada birikir'),
               ),
             ]),
           ),

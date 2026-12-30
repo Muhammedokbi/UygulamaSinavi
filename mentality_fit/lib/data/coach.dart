@@ -5,6 +5,8 @@
 
 import 'dart:math' as math;
 
+import '../koc/haftalik.dart';
+
 class BodyProfile {
   final String name;
   final int heightCm;
@@ -125,64 +127,17 @@ class CoachPlan {
 }
 
 abstract class AiCoach {
-  /// [recentMuscles]: dün çalışılan bölgeler (dinlendirmek için).
-  Future<CoachPlan> todayPlan(BodyProfile p, {required Set<String> recentMuscles, DateTime? today});
+  /// [gun]: haftalık listenin bugünü (bkz. koc/haftalik.dart).
+  Future<CoachPlan> todayPlan(BodyProfile p, PlanGunu gun);
 }
 
 class RuleBasedCoach implements AiCoach {
   @override
-  Future<CoachPlan> todayPlan(BodyProfile p,
-      {required Set<String> recentMuscles, DateTime? today}) async {
-    final day = (today ?? DateTime.now()).weekday;
+  Future<CoachPlan> todayPlan(BodyProfile p, PlanGunu gun) async {
     final bmi = p.bmi;
 
     final fatLoss = p.wantsFatLoss, gain = p.wantsGain;
     final targets = DailyTargets.of(p);
-
-    // Bugünün odağı: dün çalışılmayan bölge, haftanın gününe göre dönüşümlü
-    const focuses = ['Bacak', 'Göğüs', 'Sırt', 'Tüm vücut'];
-    var focus = focuses[day % focuses.length];
-    if (recentMuscles.contains(focus)) focus = focuses[(day + 1) % focuses.length];
-
-    final beginnerLoad = bmi >= 30 || p.age >= 55;
-    final reps = beginnerLoad ? '2 set × 10' : (p.goal == 'Güç' ? '5 set × 5' : '3 set × 12');
-    final timed = beginnerLoad ? '3 × 20 sn' : '3 × 40 sn';
-
-    final List<PlanItem> workout;
-    if (p.trainsAtHome) {
-      workout = switch (focus) {
-        'Bacak' => [
-            PlanItem('airsquat', reps),
-            PlanItem('lunge', beginnerLoad ? '2 set × 8 (her bacak)' : '3 set × 10 (her bacak)'),
-            PlanItem('bridge', reps),
-            PlanItem('plank', timed),
-          ],
-        'Göğüs' => [
-            PlanItem('pushup', beginnerLoad ? '3 set × 6 (dizler yerde)' : reps),
-            PlanItem('climber', timed),
-            PlanItem('crunch', reps),
-          ],
-        'Sırt' => [
-            PlanItem('bridge', reps),
-            PlanItem('plank', timed),
-            PlanItem('crunch', reps),
-            PlanItem('jack', timed),
-          ],
-        _ => [
-            PlanItem('jack', timed),
-            PlanItem('airsquat', reps),
-            PlanItem('pushup', beginnerLoad ? '2 set × 6 (dizler yerde)' : reps),
-            PlanItem('climber', timed),
-          ],
-      };
-    } else {
-      workout = switch (focus) {
-        'Bacak' => [PlanItem('squat', reps), PlanItem('deadlift', beginnerLoad ? '2 set × 8' : '3 set × 8'), PlanItem('lunge', reps)],
-        'Göğüs' => [PlanItem('bench', reps), PlanItem('ohp', reps), PlanItem('pushup', reps)],
-        'Sırt' => [PlanItem('row', reps), PlanItem('pullup', beginnerLoad ? '3 set × 3 (bantlı)' : '3 set × 8'), PlanItem('curl', reps)],
-        _ => [PlanItem('squat', reps), PlanItem('bench', reps), PlanItem('row', reps), PlanItem('plank', timed)],
-      };
-    }
 
     final first = p.name.split(' ').first;
     final reason = switch (p.bmiLabel) {
@@ -197,18 +152,21 @@ class RuleBasedCoach implements AiCoach {
     };
 
     final tips = <String>[
-      if (recentMuscles.isNotEmpty)
-        'Dün ${recentMuscles.join(', ').toLowerCase()} çalıştın; bugün o bölgeyi dinlendiriyoruz.',
-      'Antrenmandan önce 5 dakika ısın, sonra 5 dakika esne.',
+      if (gun.odak == null)
+        'Bugün kasların dinleniyor. Hafif bir yürüyüş ya da esneme yeter.'
+      else
+        'Antrenmandan önce 5 dakika ısın, sonra 5 dakika esne.',
       if (fatLoss) 'Akşam yemeğinde tabağının yarısını sebzeyle doldur.',
       if (gain) 'Her öğünde bir avuç protein kaynağı (yumurta, tavuk, yoğurt) olsun.',
       if (p.age >= 50) 'Hareketleri yavaş ve kontrollü yap, ağrı olursa dur.',
     ];
 
     return CoachPlan(
-      headline: '$first, bugün ${focus.toLowerCase()} günü',
+      headline: gun.odak == null
+          ? '$first, bugün dinlenme günü'
+          : '$first, bugün ${gun.odak!.toLowerCase()} günü',
       reason: reason,
-      workout: workout,
+      workout: [for (final h in gun.hareketler) PlanItem(h.hareket.id, h.recete)],
       calories: targets.calories,
       proteinGrams: targets.proteinGrams,
       waterLiters: targets.waterLiters,

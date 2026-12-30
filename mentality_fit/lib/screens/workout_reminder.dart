@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
@@ -24,4 +25,17 @@ Future<void> askWorkoutReminder(BuildContext context) async {
       content: Text(ok
           ? 'Her gün ${saat(minute)} gibi hatırlatırım.'
           : 'Bildirim izni kapalı. Telefon ayarlarından MENTALITY FIT için aç.')));
+}
+
+/// Bildirimi hemen gönderir ki nasıl geldiği görülsün.
+Future<void> tryWorkoutReminder(BuildContext context) async {
+  final messenger = ScaffoldMessenger.of(context);
+  var ok = false;
+  try {
+    ok = await const MethodChannel('mentality_fit/widget').invokeMethod<bool>('workoutTest') ?? false;
+  } catch (_) {}
+  if (!ok) {
+    messenger.showSnackBar(const SnackBar(
+        content: Text('Bildirim izni kapalı. Telefon ayarlarından MENTALITY FIT için aç.')));
+  }
 }

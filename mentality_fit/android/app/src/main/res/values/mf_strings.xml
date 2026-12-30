@@ -5,4 +5,9 @@
     <string name="mf_week_description">Bu hafta antrenman yapılan gün sayısı</string>
     <string name="mf_weight_description">Son kilo ve başlangıçtan beri değişim</string>
     <string name="mf_meal_description">Günün kalorisi ve proteini</string>
+    <string name="mf_plan_description">Koçun bugün için hazırladığı set listesi</string>
+    <string name="mf_pet_description">Ejderhan, üstündeki eşyalarla</string>
+    <string name="mf_calendar_description">Son beş haftada antrenman yapılan günler</string>
+    <string name="mf_day_description">Günün set, su ve kalori halkaları</string>
+    <string name="mf_protein_description">Günün proteini ve kalan miktar</string>
 </resources>

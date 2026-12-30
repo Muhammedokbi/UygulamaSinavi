@@ -13,15 +13,18 @@ class PetLook {
   Esya? _of(EsyaTuru t) => takilan.where((e) => e.tur == t).firstOrNull;
 
   /// Alttan üste: çizilecek resim ve renk süzgeci.
-  List<(String, ColorFilter?)> get katmanlar {
-    (String, ColorFilter?)? katman(EsyaTuru t) {
+  List<(String, ColorFilter?)> get katmanlar => [for (final (ad, ton) in ham) (ad, _ton(ton))];
+
+  /// Alttan üste: resmin adı ve ton kayması (derece).
+  List<(String, double)> get ham {
+    (String, double)? katman(EsyaTuru t) {
       final e = _of(t);
-      return e?.gorsel == null ? null : (e!.gorsel!, _ton(e.ton));
+      return e?.gorsel == null ? null : (e!.gorsel!, e.ton);
     }
 
     return [
       ?katman(EsyaTuru.aura),
-      ('ice_base', _ton(_of(EsyaTuru.renk)?.ton ?? 0)),
+      ('ice_base', _of(EsyaTuru.renk)?.ton ?? 0),
       ?katman(EsyaTuru.zirh),
       ?katman(EsyaTuru.boyun),
       ?katman(EsyaTuru.gozluk),

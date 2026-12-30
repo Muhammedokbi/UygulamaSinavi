@@ -6,8 +6,12 @@ import '../data/sohbet.dart';
 import '../data/store.dart';
 import '../koc/bilgiler.dart';
 import '../koc/motor.dart';
+import '../koc/oneri.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/exercise_animation.dart';
+import 'haftalik_screen.dart';
+import 'mode_sheet.dart';
 
 /// AI Koç: telefonun içinde çalışan Bilge ile sohbet. Model inene kadar
 /// (ya da telefon çalıştıramıyorsa) kayıtlardan hazır cevap verir.
@@ -33,6 +37,8 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
     'En sevdiğim yemek ne?',
     'Bugün ne yesem hedefime uyar?',
     'Bugün ne çalışayım?',
+    'Dizim ağrıyor, bugün ne yapayım?',
+    'Yere yatıp kalçamı kaldırdığım hareket hangisi?',
     'Kilom ve serilerim nasıl gidiyor?',
   ];
 
@@ -75,16 +81,26 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
     setState(() => _akan.value = '');
     if (_scroll.hasClients) _scroll.jumpTo(0);
     final sahip = store.ownerId;
-    final bilge = _motor.durum == ModelDurumu.hazir;
+    var bilge = _motor.durum == ModelDurumu.hazir;
     var cevap = '';
+    var hareketler = const <String>[];
     try {
       if (aklindaTut(soru) && !store.coachNote.split('\n').contains(soru)) {
         await store.setCoachNote('${store.coachNote}\n$soru');
       }
       await store.addChat(KocMesaji(soru, benden: true));
+      final oneri = oneriBul(soru, store);
+      hareketler = oneri?.hareketler ?? const [];
+      if (oneri != null && (oneri.agri.isNotEmpty || oneri.gecen.isNotEmpty)) {
+        await store.agriYaz(var_: oneri.agri, gecen: oneri.gecen);
+      }
       final bilgi = await KocBilgisi.topla(store);
-      if (bilge) {
-        await for (final t in _motor.sor(bilgi.yonerge, store.chat)) {
+      if (oneri != null && (oneri.kesin || !bilge)) {
+        bilge = false;
+        cevap = oneri.metin;
+      } else if (bilge) {
+        final aday = [for (final id in hareketler) exerciseById(id).name];
+        await for (final t in _motor.sor(bilgi.yonergeIle(aday), store.chat)) {
           cevap = t;
           if (!mounted) return;
           _akan.value = t;
@@ -101,7 +117,7 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
     }
     // Cevap yazılırken hesap değiştiyse başkasının sohbetine girmesin.
     if (cevap.isNotEmpty && store.ownerId == sahip) {
-      await store.addChat(KocMesaji(cevap, benden: false, bilge: bilge));
+      await store.addChat(KocMesaji(cevap, benden: false, bilge: bilge, hareketler: hareketler));
     }
     if (mounted) setState(() => _akan.value = null);
   }
@@ -153,6 +169,10 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
           child: Row(children: [
             Expanded(child: Text('MF Koç', style: MFText.title)),
             IconButton(
+                tooltip: 'Haftalık liste',
+                onPressed: () => haftalikListeyiAc(context),
+                icon: const Icon(Icons.event_note_rounded)),
+            IconButton(
                 tooltip: 'Koç neleri biliyor?',
                 onPressed: () => _bilgiler(store),
                 icon: const Icon(Icons.account_circle_rounded)),
@@ -191,6 +211,7 @@ class _CoachTabState extends State<CoachTab> with WidgetsBindingObserver {
               for (final m in mesajlar)
                 _Balon(m.metin,
                     benden: m.benden,
+                    hareketler: m.hareketler,
                     alt: m.benden
                         ? (notlar.contains(m.metin) ? 'Koç bunu aklında tutuyor' : null)
                         : m.bilge
@@ -273,7 +294,8 @@ class _Balon extends StatelessWidget {
   final String metin;
   final bool benden;
   final String? alt;
-  const _Balon(this.metin, {required this.benden, this.alt});
+  final List<String> hareketler;
+  const _Balon(this.metin, {required this.benden, this.alt, this.hareketler = const []});
 
   @override
   Widget build(BuildContext context) => Align(
@@ -293,6 +315,7 @@ class _Balon extends StatelessWidget {
                       style: MFText.body.copyWith(
                           fontSize: 16, color: benden ? MFColors.onAccent : MFColors.text)),
                 ),
+                for (final (i, id) in hareketler.indexed) _HareketDugmesi(exerciseById(id), ilk: i == 0),
                 if (alt != null)
                   Padding(
                       padding: const EdgeInsets.only(left: 6, top: 4),
@@ -300,6 +323,53 @@ class _Balon extends StatelessWidget {
               ]),
         ),
       );
+}
+
+/// Koçun önerdiği hareketi açan düğme; ilki öne çıkar.
+class _HareketDugmesi extends StatelessWidget {
+  final Exercise hareket;
+  final bool ilk;
+  const _HareketDugmesi(this.hareket, {required this.ilk});
+
+  @override
+  Widget build(BuildContext context) {
+    final renk = ilk ? MFColors.onAccent : MFColors.text;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Material(
+        color: ilk ? MFColors.accent : MFColors.surface,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => openExercise(context, hareket),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(children: [
+              Container(
+                width: 52,
+                height: 52,
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                    color: MFColors.tile, borderRadius: BorderRadius.circular(14)),
+                child: ExerciseAnimation(exerciseId: hareket.id, playing: false),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (ilk)
+                    Text('Bence bunu yap',
+                        style: TextStyle(color: renk, fontSize: 13, fontWeight: FontWeight.w700)),
+                  Text(hareket.name,
+                      style: TextStyle(color: renk, fontSize: 16, fontWeight: FontWeight.w900)),
+                ]),
+              ),
+              Icon(Icons.chevron_right_rounded, color: renk),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Modelin indirilmesi, ilerlemesi ya da neden çalışmadığı.

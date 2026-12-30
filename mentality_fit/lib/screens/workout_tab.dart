@@ -7,6 +7,8 @@ import '../widgets/common.dart';
 import 'compose_screen.dart';
 import '../widgets/exercise_animation.dart';
 import 'auth_screen.dart';
+import 'haftalik_screen.dart';
+import 'hareket_ara.dart';
 import 'live_coach_screen.dart';
 import 'mode_sheet.dart';
 import 'today_card.dart';
@@ -55,7 +57,31 @@ class _WorkoutTabState extends State<WorkoutTab> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverToBoxAdapter(child: _Hero(store: store)),
+        box(
+            Material(
+              color: MFColors.surface,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () async {
+                  final e = await hareketAra(context);
+                  if (e != null && context.mounted) await openExercise(context, e);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(children: [
+                    Icon(Icons.search_rounded, color: MFColors.text),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: Text('${exerciseCatalog.length} hareket içinde ara ya da anlat',
+                            style: MFText.body.copyWith(color: MFColors.textSoft))),
+                  ]),
+                ),
+              ),
+            ),
+            top: 18),
         box(_Week(store: store), top: 22),
+        if (store.bugununPlani != null) box(BugununListesi(store: store), top: 22),
         box(TodayCard(onOpenMeals: widget.onOpenMeals), top: 22),
         box(const _TogetherCard(), top: 14),
         if (today.isNotEmpty) ...[
@@ -452,7 +478,7 @@ class SetTile extends StatelessWidget {
     final e = exerciseById(set.exerciseId);
     final t =
         '${set.at.hour.toString().padLeft(2, '0')}:${set.at.minute.toString().padLeft(2, '0')}';
-    final what = e.timed
+    final what = e.timed || set.sure
         ? '${set.reps} sn'
         : e.bodyweight && set.weight == 0
             ? '${set.reps} tekrar'

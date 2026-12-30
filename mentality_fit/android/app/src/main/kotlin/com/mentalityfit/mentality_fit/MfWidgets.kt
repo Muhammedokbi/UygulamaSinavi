@@ -39,6 +39,7 @@ object WidgetData {
         val k = PENDING + dayKey()
         p.edit().putInt(k, p.getInt(k, 0) + 1).apply()
         refresh(c, WaterWidget::class.java)
+        refresh(c, DayWidget::class.java)
     }
 
     /** Biriken bardakları gün başına verir ve sıfırlar. */
@@ -62,16 +63,20 @@ object WidgetData {
         e.putBoolean("dark", d["dark"] as Boolean)
         e.putBoolean("signedIn", d["signedIn"] as Boolean)
         e.putLong("weekStart", (d["weekStart"] as Number).toLong())
+        listOf("days", "plan", "pet", "petNote", "petStats").forEach { e.putString(it, d[it] as? String) }
         e.putFloat("kg", (d["kg"] as Number).toFloat())
         e.putFloat("kgChange", (d["kgChange"] as Number).toFloat())
         e.apply()
         // Seri widget'ı ortak "savedDay" değerini de yazar.
         StreakWidgetProvider.save(c, d)
-        listOf(WaterWidget::class.java, WeekWidget::class.java, WeightWidget::class.java, MealWidget::class.java)
-            .forEach { refresh(c, it) }
+        listOf(
+            WaterWidget::class.java, WeekWidget::class.java, WeightWidget::class.java, MealWidget::class.java,
+            ProteinWidget::class.java, PlanWidget::class.java, PetWidget::class.java,
+            CalendarWidget::class.java, DayWidget::class.java
+        ).forEach { refresh(c, it) }
     }
 
-    fun <T : SmallWidget> refresh(c: Context, type: Class<T>) {
+    fun <T : MfWidget> refresh(c: Context, type: Class<T>) {
         val m = AppWidgetManager.getInstance(c)
         val ids = m.getAppWidgetIds(ComponentName(c, type))
         if (ids.isEmpty()) return
@@ -103,8 +108,18 @@ object WidgetData {
     )
 }
 
+/** Bütün widget'ların ortak kısmı: görünüm çizilir, hepsine uygulanır. */
+abstract class MfWidget : AppWidgetProvider() {
+    abstract fun build(c: Context): RemoteViews
+
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        val views = build(context)
+        ids.forEach { manager.updateAppWidget(it, views) }
+    }
+}
+
 /** Küçük widget'ların ortak görünümü: başlık, büyük değer, alt satır, çubuk. */
-abstract class SmallWidget : AppWidgetProvider() {
+abstract class SmallWidget : MfWidget() {
     class Content(
         val title: String,
         val value: String,
@@ -116,7 +131,7 @@ abstract class SmallWidget : AppWidgetProvider() {
 
     abstract fun content(p: SharedPreferences): Content
 
-    fun build(c: Context): RemoteViews {
+    override fun build(c: Context): RemoteViews {
         val x = content(WidgetData.prefs(c))
         val v = RemoteViews(c.packageName, R.layout.mf_small)
         WidgetData.paint(
@@ -132,11 +147,6 @@ abstract class SmallWidget : AppWidgetProvider() {
         if (x.addWater) v.setOnClickPendingIntent(R.id.mf_small_add, WidgetData.drinkIntent(c))
         v.setOnClickPendingIntent(R.id.mf_small_root, WidgetData.openApp(c))
         return v
-    }
-
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val views = build(context)
-        ids.forEach { manager.updateAppWidget(it, views) }
     }
 }
 
@@ -191,6 +201,22 @@ class MealWidget : SmallWidget() {
             "Yemek", "$kcal kcal",
             if (goal > 0) "Hedef $goal kcal, protein $protein / $pg g" else "Protein $protein g",
             kcal, goal
+        )
+    }
+}
+
+class ProteinWidget : SmallWidget() {
+    override fun content(p: SharedPreferences): Content {
+        val n = if (WidgetData.isToday(p)) p.getInt("protein", 0) else 0
+        val goal = p.getInt("proteinGoal", 0)
+        return Content(
+            "Protein", if (goal > 0) "$n / $goal g" else "$n g",
+            when {
+                goal == 0 -> "Boy ve kilo girilince hedef çıkar"
+                n >= goal -> "Hedef tamam!"
+                else -> "${goal - n} g kaldı"
+            },
+            n, goal
         )
     }
 }

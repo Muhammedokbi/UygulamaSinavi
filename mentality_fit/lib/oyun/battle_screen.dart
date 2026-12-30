@@ -9,6 +9,7 @@ import '../screens/compose_screen.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'battle_game.dart';
+import 'dukkan_screen.dart';
 import 'local_arena.dart';
 import 'pet_view.dart';
 
@@ -146,7 +147,7 @@ class _BattleScreenState extends State<BattleScreen> with WidgetsBindingObserver
                   left: 0,
                   right: 0,
                   child: SafeArea(
-                    child: _Hud(snapshot: snapshot, playerId: widget.playerId),
+                    child: _Hud(snapshot: snapshot, playerId: widget.playerId, rakip: widget.connection.rakip),
                   ),
                 ),
                 Positioned(
@@ -169,6 +170,7 @@ class _BattleScreenState extends State<BattleScreen> with WidgetsBindingObserver
                   won: _winnerId == widget.playerId,
                   draw: _winnerId == null,
                   rewards: _rewards!,
+                  rakip: widget.connection.rakip,
                   onShare: () => shareToMedia(
                     context,
                     tag: 'oyun',
@@ -191,7 +193,9 @@ class _BattleScreenState extends State<BattleScreen> with WidgetsBindingObserver
 }
 
 class _Hud extends StatelessWidget {
-  const _Hud({required this.snapshot, required this.playerId});
+  const _Hud({required this.snapshot, required this.playerId, required this.rakip});
+
+  final RakipTuru rakip;
 
   final BattleSnapshot snapshot;
   final String playerId;
@@ -216,7 +220,7 @@ class _Hud extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: _FighterBars(label: 'Rakip', fighter: foe, color: const Color(0xFFFF5C7A)),
+            child: _FighterBars(label: rakip.ad, fighter: foe, color: const Color(0xFFFF5C7A)),
           ),
         ],
       ),
@@ -359,12 +363,14 @@ class _ResultOverlay extends StatelessWidget {
     required this.won,
     required this.draw,
     required this.rewards,
+    required this.rakip,
     required this.onShare,
   });
 
   final bool won;
   final bool draw;
   final MatchRewards rewards;
+  final RakipTuru rakip;
   final VoidCallback onShare;
 
   @override
@@ -381,10 +387,29 @@ class _ResultOverlay extends StatelessWidget {
             Text(title, style: MFText.title),
             const SizedBox(height: 12),
             Text('+${rewards.coins} altın   +${rewards.xp} XP', style: MFText.body),
+            const SizedBox(height: 8),
+            Text(
+              won
+                  ? rakip.altin > 1
+                      ? '${rakip.ad} yenildi, altının ${'${rakip.altin}'.replaceAll('.', ',')} katını aldın.'
+                      : '${rakip.ad} yenildi.'
+                  : draw
+                      ? '${rakip.ad} ile başa baş.'
+                      : '${rakip.ad} kazandı. Spor yaptıkça ejderhan güçlenir.',
+              textAlign: TextAlign.center,
+              style: MFText.muted,
+            ),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Lobiye dön'),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context)
+                  .pushReplacement(MaterialPageRoute<void>(builder: (_) => const DukkanScreen())),
+              icon: const Icon(Icons.storefront_rounded),
+              label: const Text('Dükkana git'),
             ),
             const SizedBox(height: 4),
             TextButton.icon(

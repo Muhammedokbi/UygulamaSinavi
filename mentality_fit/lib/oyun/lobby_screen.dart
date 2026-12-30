@@ -139,31 +139,28 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       '${store.arenaWins} galibiyet, ${store.arenaCoins} altın, ${store.arenaXp} XP',
                       style: MFText.muted,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
+                    _DukkanKarti(altin: store.arenaCoins, onTap: _openShop),
+                    const SizedBox(height: 14),
                     _PetArt(look: PetLook(store.takilan), boy: evreOf(pet.level).boy),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
+                    FilledButton(
+                      onPressed: () => _toggleSearch(pet, esyasiz),
+                      child: Text(_searching ? 'Aramayı iptal et' : 'Savaş bul'),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                        _searching
+                            ? _status
+                            : 'Rakip bazen zayıf, bazen çok güçlü gelir. Güçlüyü yenmek daha çok altın getirir.',
+                        textAlign: TextAlign.center,
+                        style: MFText.muted),
+                    const SizedBox(height: 14),
                     _PetCard(pet: pet, gelisme: _gelisme, ilerleme: store.levelProgress),
                     const SizedBox(height: 10),
                     Text(
                       'Her set, yemek, su hedefi ve antrenman günü ejderhanı kalıcı olarak geliştirir.',
                       style: MFText.muted,
-                    ),
-                  ],
-                ),
-                Column(
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(_status, textAlign: TextAlign.center, style: MFText.body),
-                    const SizedBox(height: 10),
-                    FilledButton(
-                      onPressed: () => _toggleSearch(pet, esyasiz),
-                      child: Text(_searching ? 'Aramayı iptal et' : 'Savaş bul'),
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: _openShop,
-                      icon: const Icon(Icons.storefront_rounded),
-                      label: Text('Dükkan, ${store.arenaCoins} altının var'),
                     ),
                   ],
                 ),
@@ -174,6 +171,44 @@ class _LobbyScreenState extends State<LobbyScreen> {
       ),
     );
   }
+}
+
+/// Dükkanın girişi: oyun ekranının en üstünde, ilk bakışta görünür.
+class _DukkanKarti extends StatelessWidget {
+  const _DukkanKarti({required this.altin, required this.onTap});
+
+  final int altin;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: MFColors.accent,
+    borderRadius: BorderRadius.circular(22),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+        child: Row(
+          children: [
+            const Icon(Icons.storefront_rounded, color: MFColors.onAccent, size: 32),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Dükkan', style: MFText.heading.copyWith(color: MFColors.onAccent)),
+                  Text('$altin altının var, ${esyalar.length} eşya seni bekliyor',
+                      style: MFText.muted.copyWith(color: MFColors.onAccent)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded, color: MFColors.onAccent),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Oyuncunun ejderhası, oyunun kendi arenasının önünde.

@@ -94,7 +94,7 @@ void main() {
     expect((sonrakiEvre(9)!.seviye, sonrakiEvre(20)), (10, null));
   });
 
-  int kazanilan(PetStats pet, {PetStats? taban}) {
+  int kazanilan(PetStats pet, {PetStats? taban, RakipTuru tur = RakipTuru.denk}) {
     var won = 0;
     for (var seed = 0; seed < 300; seed++) {
       final r = math.Random(seed);
@@ -103,7 +103,7 @@ void main() {
           firstId: LocalArena.playerId,
           firstPet: pet,
           secondId: LocalArena.rivalId,
-          secondPet: rivalFor(taban ?? pet, r));
+          secondPet: rivalFor(taban ?? pet, r, tur));
       var me = 1.5, rival = 1.5;
       while (!b.isOver) {
         b.tick(0.1);
@@ -139,6 +139,25 @@ void main() {
     }
   });
 
+  test('Rakip bazen zayıf, bazen çok güçlü; en güçlüsü bile yenilebilir', () {
+    final r = math.Random(3), say = <RakipTuru, int>{};
+    for (var i = 0; i < 2000; i++) {
+      final t = RakipTuru.sec(r);
+      say[t] = (say[t] ?? 0) + 1;
+    }
+    expect(say.length, RakipTuru.values.length);
+    expect(say[RakipTuru.zayif], greaterThan(say[RakipTuru.cokGuclu]!));
+    const pet = PetStats(strength: 20, energy: 20, endurance: 20, level: 3);
+    final sonuc = [for (final t in RakipTuru.values) kazanilan(pet, tur: t)];
+    // ignore: avoid_print
+    print('${RakipTuru.values.map((t) => t.name).toList()}: $sonuc / 300');
+    for (var i = 1; i < sonuc.length; i++) {
+      expect(sonuc[i], lessThan(sonuc[i - 1]));
+    }
+    expect(sonuc.first, greaterThan(240));
+    expect(sonuc.last, inInclusiveRange(15, 150));
+  });
+
   testWidgets('Lobiden maça, sonuca ve ödüle', (t) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
@@ -163,7 +182,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 1600));
     await t.pump(const Duration(milliseconds: 500));
     await t.pump(const Duration(milliseconds: 500));
-    expect(find.text('Rakip'), findsOneWidget);
+    expect(find.textContaining(' rakip'), findsOneWidget);
 
     // Geri tuşu sorar, "Devam et" maçı sürdürür.
     await t.binding.handlePopRoute();
@@ -188,8 +207,8 @@ void main() {
     unawaited(s.addArenaResult(won: true, coins: 200, xp: 0));
     final para = s.arenaCoins;
     await t.pump();
-    await t.ensureVisible(find.textContaining('Dükkan,'));
-    await t.tap(find.textContaining('Dükkan,'));
+    await t.ensureVisible(find.text('Dükkan'));
+    await t.tap(find.text('Dükkan'));
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(DukkanScreen), findsOneWidget);

@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/coach.dart';
+import '../koc/haftalik.dart' show PlanGunu;
+import 'haftalik_screen.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -187,13 +189,13 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
 /// Koçun "Bugün bunları yap" önerisi.
 class CoachPlanView extends StatelessWidget {
   final BodyProfile body;
-  final Set<String> recentMuscles;
-  const CoachPlanView({super.key, required this.body, required this.recentMuscles});
+  final PlanGunu gun;
+  const CoachPlanView({super.key, required this.body, required this.gun});
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<CoachPlan>(
-      future: aiCoach.todayPlan(body, recentMuscles: recentMuscles),
+      future: aiCoach.todayPlan(body, gun),
       builder: (context, snap) {
         final plan = snap.data;
         if (plan == null) {
@@ -232,6 +234,7 @@ class CoachPlanView extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 14),
+          if (plan.workout.isNotEmpty) ...[
           Text('Bugün bunları yap', style: MFText.heading),
           const SizedBox(height: 10),
           MFCard(
@@ -242,6 +245,13 @@ class CoachPlanView extends StatelessWidget {
                 _PlanRow(item: plan.workout[i]),
               ],
             ]),
+          ),
+          const SizedBox(height: 10),
+          ],
+          OutlinedButton.icon(
+            onPressed: () => haftalikListeyiAc(context),
+            icon: const Icon(Icons.event_note_rounded),
+            label: const Text('Haftalık listemi aç'),
           ),
           if (plan.tips.isNotEmpty) ...[
             const SizedBox(height: 12),

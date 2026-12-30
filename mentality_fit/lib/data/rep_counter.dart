@@ -18,6 +18,10 @@ enum J {
   rKnee,
   lAnkle,
   rAnkle,
+  lIndex,
+  rIndex,
+  lFoot,
+  rFoot,
 }
 
 /// Bir vücut noktası. [x], [y] görüntüdeki yeridir. [world] aynı noktanın metre
@@ -102,6 +106,9 @@ class TrackSpec {
   final Set<J> formJoints;
   /// Sağ ve sol kolun birlikte çalışması beklenir.
   final bool symmetricArms;
+
+  /// Tekrarın başladığı ve bittiği ilerleme.
+  final (double, double) esik;
   const TrackSpec({
     required this.exerciseId,
     required this.required,
@@ -115,6 +122,7 @@ class TrackSpec {
     this.symmetricArms = false,
     this.range,
     this.perSide = false,
+    this.esik = (.25, .12),
   });
 
   /// Tek kolla, tek bacakla ya da sırayla yapılan çeşitler.
@@ -450,11 +458,26 @@ final trackSpecs = <String, TrackSpec>{
   ),
 };
 
-class RepCounter {
+/// Kameranın bir hareketi izleyişi: tekrar sayan [RepCounter] ya da süre tutan sayaç.
+abstract class Sayac {
+  int get good;
+  int get partial;
+  String get setup;
+
+  /// [good] tekrar değil saniyedir.
+  bool get sureli => false;
+  RepState update(Map<J, Lm> m, {DateTime? at});
+}
+
+class RepCounter extends Sayac {
   final TrackSpec spec;
   RepCounter(this.spec);
 
+  @override
+  String get setup => spec.setup;
+  @override
   int good = 0;
+  @override
   int partial = 0;
   bool _inRep = false;
   bool _reached = false;
@@ -470,8 +493,8 @@ class RepCounter {
   String _lastCue = '';
   CueTone _lastTone = CueTone.info;
 
-  static const _startAt = .25; // bu ilerlemeyi geçince tekrar başladı sayılır
-  static const _restAt = .12; // bunun altına dönünce tekrar bitti sayılır
+  double get _startAt => spec.esik.$1; // bu ilerlemeyi geçince tekrar başladı sayılır
+  double get _restAt => spec.esik.$2; // bunun altına dönünce tekrar bitti sayılır
 
   void reset() {
     good = partial = 0;
@@ -563,6 +586,7 @@ class RepCounter {
   }
 
   /// [at] verilirse tekrarın hızı da denetlenir.
+  @override
   RepState update(Map<J, Lm> m, {DateTime? at}) {
     final visible = _visible(m);
     if (!visible) {
@@ -571,7 +595,7 @@ class RepCounter {
     }
     final p = _progress(m, at);
 
-    if (!_inRep && p <= _startAt) _start = m;
+    if (!_inRep && p <= (_startAt > .25 ? .1 : .25)) _start = m;
     if (!_inRep && p > _startAt) {
       if (_start.isEmpty) _start = m;
       _badFrames = 0;

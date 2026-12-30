@@ -26,7 +26,18 @@ class WidgetGallery extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final t = s.targets;
+    final bugun = s.bugununPlani;
     final items = [
+      ('plan', Icons.checklist_rounded, 'Bugünün listesi',
+          bugun == null ? 'Liste hazırlanmadı' : bugun.odak ?? 'Dinlenme günü',
+          'Koçun bugün için hazırladığı setler. Yapılanlar işaretlenir.'),
+      ('day', Icons.donut_large_rounded, 'Günün özeti',
+          '${s.todaySets.length} set, ${s.waterToday} bardak, ${s.kcalToday} kcal',
+          'Set, su ve kalori üç halkada dolar.'),
+      ('pet', Icons.pets_rounded, 'Ejderhan', 'Seviye ${s.level}',
+          'Ejderha, üstündeki eşyalarla ana ekranda durur.'),
+      ('calendar', Icons.grid_view_rounded, 'Antrenman takvimi', 'Son beş hafta',
+          'Antrenman yapılan günler kırmızı olur.'),
       ('water', Icons.water_drop_rounded, 'Su', '${s.waterToday} / ${s.waterGoal} bardak',
           'Üstündeki düğmeyle uygulamayı açmadan su ekler.'),
       ('week', Icons.calendar_month_rounded, 'Bu hafta', '${s.weekWorkouts} antrenman',
@@ -36,6 +47,9 @@ class WidgetGallery extends StatelessWidget {
       ('meal', Icons.restaurant_rounded, 'Yemek',
           t == null ? '${s.kcalToday} kcal' : '${s.kcalToday} / ${t.calories} kcal',
           'Günün kalorisi ve proteini.'),
+      ('protein', Icons.egg_alt_rounded, 'Protein',
+          t == null ? '${s.proteinToday} g' : '${s.proteinToday} / ${t.proteinGrams} g',
+          'Günün proteini ve hedefe kalan.'),
       ('weight', Icons.monitor_weight_rounded, 'Kilo',
           s.body == null ? 'Kilo girilmedi' : '${fmtKg(s.body!.weightKg)} kg',
           'Son kilo ve başlangıçtan beri değişim.'),
