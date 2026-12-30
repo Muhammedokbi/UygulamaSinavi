@@ -99,7 +99,7 @@ def gamer(i, name):
     )
 
 
-BAR = "<span>Sponsor <b>Tarif Kutusu</b></span>" * 10
+BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span>" * 5
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
