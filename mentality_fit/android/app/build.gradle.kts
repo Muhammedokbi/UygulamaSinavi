@@ -34,6 +34,13 @@ android {
         noCompress += "task"
     }
 
+    // Yerel kütüphaneler sıkıştırılır; APK, GitHub'ın 100 MB dosya sınırının altında kalır.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
