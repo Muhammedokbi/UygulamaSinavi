@@ -29,12 +29,12 @@ class TodayCard extends StatelessWidget {
               IconButton(
                   tooltip: 'Bir bardak geri al',
                   onPressed: () => store.addWater(-1),
-                  icon: const Icon(Icons.remove_rounded, color: MFColors.inkSoft)),
+                  icon: const Icon(Icons.remove_rounded, color: MFColors.textSoft)),
             IconButton.filled(
                 tooltip: 'Bir bardak su ekle',
-                style: IconButton.styleFrom(backgroundColor: MFColors.blaze),
+                style: IconButton.styleFrom(backgroundColor: MFColors.accent),
                 onPressed: () => store.addWater(1),
-                icon: const Icon(Icons.add_rounded, color: MFColors.paper)),
+                icon: const Icon(Icons.add_rounded, color: MFColors.text)),
           ]),
         ),
         const Divider(height: 1, indent: 64, color: MFColors.line),
@@ -48,7 +48,7 @@ class TodayCard extends StatelessWidget {
           onTap: store.todayMeals.isEmpty ? onOpenMeals : () => _meals(context),
           trailing: const Padding(
             padding: EdgeInsets.all(12),
-            child: Icon(Icons.chevron_right_rounded, color: MFColors.inkSoft),
+            child: Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
           ),
         ),
         if (store.body != null) ...[
@@ -63,7 +63,7 @@ class TodayCard extends StatelessWidget {
             onTap: () => askWeight(context),
             trailing: const Padding(
               padding: EdgeInsets.all(12),
-              child: Icon(Icons.edit_rounded, size: 20, color: MFColors.inkSoft),
+              child: Icon(Icons.edit_rounded, size: 20, color: MFColors.textSoft),
             ),
           ),
         ],
@@ -73,7 +73,7 @@ class TodayCard extends StatelessWidget {
 
   Future<void> _meals(BuildContext context) => showModalBottomSheet<void>(
         context: context,
-        backgroundColor: MFColors.cream,
+        backgroundColor: MFColors.bg,
         showDragHandle: true,
         builder: (ctx) {
           final store = StoreScope.of(ctx);
@@ -146,7 +146,7 @@ class _WeightDialogState extends State<_WeightDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        backgroundColor: MFColors.cream,
+        backgroundColor: MFColors.bg,
         title: const Text('Bugünkü kilo'),
         content: TextField(
           controller: _text,
@@ -183,7 +183,7 @@ class _Row extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 10, 8, 10),
           child: Row(children: [
-            Icon(icon, color: MFColors.blaze, size: 28),
+            Icon(icon, color: MFColors.bright, size: 28),
             const SizedBox(width: 16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -195,8 +195,8 @@ class _Row extends StatelessWidget {
                     value: progress!.clamp(0.0, 1.0),
                     minHeight: 7,
                     borderRadius: BorderRadius.circular(4),
-                    backgroundColor: MFColors.peach,
-                    color: MFColors.blaze,
+                    backgroundColor: MFColors.tile,
+                    color: MFColors.bright,
                   ),
                 ],
               ]),

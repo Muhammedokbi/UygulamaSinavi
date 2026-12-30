@@ -268,7 +268,7 @@ class Detail extends StatelessWidget {
                           Text(r.tip, style: body(15)),
                         ],
                       ),
-                      color: wash(tone(c), .09),
+                      color: wash(MFColors.bright, .09),
                     ),
                     for (final (i, step) in r.steps.indexed) ...[
                       gap(26),

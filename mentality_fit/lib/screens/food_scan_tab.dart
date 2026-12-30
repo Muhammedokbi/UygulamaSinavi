@@ -52,17 +52,17 @@ class _FoodScanBodyState extends State<_FoodScanBody> {
     return SafeArea(
       child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
         const Text('Yemek Tarayıcı',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.ink)),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.text)),
         const SizedBox(height: 16),
         AspectRatio(
           aspectRatio: 1,
           child: Container(
             decoration: BoxDecoration(
-              color: MFColors.ink,
+              color: MFColors.surface,
               borderRadius: BorderRadius.circular(24),
             ),
             child: const Center(
-              child: Icon(Icons.center_focus_weak, size: 120, color: MFColors.orange),
+              child: Icon(Icons.center_focus_weak, size: 120, color: MFColors.bright),
             ),
           ),
         ),

@@ -42,7 +42,7 @@ class WaterReceiver : BroadcastReceiver() {
             Notification.Builder(c)
         }
         b.setSmallIcon(R.drawable.mf_drop)
-            .setColor(0xFFFF5B14.toInt())
+            .setColor(0xFF6A2FC8.toInt())
             .setContentTitle("Su zamanı")
             .setContentText("Bugün $n / $goal bardak. Bir bardak daha iyi gelir.")
             .setContentIntent(WidgetData.openApp(c))

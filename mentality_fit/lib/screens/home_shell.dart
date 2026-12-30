@@ -4,12 +4,13 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'ai_program_tab.dart';
 import 'food_scan_tab.dart';
+import 'game_tab.dart';
 import 'meal_tab.dart';
 import 'profile_tab.dart';
 import 'workout_tab.dart';
 
 /// Alt menü, soldan sağa: Medya ve Liste (girilmez), Kamera, Yemek, Sen,
-/// AI ve Oyun, Antrenman.
+/// AI Program, Oyun, Antrenman.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
   @override
@@ -29,12 +30,13 @@ const _tabs = [
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera', locked: true),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),
-  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI ve Oyun', locked: true),
+  _Tab(Icons.auto_awesome_outlined, Icons.auto_awesome_rounded, 'AI Program', locked: true),
+  _Tab(Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyun', locked: true),
   _Tab(Icons.fitness_center_outlined, Icons.fitness_center_rounded, 'Antrenman'),
 ];
 
 class _HomeShellState extends State<HomeShell> {
-  int _index = 5; // açılışta Antrenman
+  int _index = 6; // açılışta Antrenman
 
   static const _media = 0;
   static const _meal = 2;
@@ -62,6 +64,7 @@ class _HomeShellState extends State<HomeShell> {
         MealTab(active: meal),
         const ProfileTab(),
         const AiProgramTab(),
+        const GameTab(),
         WorkoutTab(onOpenMeals: () => _go(_meal)),
       ]),
       bottomNavigationBar: typing ? null : _NavBar(
@@ -82,7 +85,7 @@ class _NavBar extends StatelessWidget {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Container(
       decoration: const BoxDecoration(
-        color: MFColors.paper,
+        color: MFColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       padding: EdgeInsets.fromLTRB(6, 8, 6, bottom + 8),
@@ -108,7 +111,7 @@ class _Item extends StatelessWidget {
   const _Item({required this.tab, required this.selected, required this.onTap});
   @override
   Widget build(BuildContext context) {
-    final color = selected ? MFColors.blaze : MFColors.inkSoft;
+    final color = selected ? MFColors.bright : MFColors.textSoft;
     return Semantics(
       button: true,
       selected: selected,
@@ -127,8 +130,8 @@ class _Item extends StatelessWidget {
                   top: -4,
                   child: CircleAvatar(
                     radius: 7,
-                    backgroundColor: MFColors.cream,
-                    child: Icon(Icons.lock_rounded, size: 9, color: MFColors.inkSoft),
+                    backgroundColor: MFColors.bg,
+                    child: Icon(Icons.lock_rounded, size: 9, color: MFColors.textSoft),
                   ),
                 ),
             ]),
@@ -168,17 +171,17 @@ class _CenterItem extends StatelessWidget {
             width: 60,
             height: 60,
             decoration: BoxDecoration(
-              color: selected ? MFColors.blaze : MFColors.ink,
+              color: selected ? MFColors.bright : MFColors.accent,
               shape: BoxShape.circle,
-              border: Border.all(color: MFColors.cream, width: 4),
+              border: Border.all(color: MFColors.bg, width: 4),
             ),
-            child: Icon(tab.activeIcon, color: MFColors.paper, size: 28),
+            child: Icon(tab.activeIcon, color: MFColors.text, size: 28),
           ),
           const SizedBox(height: 2),
           Text(tab.label,
               style: TextStyle(
                   fontSize: 11,
-                  color: selected ? MFColors.blaze : MFColors.inkSoft,
+                  color: selected ? MFColors.bright : MFColors.textSoft,
                   fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
         ]),
       ),

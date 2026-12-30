@@ -374,8 +374,8 @@ class ExerciseAnimation extends StatefulWidget {
     super.key,
     required this.exerciseId,
     this.playing = true,
-    this.figure = MFColors.ink,
-    this.accent = MFColors.blaze,
+    this.figure = MFColors.text,
+    this.accent = MFColors.bright,
     this.strokeScale = 1,
   });
 

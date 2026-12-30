@@ -208,7 +208,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
     final s = _state;
     final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      backgroundColor: MFColors.ink,
+      backgroundColor: MFColors.bg,
       body: Stack(children: [
         Positioned.fill(child: _preview()),
         // Üst bar
@@ -222,7 +222,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [MFColors.ink.withValues(alpha: .85), MFColors.ink.withValues(alpha: 0)],
+                colors: [MFColors.bg.withValues(alpha: .85), MFColors.bg.withValues(alpha: 0)],
               ),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -230,15 +230,15 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                 IconButton(
                   tooltip: 'Kapat',
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close_rounded, color: MFColors.paper),
+                  icon: const Icon(Icons.close_rounded, color: MFColors.text),
                 ),
                 const Text('Birlikte yapalım',
                     style: TextStyle(
-                        color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
+                        color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
                 const Spacer(),
-                _Count(value: s?.good ?? 0, label: 'doğru', color: MFColors.blaze),
+                _Count(value: s?.good ?? 0, label: 'doğru', color: MFColors.accent),
                 const SizedBox(width: 8),
-                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFColors.inkSoft),
+                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFColors.surface),
               ]),
               const SizedBox(height: 6),
               SizedBox(
@@ -255,11 +255,11 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                           selected: id == _exerciseId,
                           onSelected: (_) => _select(id),
                           showCheckmark: false,
-                          selectedColor: MFColors.blaze,
-                          backgroundColor: const Color(0xFF4A3526),
+                          selectedColor: MFColors.accent,
+                          backgroundColor: MFColors.surface,
                           side: BorderSide.none,
                           labelStyle: const TextStyle(
-                              color: MFColors.paper, fontWeight: FontWeight.w800),
+                              color: MFColors.text, fontWeight: FontWeight.w800),
                         ),
                       ),
                   ],
@@ -276,7 +276,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: MFColors.cream,
+              color: MFColors.bg,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -285,7 +285,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
-                      color: MFColors.peach, borderRadius: BorderRadius.circular(16)),
+                      color: MFColors.tile, borderRadius: BorderRadius.circular(16)),
                   padding: const EdgeInsets.all(4),
                   child: ExerciseAnimation(exerciseId: _exerciseId, strokeScale: 1.1),
                 ),
@@ -301,9 +301,9 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                         height: 1.35,
                         fontWeight: FontWeight.w700,
                         color: switch (s?.tone) {
-                          CueTone.good => const Color(0xFF2F7D32),
-                          CueTone.warn => MFColors.ember,
-                          _ => MFColors.ink,
+                          CueTone.good => const Color(0xFF81D68A),
+                          CueTone.warn => const Color(0xFFFF8A8A),
+                          _ => MFColors.text,
                         },
                       ),
                     ),
@@ -316,8 +316,8 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                 child: LinearProgressIndicator(
                   value: s?.progress ?? 0,
                   minHeight: 10,
-                  backgroundColor: MFColors.peach,
-                  color: (s?.progress ?? 0) >= .95 ? const Color(0xFF2F7D32) : MFColors.blaze,
+                  backgroundColor: MFColors.tile,
+                  color: (s?.progress ?? 0) >= .95 ? const Color(0xFF81D68A) : MFColors.bright,
                 ),
               ),
               const SizedBox(height: 12),
@@ -341,24 +341,24 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.videocam_off_rounded, color: MFColors.apricot, size: 56),
+            const Icon(Icons.videocam_off_rounded, color: MFColors.textSoft, size: 56),
             const SizedBox(height: 12),
             Text(_error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: MFColors.paper, fontSize: 16)),
+                style: const TextStyle(color: MFColors.text, fontSize: 16)),
             const SizedBox(height: 16),
             TextButton(
                 onPressed: () {
                   setState(() => _error = null);
                   _startCamera();
                 },
-                child: const Text('Tekrar dene', style: TextStyle(color: MFColors.apricot))),
+                child: const Text('Tekrar dene', style: TextStyle(color: MFColors.textSoft))),
           ]),
         ),
       );
     }
     if (c == null || !c.value.isInitialized) {
-      return const Center(child: CircularProgressIndicator(color: MFColors.blaze));
+      return const Center(child: CircularProgressIndicator(color: MFColors.bright));
     }
     final mirror = _desc?.lensDirection == CameraLensDirection.front;
     return FittedBox(
@@ -395,10 +395,10 @@ class _Count extends StatelessWidget {
         child: Column(children: [
           Text('$value',
               style: const TextStyle(
-                  color: MFColors.paper, fontSize: 22, height: 1, fontWeight: FontWeight.w900)),
+                  color: MFColors.text, fontSize: 22, height: 1, fontWeight: FontWeight.w900)),
           Text(label,
               style: const TextStyle(
-                  color: MFColors.paper, fontSize: 11, fontWeight: FontWeight.w700)),
+                  color: MFColors.text, fontSize: 11, fontWeight: FontWeight.w700)),
         ]),
       );
 }
@@ -426,7 +426,7 @@ class _SkeletonPainter extends CustomPainter {
     }
 
     final bone = Paint()
-      ..color = good ? const Color(0xFF4CAF50) : MFColors.blaze
+      ..color = good ? const Color(0xFF4CAF50) : MFColors.bright
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
     final fault = Paint()
@@ -439,7 +439,7 @@ class _SkeletonPainter extends CustomPainter {
       final wrong = faults.contains(b[0]) && faults.contains(b[1]);
       canvas.drawLine(map(a), map(c), wrong ? fault : bone);
     }
-    final dot = Paint()..color = MFColors.paper;
+    final dot = Paint()..color = MFColors.text;
     for (final p in points.values) {
       if (p.likelihood < .5) continue;
       canvas.drawCircle(map(p), 7, dot);

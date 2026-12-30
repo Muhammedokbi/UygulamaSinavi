@@ -3,19 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 
 class DemoBadge extends StatelessWidget {
-  final bool onOrange;
-  const DemoBadge({super.key, this.onOrange = false});
+  final bool onAccent;
+  const DemoBadge({super.key, this.onAccent = false});
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: onOrange ? MFColors.paper.withValues(alpha: 0.18) : MFColors.peach,
+        color: onAccent ? MFColors.text.withValues(alpha: 0.18) : MFColors.tile,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text('Demo sürümü',
           style: TextStyle(
-              color: onOrange ? MFColors.paper : MFColors.ember,
+              color: onAccent ? MFColors.text : MFColors.textSoft,
               fontSize: 12,
               fontWeight: FontWeight.w800)),
     );
@@ -32,7 +32,7 @@ class MFCard extends StatelessWidget {
       {super.key,
       required this.child,
       this.padding = const EdgeInsets.all(18),
-      this.color = MFColors.paper,
+      this.color = MFColors.surface,
       this.radius = 22});
   @override
   Widget build(BuildContext context) {
@@ -52,7 +52,7 @@ Future<void> showFutureSheet(BuildContext context,
         required List<(IconData, String)> items}) =>
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: MFColors.cream,
+      backgroundColor: MFColors.bg,
       showDragHandle: true,
       isScrollControlled: true,
       builder: (ctx) => SafeArea(
@@ -66,14 +66,14 @@ Future<void> showFutureSheet(BuildContext context,
                 const SizedBox(height: 14),
                 Row(children: [
                   Expanded(child: Text(title, style: MFText.title)),
-                  Icon(icon, size: 40, color: MFColors.blaze),
+                  Icon(icon, size: 40, color: MFColors.bright),
                 ]),
                 const SizedBox(height: 16),
                 for (final (i, text) in items)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Row(children: [
-                      Icon(i, color: MFColors.inkSoft),
+                      Icon(i, color: MFColors.textSoft),
                       const SizedBox(width: 14),
                       Expanded(child: Text(text, style: MFText.body)),
                     ]),
@@ -93,14 +93,14 @@ class FutureBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration:
-            BoxDecoration(color: MFColors.ink, borderRadius: BorderRadius.circular(20)),
+            BoxDecoration(color: MFColors.text, borderRadius: BorderRadius.circular(20)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.lock_rounded, size: 15, color: MFColors.apricot),
+          const Icon(Icons.lock_rounded, size: 15, color: MFColors.surface),
           const SizedBox(width: 6),
           Flexible(
             child: Text(text,
                 style: const TextStyle(
-                    color: MFColors.paper, fontWeight: FontWeight.w800, fontSize: 13)),
+                    color: MFColors.surface, fontWeight: FontWeight.w800, fontSize: 13)),
           ),
         ]),
       );
@@ -133,9 +133,9 @@ class ComingSoonOverlay extends StatelessWidget {
               end: Alignment.bottomCenter,
               stops: const [0, .35, .6],
               colors: [
-                MFColors.cream.withValues(alpha: 0.2),
-                MFColors.cream.withValues(alpha: 0.85),
-                MFColors.cream,
+                MFColors.bg.withValues(alpha: 0.2),
+                MFColors.bg.withValues(alpha: 0.85),
+                MFColors.bg,
               ],
             ),
           ),
@@ -151,7 +151,7 @@ class ComingSoonOverlay extends StatelessWidget {
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Text(title, style: MFText.title)),
             const SizedBox(width: 12),
-            Icon(icon, size: 40, color: MFColors.blaze),
+            Icon(icon, size: 40, color: MFColors.bright),
           ]),
           const SizedBox(height: 8),
           Text(description, style: MFText.muted),

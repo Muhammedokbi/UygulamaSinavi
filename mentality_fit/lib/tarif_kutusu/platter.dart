@@ -189,11 +189,11 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                                           shape: BoxShape.circle,
                                           color: snow,
                                           border: Border.all(
-                                            color: const Color(0xfff1dec4),
+                                            color: const Color(0xff6a2fc8),
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Color(0x4124140a),
+                                              color: Color(0x410b0720),
                                               blurRadius: 19,
                                               offset: Offset(
                                                 -delta * 8,
@@ -201,9 +201,7 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                                               ),
                                             ),
                                             BoxShadow(
-                                              color: _night
-                                                  ? Colors.black26
-                                                  : Colors.white,
+                                              color: Colors.black26,
                                               blurRadius: 14,
                                               offset: Offset(-3, -4),
                                             ),
@@ -297,8 +295,7 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                     CupertinoIcons.arrow_up_right,
                     'Tarifi görüntüle',
                     () => widget.show(r, 'daily-${r.id}'),
-                    bg: blaze,
-                    fg: snow,
+                    bg: fill,
                   ),
                 ],
               ),
@@ -313,8 +310,8 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                       margin: const EdgeInsets.symmetric(horizontal: 3),
                       decoration: BoxDecoration(
                         color: i == current % 7
-                            ? blaze
-                            : const Color(0xffe3c6a6),
+                            ? MFColors.bright
+                            : line,
                         borderRadius: rad(6),
                       ),
                     ),

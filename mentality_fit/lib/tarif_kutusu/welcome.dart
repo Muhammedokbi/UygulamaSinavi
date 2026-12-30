@@ -17,7 +17,7 @@ class Welcome extends StatefulWidget {
 
 class _WelcomeState extends State<Welcome> {
   AppStore get store => widget.store;
-  late bool dark = store.dark, quick = store.quick, veg = store.vegetarian;
+  late bool quick = store.quick, veg = store.vegetarian;
   late final int tint = sealNames.indexOf(store.seal).clamp(0, 3);
   late Set<String> tastes = {...store.tastes};
   int stage = 0;
@@ -53,7 +53,6 @@ class _WelcomeState extends State<Welcome> {
       store.largeText = large;
       store.shake = shake;
       store.favorites = hearts;
-      store.dark = dark;
       store.quick = quick;
       store.vegetarian = veg;
       store.tastes = tastes;
@@ -81,12 +80,7 @@ class _WelcomeState extends State<Welcome> {
 
   @override
   Widget build(BuildContext c) {
-    final paper = dark ? const Color(0xff1a100a) : MFColors.cream;
-    final card = dark ? const Color(0xff2e1d12) : MFColors.paper;
-    final fg = dark ? MFColors.cream : MFColors.ink;
-    final detail = dark ? const Color(0xffd3b8a0) : MFColors.inkSoft;
-    final accent = accentFor(dark);
-    final fill = dark ? accent : MFColors.blaze;
+    const card = snow, fg = ink, detail = muted;
     final short = MediaQuery.sizeOf(c).height < 760;
     final candidates = widget.book.recipes.where(
       (r) => (!quick || r.minutes < 30) && (!veg || r.vegetarian),
@@ -128,11 +122,11 @@ class _WelcomeState extends State<Welcome> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 17, color: selected ? paper : fg),
+                Icon(icon, size: 17, color: fg),
                 gap(7),
               ],
               Flexible(
-                child: Text(text, style: body(14, selected ? paper : fg)),
+                child: Text(text, style: body(14, fg)),
               ),
             ],
           ),
@@ -373,9 +367,9 @@ class _WelcomeState extends State<Welcome> {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        value: SystemUiOverlayStyle.light,
         child: Scaffold(
-          backgroundColor: paper,
+          backgroundColor: mist,
           body: SafeArea(
             child: limit(
               Padding(
@@ -419,30 +413,8 @@ class _WelcomeState extends State<Welcome> {
                                   ),
                                   gap(5),
                                   Text(
-                                    'Önce mutfağının ışığını seç.',
+                                    'Birkaç kısa seçimle tarifleri sana göre sıralayalım.',
                                     style: body(16, detail, FontWeight.w500),
-                                  ),
-                                  sub('Görünüm'),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: chip(
-                                          'Açık',
-                                          !dark,
-                                          () => dark = false,
-                                          icon: CupertinoIcons.sun_max,
-                                        ),
-                                      ),
-                                      gap(10),
-                                      Expanded(
-                                        child: chip(
-                                          'Koyu',
-                                          dark,
-                                          () => dark = true,
-                                          icon: CupertinoIcons.moon,
-                                        ),
-                                      ),
-                                    ],
                                   ),
                                 ]
                               : [
@@ -574,7 +546,7 @@ class _WelcomeState extends State<Welcome> {
                           stage == 3
                               ? (widget.editing ? 'Kaydet' : 'Keşfetmeye başla')
                               : 'Devam et',
-                          style: body(16, paper, FontWeight.w700),
+                          style: body(16, fg, FontWeight.w700),
                         ),
                       ),
                       () {
@@ -631,7 +603,7 @@ class _DishFan extends StatelessWidget {
                         width: i == 0 ? d : d * .73,
                         height: i == 0 ? d : d * .73,
                         decoration: BoxDecoration(
-                          color: const Color(0xffffffff),
+                          color: const Color(0xff6a2fc8),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(

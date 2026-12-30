@@ -66,7 +66,7 @@ class _IslandState extends State<Island> with WidgetsBindingObserver {
                     curve: Curves.easeOutCubic,
                     width: expanded ? 460 : 214,
                     decoration: BoxDecoration(
-                      color: const Color(0xff24140a),
+                      color: const Color(0xff0b0720),
                       borderRadius: rad(28),
                       boxShadow: shadow,
                       border: Border.all(color: Colors.white24),

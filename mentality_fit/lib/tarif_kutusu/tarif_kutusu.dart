@@ -35,32 +35,24 @@ part 'kitchen.dart';
 part 'island.dart';
 part 'motion.dart';
 
-// Renkler MENTALITY FIT ile aynıdır (lib/theme.dart): turuncu, krem, beyaz.
-// Koyu görünüm aynı paletin sıcak kahve halidir.
-bool _night = false;
-Color get mist => _night ? const Color(0xff1a100a) : MFColors.cream;
-Color get snow => _night ? const Color(0xff2e1d12) : MFColors.paper;
-Color get ink => _night ? MFColors.cream : MFColors.ink;
-Color get muted => _night ? const Color(0xffd3b8a0) : MFColors.inkSoft;
-Color get line => _night ? const Color(0xff4a3324) : MFColors.line;
+// Renkler MENTALITY FIT ile aynıdır (lib/theme.dart).
+const mist = MFColors.bg;
+const snow = MFColors.surface;
+const ink = MFColors.text;
+const muted = MFColors.textSoft;
+const line = MFColors.line;
 
-/// Dolgulu düğme ve çubukların turuncusu.
-Color get blaze => _night ? MFColors.apricot : MFColors.blaze;
-Color accentFor(bool dark) => dark ? MFColors.apricot : MFColors.ember;
-Color accent(AppStore s) => accentFor(s.dark);
+/// Dolgulu düğme ve seçili öğelerin zemini.
+const fill = MFColors.accent;
+
+/// Vurgulu yazı ve simge.
+const accent = MFColors.textSoft;
 const sealNames = ['Pot', 'Compass', 'Tomato', 'Apron'];
-// Rozetlerin turuncu ailesinden tonları.
+// Rozet renkleri
 const palette = [
-  MFColors.ember,
-  MFColors.blaze,
-  Color(0xff8a4a1f),
-  Color(0xffd9822b),
-];
-const nightPalette = [
-  MFColors.apricot,
-  Color(0xffff9a66),
-  Color(0xffe0b48a),
-  Color(0xffffd9a8),
+  MFColors.textSoft,
+  MFColors.bright,
+  MFColors.text,
 ];
 const badgeTitles = [
   'İlk Tarif',
@@ -148,12 +140,11 @@ class _TarifAppState extends State<TarifApp> {
     listenable: widget.store,
     builder: (context, _) {
       final store = widget.store;
-      _night = store.dark;
-      final tint = accent(store);
+      const tint = accent;
       final colors =
           ColorScheme.fromSeed(
             seedColor: tint,
-            brightness: store.dark ? Brightness.dark : Brightness.light,
+            brightness: Brightness.dark,
           ).copyWith(
             surface: mist,
             primary: tint,
@@ -210,9 +201,7 @@ class _TarifAppState extends State<TarifApp> {
             ),
           ),
           child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: store.dark
-                ? SystemUiOverlayStyle.light
-                : SystemUiOverlayStyle.dark,
+            value: SystemUiOverlayStyle.light,
             child: ScaffoldMessenger(
               child: Island(
                 NavigatorPopHandler(

@@ -69,7 +69,7 @@ class AppStore extends ChangeNotifier {
   String name = 'Aşçı', seal = 'Apron';
   bool vegetarian = false, quick = false, largeText = false;
   String? saveError;
-  bool dark = false, shake = true;
+  bool shake = true;
   late bool introduced;
   Set<String> tastes = {};
   Future<void> completeIntro() async {
@@ -150,7 +150,6 @@ class AppStore extends ChangeNotifier {
         expiry = Map<String, String>.from(j['expiry'] ?? {});
         shopping = set('shopping');
         bought = set('bought');
-        dark = j['dark'] ?? false;
         shake = j['shake'] ?? true;
         favorites = set('favorites');
         tried = set('tried');
@@ -190,7 +189,6 @@ class AppStore extends ChangeNotifier {
       'titleKey': titleKey,
       'notes': notes,
       'expiry': expiry,
-      'dark': dark,
       'tastes': tastes.toList(),
       'shake': shake,
       'shopping': shopping.toList(),

@@ -106,7 +106,7 @@ class _FridgeState extends State<Fridge> {
             margin: const EdgeInsets.symmetric(horizontal: 3),
             padding: const EdgeInsets.symmetric(vertical: 5),
             decoration: BoxDecoration(
-              color: has ? wash(tone(c), .21) : Colors.transparent,
+              color: has ? wash(MFColors.bright, .21) : Colors.transparent,
               borderRadius: rad(18),
             ),
             child: Column(
@@ -248,7 +248,7 @@ class _FridgeState extends State<Fridge> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [wash(tone(c), .17), snow, wash(tone(c), .12)],
+                colors: [wash(MFColors.bright, .17), snow, wash(MFColors.bright, .12)],
               ),
               border: Border.all(color: line),
             ),

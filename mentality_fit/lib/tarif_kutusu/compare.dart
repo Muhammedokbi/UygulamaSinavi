@@ -231,7 +231,7 @@ class _CompareState extends State<Compare> {
                       bar(
                         context,
                         m == null || m == 0 ? 0 : (v ?? 0) / m,
-                        i == 0 ? tone(context) : const Color(0xffd9b48f),
+                        i == 0 ? tone(context) : const Color(0xff6a2fc8),
                       ),
                     ],
                   ),
@@ -290,12 +290,12 @@ class _CompareState extends State<Compare> {
                     alignment: Alignment.center,
                     constraints: const BoxConstraints(minHeight: 48),
                     decoration: BoxDecoration(
-                      color: p == portion ? blaze : snow,
+                      color: p == portion ? fill : snow,
                       borderRadius: rad(18),
                     ),
                     child: Text(
                       p ? '1 porsiyon' : '100 g',
-                      style: body(15, p == portion ? snow : ink),
+                      style: body(15),
                     ),
                   ),
                   () => setState(() => portion = p),

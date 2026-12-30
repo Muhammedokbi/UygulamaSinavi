@@ -24,14 +24,14 @@ TextStyle serif(double size, {Color? color, bool italic = false}) => TextStyle(
   height: 1.1,
 );
 Color tone(BuildContext c) => Theme.of(c).colorScheme.primary;
-Color wash(Color c, [double f = .1]) => Color.lerp(mist, c, f)!;
+Color wash(Color c, [double f = .22]) => Color.lerp(mist, c, f)!;
 bool still(BuildContext c) =>
     MediaQuery.disableAnimationsOf(c) || MediaQuery.accessibleNavigationOf(c);
 Duration pace(BuildContext c, [int ms = 240]) =>
     Duration(milliseconds: still(c) ? 0 : ms);
 const bounce = BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
 const shadow = [
-  BoxShadow(color: Color(0x0d24140a), blurRadius: 18, offset: Offset(0, 6)),
+  BoxShadow(color: Color(0x0d0b0720), blurRadius: 18, offset: Offset(0, 6)),
 ];
 Widget glyph(String name, {Color? color, double size = 22}) => SvgPicture.asset(
   'assets/tarif_kutusu/images/glyph_$name.svg',
@@ -123,7 +123,7 @@ Widget glass(BuildContext c, Widget child, {double radius = 34}) {
       borderRadius: rad(radius),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x2324140a),
+          color: Color(0x230b0720),
           blurRadius: 23,
           offset: Offset(0, 7),
         ),
@@ -150,7 +150,7 @@ Widget glass(BuildContext c, Widget child, {double radius = 34}) {
                   ),
             borderRadius: rad(radius),
             border: Border.all(
-              color: Colors.white.withValues(alpha: _night ? .18 : .8),
+              color: Colors.white.withValues(alpha: .18),
             ),
           ),
           child: child,
@@ -221,21 +221,21 @@ Widget action(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
     constraints: const BoxConstraints(minHeight: 54),
     decoration: BoxDecoration(
-      color: soft ? wash(tone(c)) : blaze,
+      color: soft ? wash(MFColors.bright) : fill,
       borderRadius: rad(22),
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[
-          Icon(icon, size: 20, color: soft ? tone(c) : snow),
+          Icon(icon, size: 20, color: soft ? tone(c) : ink),
           gap(9),
         ],
         Flexible(
           child: Text(
             name,
             textAlign: TextAlign.center,
-            style: body(15, soft ? tone(c) : snow, FontWeight.w700),
+            style: body(15, soft ? tone(c) : ink, FontWeight.w700),
           ),
         ),
       ],
@@ -276,13 +276,13 @@ Widget choice(
       constraints: const BoxConstraints(minHeight: 48),
       decoration: BoxDecoration(
         borderRadius: rad(18),
-        color: yes ? blaze : snow,
+        color: yes ? fill : snow,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (leading != null) ...[leading, gap(9)],
-          Flexible(child: Text(label, style: body(14, yes ? snow : ink))),
+          Flexible(child: Text(label, style: body(14))),
         ],
       ),
     ),

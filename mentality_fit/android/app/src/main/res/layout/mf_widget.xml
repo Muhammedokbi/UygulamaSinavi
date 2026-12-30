@@ -28,7 +28,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="MENTALITY FIT"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FFF2E9FF"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Seviye 1"
-            android:textColor="#FFFFF1DE"
+            android:textColor="#FFD1B8FF"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
             android:text="0"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FFF2E9FF"
             android:textSize="52sp"
             android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
             android:layout_marginStart="6dp"
             android:layout_marginBottom="6dp"
             android:text="gün\nseri"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FFF2E9FF"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -78,7 +78,7 @@
             android:gravity="end"
             android:maxLines="2"
             android:text="Bugün başla!"
-            android:textColor="#FFFFF1DE"
+            android:textColor="#FFD1B8FF"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -89,7 +89,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Günlük hedef: 0 / 5 set"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#FFF2E9FF"
         android:textSize="12sp"
         android:textStyle="bold" />
 

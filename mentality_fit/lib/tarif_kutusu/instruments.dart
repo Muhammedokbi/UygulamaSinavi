@@ -33,7 +33,7 @@ class Tray extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: rad(34),
                 border: Border.all(
-                  color: hover ? tone(c) : const Color(0xffe3c6a6),
+                  color: hover ? tone(c) : const Color(0xff6a2fc8),
                 ),
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -53,8 +53,8 @@ class Tray extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      wash(tone(c), hover ? .29 : .18),
-                      wash(tone(c), .06),
+                      wash(MFColors.bright, hover ? .29 : .18),
+                      wash(MFColors.bright, .06),
                     ],
                   ),
                 ),
@@ -221,7 +221,7 @@ class _IndexCardsState extends State<IndexCards> {
                   decoration: BoxDecoration(
                     color: (active ?? 'A–Z') == letter
                         ? tone(c)
-                        : wash(tone(c), .11),
+                        : wash(MFColors.bright, .11),
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(15),
                       bottom: Radius.circular(5),

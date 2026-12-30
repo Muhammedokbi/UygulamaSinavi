@@ -36,9 +36,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const fg = MFColors.paper;
+    const fg = MFColors.text;
     return ColoredBox(
-      color: MFColors.blaze,
+      color: MFColors.surface,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
@@ -66,7 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
               child: Row(children: [
-                const DemoBadge(onOrange: true),
+                const DemoBadge(onAccent: true),
                 const Spacer(),
                 if (!_isLast)
                   TextButton(
@@ -97,7 +97,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const _InfoPage(
                     hero: ExerciseAnimation(
-                        exerciseId: 'airsquat', figure: MFColors.paper, accent: MFColors.ink),
+                        exerciseId: 'airsquat', figure: MFColors.text, accent: MFColors.bright),
                     title: 'Birlikte mi, tek başına mı?',
                     body: 'Birlikte seçince kamera hareketi izler, doğruyu ve yanlışı söyler. Tek başına seçince figür gösterir.',
                   ),
@@ -119,7 +119,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: FilledButton(
                 onPressed: _next,
                 style: FilledButton.styleFrom(
-                    backgroundColor: MFColors.paper, foregroundColor: MFColors.ember),
+                    backgroundColor: MFColors.text, foregroundColor: MFColors.surface),
                 child: Text(_isLast ? 'Başlayalım' : 'Devam'),
               ),
             ),
@@ -152,14 +152,14 @@ class _InfoPage extends StatelessWidget {
         ),
         Text(title,
             style: MFText.display.copyWith(
-                color: MFColors.paper,
+                color: MFColors.text,
                 fontSize: big ? 60 : 38,
                 letterSpacing: big ? -2.5 : -1.2,
                 height: big ? .92 : 1.02)),
         const SizedBox(height: 14),
         Text(body,
             style: const TextStyle(
-                color: MFColors.paper, fontSize: 17, height: 1.45, fontWeight: FontWeight.w500)),
+                color: MFColors.text, fontSize: 17, height: 1.45, fontWeight: FontWeight.w500)),
         const SizedBox(height: 12),
       ]),
     );
@@ -171,7 +171,7 @@ class _StreakHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.local_fire_department_rounded, size: 150, color: MFColors.paper),
+      const Icon(Icons.local_fire_department_rounded, size: 150, color: MFColors.text),
       const SizedBox(height: 12),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         for (var i = 0; i < 7; i++)
@@ -180,11 +180,11 @@ class _StreakHero extends StatelessWidget {
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-              color: i < 5 ? MFColors.paper : MFColors.ember.withValues(alpha: .5),
+              color: i < 5 ? MFColors.text : MFColors.accent.withValues(alpha: .5),
               shape: BoxShape.circle,
             ),
             child: i < 5
-                ? const Icon(Icons.check_rounded, size: 18, color: MFColors.blaze)
+                ? const Icon(Icons.check_rounded, size: 18, color: MFColors.accent)
                 : null,
           ),
       ]),
@@ -204,13 +204,13 @@ class _PairHero extends StatelessWidget {
             width: 104,
             height: 104,
             decoration:
-                BoxDecoration(color: MFColors.paper, borderRadius: BorderRadius.circular(32)),
-            child: Icon(t.$1, size: 52, color: MFColors.blaze),
+                BoxDecoration(color: MFColors.text, borderRadius: BorderRadius.circular(32)),
+            child: Icon(t.$1, size: 52, color: MFColors.accent),
           ),
           const SizedBox(height: 10),
           Text(t.$2,
               style: const TextStyle(
-                  color: MFColors.paper, fontSize: 16, fontWeight: FontWeight.w800)),
+                  color: MFColors.text, fontSize: 16, fontWeight: FontWeight.w800)),
         ]);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [tile(a), tile(b)]);
   }

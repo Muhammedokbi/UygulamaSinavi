@@ -66,11 +66,9 @@ void main() {
       s.bought.add('Egg');
       s.notes[r.id] = 'Bakır tava';
       s.albums['Hafta sonu'] = {r.id};
-      s.dark = true;
       s.markTried(r);
       await s.flush();
       final restored = AppStore(prefs);
-      expect(restored.dark, isTrue);
       expect(restored.bought, contains('Egg'));
       expect(restored.notes[r.id], 'Bakır tava');
       expect(restored.albums['Hafta sonu'], contains(r.id));
@@ -152,7 +150,6 @@ void main() {
     expect(find.text(r.name), findsOneWidget);
   });
   testWidgets('Dark palette and island can manage a running clock', (t) async {
-    s.dark = true;
     final bank = s.clocks;
     bank.toggle('a', bank.get('a', 'Test saati', 2));
     await load(t, kabuk(TarifApp(book: b, store: s)));

@@ -137,7 +137,7 @@ class _CookingState extends State<Cooking> {
   Widget immersive(BuildContext c, StepData cur, bool last) {
     final id = '${r.id}-$step';
     return Scaffold(
-      backgroundColor: const Color(0xff1a100a),
+      backgroundColor: const Color(0xff0b0720),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -166,10 +166,10 @@ class _CookingState extends State<Cooking> {
                   end: Alignment.bottomCenter,
                   stops: [0, .32, .62, 1],
                   colors: [
-                    Color(0xaf1a0e06),
-                    Color(0x181a0e06),
-                    Color(0xe81a0e06),
-                    Color(0xff140a05),
+                    Color(0xaf0b0720),
+                    Color(0x180b0720),
+                    Color(0xe80b0720),
+                    Color(0xff0b0720),
                   ],
                 ),
               ),
@@ -204,8 +204,7 @@ class _CookingState extends State<Cooking> {
                             : CupertinoIcons.mic,
                         'Sesli pişirme',
                         startVoice,
-                        bg: listening ? tone(c) : snow,
-                        fg: listening ? snow : ink,
+                        bg: listening ? fill : snow,
                       ),
                       gap(7),
                       circle(

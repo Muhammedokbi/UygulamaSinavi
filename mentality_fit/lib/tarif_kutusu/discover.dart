@@ -214,7 +214,7 @@ class _HomeState extends State<Home> {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: wash(tone(context), .13),
+                color: wash(MFColors.bright, .13),
                 shape: BoxShape.circle,
               ),
               child: avatarArt(s.avatar, 40),
@@ -307,7 +307,7 @@ class _HomeState extends State<Home> {
                       child: Icon(
                         CupertinoIcons.heart_fill,
                         size: 16,
-                        color: blaze,
+                        color: accent,
                       ),
                     ),
                   ),
@@ -364,7 +364,7 @@ class _HomeState extends State<Home> {
                 const TextSpan(text: 'Bugün ne '),
                 TextSpan(
                   text: 'pişirsek?',
-                  style: serif(38, italic: true, color: accent(s)),
+                  style: serif(38, italic: true, color: accent),
                 ),
               ],
             ),
@@ -729,7 +729,7 @@ class _HomeState extends State<Home> {
               ],
             ),
             pad: 25,
-            color: wash(tone(context), .07),
+            color: wash(MFColors.bright, .07),
           ),
         ],
         for (final group in [ready, rest])
@@ -892,7 +892,7 @@ class _HomeState extends State<Home> {
                 heightFactor: 1,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: wash(tone(c), .14),
+                    color: wash(MFColors.bright, .4),
                     borderRadius: rad(28),
                   ),
                 ),
@@ -999,6 +999,6 @@ Widget bar(BuildContext c, double v, [Color? color]) =>
         borderRadius: rad(6),
         minHeight: 6,
         backgroundColor: line,
-        color: color ?? blaze,
+        color: color ?? MFColors.bright,
       ),
     );

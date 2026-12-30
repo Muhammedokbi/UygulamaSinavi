@@ -99,7 +99,7 @@ class _AuthScreenState extends State<AuthScreen> {
               height: 64,
               padding: const EdgeInsets.all(8),
               decoration:
-                  BoxDecoration(color: MFColors.blaze, borderRadius: BorderRadius.circular(20)),
+                  BoxDecoration(color: MFColors.accent, borderRadius: BorderRadius.circular(20)),
               child: Image.asset('assets/logo.png', semanticLabel: 'MENTALITY FIT'),
             ),
           ]),
@@ -133,12 +133,12 @@ class _AuthScreenState extends State<AuthScreen> {
             Semantics(
               liveRegion: true,
               child: Row(children: [
-                const Icon(Icons.error_rounded, color: MFColors.ember, size: 20),
+                const Icon(Icons.error_rounded, color: MFColors.textSoft, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
                         style: MFText.body.copyWith(
-                            color: MFColors.ember, fontWeight: FontWeight.w700))),
+                            color: MFColors.textSoft, fontWeight: FontWeight.w700))),
               ]),
             ),
           ],
@@ -159,14 +159,14 @@ class _AuthScreenState extends State<AuthScreen> {
                       _signIn = !signIn;
                       _error = null;
                     }),
-            style: TextButton.styleFrom(foregroundColor: MFColors.ink),
+            style: TextButton.styleFrom(foregroundColor: MFColors.text),
             child: Text(signIn ? 'Hesabın yok mu? Oluştur' : 'Hesabın var mı? Giriş yap',
                 style: const TextStyle(fontWeight: FontWeight.w800)),
           ),
           if (!store.signedIn)
             TextButton(
               onPressed: _busy ? null : store.continueAsGuest,
-              style: TextButton.styleFrom(foregroundColor: MFColors.inkSoft),
+              style: TextButton.styleFrom(foregroundColor: MFColors.textSoft),
               child: const Text('Şimdilik hesapsız devam et',
                   style: TextStyle(fontWeight: FontWeight.w700)),
             ),

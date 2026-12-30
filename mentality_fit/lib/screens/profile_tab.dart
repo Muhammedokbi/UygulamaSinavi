@@ -53,10 +53,10 @@ class _ProfileView extends StatelessWidget {
           width: 76,
           height: 76,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(color: MFColors.blaze, shape: BoxShape.circle),
+          decoration: const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
           child: Text(p.name.characters.first.toUpperCase(),
               style: const TextStyle(
-                  fontSize: 34, fontWeight: FontWeight.w900, color: MFColors.paper)),
+                  fontSize: 34, fontWeight: FontWeight.w900, color: MFColors.text)),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -70,7 +70,7 @@ class _ProfileView extends StatelessWidget {
         IconButton(
           tooltip: 'Bilgilerimi düzenle',
           onPressed: onEdit,
-          icon: const Icon(Icons.edit_rounded, color: MFColors.ink),
+          icon: const Icon(Icons.edit_rounded, color: MFColors.text),
         ),
       ]),
       const SizedBox(height: 22),
@@ -113,7 +113,7 @@ class _ProfileView extends StatelessWidget {
         padding: EdgeInsets.zero,
         child: Column(children: [
           ListTile(
-            leading: const Icon(Icons.widgets_rounded, color: MFColors.blaze),
+            leading: const Icon(Icons.widgets_rounded, color: MFColors.bright),
             title: const Text('Widget\'lar ve su hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w700)),
             subtitle: const Text('Su, haftalık antrenman, seri, yemek ve kilo telefonun ana ekranında.'),
@@ -122,7 +122,7 @@ class _ProfileView extends StatelessWidget {
           ),
           const Divider(height: 1, color: MFColors.line),
           ListTile(
-            leading: const Icon(Icons.monitor_weight_rounded, color: MFColors.blaze),
+            leading: const Icon(Icons.monitor_weight_rounded, color: MFColors.bright),
             title:
                 const Text('Bugünkü kiloyu gir', style: TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(store.weightChange == 0
@@ -133,7 +133,7 @@ class _ProfileView extends StatelessWidget {
           ),
           const Divider(height: 1, color: MFColors.line),
           ListTile(
-            leading: const Icon(Icons.replay_rounded, color: MFColors.ink),
+            leading: const Icon(Icons.replay_rounded, color: MFColors.text),
             title: const Text('Tanıtımı tekrar göster',
                 style: TextStyle(fontWeight: FontWeight.w700)),
             onTap: store.resetOnboarding,
@@ -141,9 +141,9 @@ class _ProfileView extends StatelessWidget {
           if (!store.isGuest) ...[
             const Divider(height: 1, color: MFColors.line),
             ListTile(
-              leading: const Icon(Icons.logout_rounded, color: MFColors.ember),
+              leading: const Icon(Icons.logout_rounded, color: MFColors.textSoft),
               title: const Text('Çıkış yap',
-                  style: TextStyle(fontWeight: FontWeight.w700, color: MFColors.ember)),
+                  style: TextStyle(fontWeight: FontWeight.w700, color: MFColors.textSoft)),
               onTap: () => _confirmSignOut(context, store),
             ),
           ],
@@ -161,14 +161,14 @@ class _ProfileView extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: MFColors.cream,
+        backgroundColor: MFColors.bg,
         title: const Text('Çıkış yapılsın mı?'),
         content: const Text('Kayıtların bu telefonda kalır, aynı hesapla girince geri gelir.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              style: TextButton.styleFrom(foregroundColor: MFColors.ember),
+              style: TextButton.styleFrom(foregroundColor: MFColors.textSoft),
               child: const Text('Çıkış yap')),
         ],
       ),
@@ -186,7 +186,7 @@ class _AccountCard extends StatelessWidget {
     if (a != null) {
       return MFCard(
         child: Row(children: [
-          const Icon(Icons.verified_user_rounded, color: MFColors.blaze, size: 30),
+          const Icon(Icons.verified_user_rounded, color: MFColors.bright, size: 30),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -199,13 +199,13 @@ class _AccountCard extends StatelessWidget {
       );
     }
     return MFCard(
-      color: MFColors.ink,
+      color: MFColors.surface,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('Hesapsız kullanım',
-            style: TextStyle(color: MFColors.paper, fontSize: 18, fontWeight: FontWeight.w900)),
+            style: TextStyle(color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
         Text('Kayıtlar bu telefonda duruyor. Hesap açınca hepsi hesaba taşınır.',
-            style: MFText.muted.copyWith(color: MFColors.apricot)),
+            style: MFText.muted.copyWith(color: MFColors.textSoft)),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => Navigator.of(context)
@@ -254,10 +254,10 @@ class _Badge extends StatelessWidget {
         aspectRatio: 1,
         child: Container(
           decoration: BoxDecoration(
-            color: earned ? MFColors.blaze : MFColors.paper,
+            color: earned ? MFColors.accent : MFColors.surface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Icon(icon, size: 32, color: earned ? MFColors.paper : MFColors.line),
+          child: Icon(icon, size: 32, color: earned ? MFColors.text : MFColors.line),
         ),
       ),
       const SizedBox(height: 6),
@@ -268,7 +268,7 @@ class _Badge extends StatelessWidget {
           style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: earned ? MFColors.ink : MFColors.inkSoft)),
+              color: earned ? MFColors.text : MFColors.textSoft)),
     ]);
   }
 }

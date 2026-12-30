@@ -109,7 +109,7 @@ Widget moveList(BuildContext c, StepData step, double size) => Column(
               height: 29,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: wash(tone(c), .13),
+                color: wash(MFColors.bright, .13),
               ),
               child: Text('${i + 1}', style: body(14, tone(c))),
             ),
@@ -144,5 +144,5 @@ Widget cueCard(BuildContext c, StepData step, double size) => panel(
       ),
     ],
   ),
-  color: wash(tone(c), .08),
+  color: wash(MFColors.bright, .08),
 );

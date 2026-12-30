@@ -87,12 +87,12 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
                 selected: value == o,
                 onSelected: (_) => onPick(o),
                 showCheckmark: false,
-                selectedColor: MFColors.blaze,
-                backgroundColor: MFColors.paper,
+                selectedColor: MFColors.accent,
+                backgroundColor: MFColors.surface,
                 side: BorderSide.none,
                 labelStyle: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: value == o ? MFColors.paper : MFColors.ink),
+                    color: value == o ? MFColors.text : MFColors.text),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
           ],
@@ -107,7 +107,7 @@ class _GetToKnowFormState extends State<GetToKnowForm> {
           if (widget.onCancel != null)
             TextButton(
                 onPressed: widget.onCancel,
-                style: TextButton.styleFrom(foregroundColor: MFColors.inkSoft),
+                style: TextButton.styleFrom(foregroundColor: MFColors.textSoft),
                 child: const Text('Vazgeç', style: TextStyle(fontWeight: FontWeight.w800))),
         ]),
         const SizedBox(height: 14),
@@ -200,28 +200,28 @@ class CoachPlanView extends StatelessWidget {
           return const MFCard(
               child: SizedBox(
                   height: 120,
-                  child: Center(child: CircularProgressIndicator(color: MFColors.blaze))));
+                  child: Center(child: CircularProgressIndicator(color: MFColors.bright))));
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Container(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
             decoration: BoxDecoration(
-                color: MFColors.blaze, borderRadius: BorderRadius.circular(26)),
+                color: MFColors.accent, borderRadius: BorderRadius.circular(26)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Icon(Icons.auto_awesome_rounded, color: MFColors.cream, size: 18),
+                const Icon(Icons.auto_awesome_rounded, color: MFColors.text, size: 18),
                 const SizedBox(width: 6),
                 Text('Bugün için önerim',
                     style: TextStyle(
-                        color: MFColors.paper.withValues(alpha: .85),
+                        color: MFColors.text.withValues(alpha: .85),
                         fontWeight: FontWeight.w700)),
               ]),
               const SizedBox(height: 8),
               Text(plan.headline,
-                  style: MFText.title.copyWith(color: MFColors.paper)),
+                  style: MFText.title.copyWith(color: MFColors.text)),
               const SizedBox(height: 8),
               Text(plan.reason,
-                  style: const TextStyle(color: MFColors.paper, height: 1.4, fontSize: 14)),
+                  style: const TextStyle(color: MFColors.text, height: 1.4, fontSize: 14)),
               const SizedBox(height: 18),
               Row(children: [
                 _Metric('${plan.calories}', 'kcal'),
@@ -251,7 +251,7 @@ class CoachPlanView extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 2),
-                    child: Icon(Icons.check_circle_rounded, size: 18, color: MFColors.blaze),
+                    child: Icon(Icons.check_circle_rounded, size: 18, color: MFColors.bright),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(t, style: MFText.body)),
@@ -278,11 +278,11 @@ class _Metric extends StatelessWidget {
           FittedBox(
             child: Text(value,
                 style: const TextStyle(
-                    color: MFColors.paper, fontSize: 19, fontWeight: FontWeight.w900)),
+                    color: MFColors.text, fontSize: 19, fontWeight: FontWeight.w900)),
           ),
           Text(label,
               style: TextStyle(
-                  color: MFColors.paper.withValues(alpha: .8),
+                  color: MFColors.text.withValues(alpha: .8),
                   fontSize: 12,
                   fontWeight: FontWeight.w700)),
         ]),
@@ -305,7 +305,7 @@ class _PlanRow extends StatelessWidget {
             height: 54,
             padding: const EdgeInsets.all(3),
             decoration:
-                BoxDecoration(color: MFColors.peach, borderRadius: BorderRadius.circular(14)),
+                BoxDecoration(color: MFColors.tile, borderRadius: BorderRadius.circular(14)),
             child: ExerciseAnimation(exerciseId: e.id, playing: false, strokeScale: 1.15),
           ),
           const SizedBox(width: 14),
@@ -315,7 +315,7 @@ class _PlanRow extends StatelessWidget {
               Text(item.prescription, style: MFText.muted),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: MFColors.inkSoft),
+          const Icon(Icons.chevron_right_rounded, color: MFColors.textSoft),
         ]),
       ),
     );

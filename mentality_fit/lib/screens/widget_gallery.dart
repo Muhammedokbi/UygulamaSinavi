@@ -42,14 +42,14 @@ class WidgetGallery extends StatelessWidget {
     ];
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Ana ekran widget\'ları'), backgroundColor: MFColors.cream),
+          title: const Text('Ana ekran widget\'ları'), backgroundColor: MFColors.bg),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
         MFCard(
           padding: EdgeInsets.zero,
           child: SwitchListTile(
             value: s.waterReminder,
-            activeTrackColor: MFColors.blaze,
-            secondary: const Icon(Icons.notifications_active_rounded, color: MFColors.blaze),
+            activeTrackColor: MFColors.accent,
+            secondary: const Icon(Icons.notifications_active_rounded, color: MFColors.bright),
             title: const Text('Su içme hatırlatıcısı',
                 style: TextStyle(fontWeight: FontWeight.w800)),
             subtitle: const Text(
@@ -68,7 +68,7 @@ class WidgetGallery extends StatelessWidget {
           MFCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(icon, color: MFColors.blaze, size: 30),
+                Icon(icon, color: MFColors.bright, size: 30),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -79,7 +79,7 @@ class WidgetGallery extends StatelessWidget {
                 TextButton(
                   onPressed: () => _pin(context, id),
                   style: TextButton.styleFrom(
-                      backgroundColor: MFColors.peach, foregroundColor: MFColors.ember),
+                      backgroundColor: MFColors.tile, foregroundColor: MFColors.textSoft),
                   child: const Text('Ekle', style: TextStyle(fontWeight: FontWeight.w900)),
                 ),
               ]),

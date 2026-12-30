@@ -40,12 +40,10 @@ class Preferences extends StatelessWidget {
     return ListenableBuilder(
       listenable: s,
       builder: (c, _) => page('Tercihlerim', [
-        heading('Görünüm ve hareket'),
+        heading('Hareket'),
         panel(
           Column(
             children: [
-              option('Koyu görünüm', s.dark, (v) => s.dark = v),
-              Divider(color: line),
               option('Sallayarak tarif seç', s.shake, (v) => s.shake = v),
             ],
           ),
@@ -98,7 +96,7 @@ class Preferences extends StatelessWidget {
               ),
             ],
           ),
-          color: wash(tone(c), .07),
+          color: wash(MFColors.bright, .07),
         ),
       ]),
     );
@@ -125,7 +123,7 @@ class _ProfileState extends State<Profile> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: const [MFColors.ember, MFColors.ink],
+          colors: const [MFColors.accent, MFColors.surface],
         ),
         boxShadow: shadow,
       ),
@@ -198,7 +196,7 @@ class _ProfileState extends State<Profile> {
     final total = badgeGoals[i];
     final progress = earned ? total : s.progress(i).clamp(0, total);
     Widget medal(double size) {
-      final tint = (_night ? nightPalette : palette)[i % 4];
+      final tint = palette[i % palette.length];
       const icons = [
         CupertinoIcons.flame,
         CupertinoIcons.compass,

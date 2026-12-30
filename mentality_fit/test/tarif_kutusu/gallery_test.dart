@@ -85,7 +85,6 @@ void main() {
         await t.pumpAndSettle();
       }
 
-      await tap('Koyu');
       await tap('Devam et');
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
@@ -103,7 +102,7 @@ void main() {
       await t.pumpAndSettle();
       final saved = AppStore(s.prefs);
       expect(
-        saved.introduced && saved.dark && saved.quick && saved.vegetarian,
+        saved.introduced && saved.quick && saved.vegetarian,
         isTrue,
       );
       expect(menuFor(b, saved, 8).first.id, 'spagetti');
@@ -114,21 +113,12 @@ void main() {
     'Large text on narrow phone and skip without changing preferences',
     (t) async {
       await phone(t, scale: 1.5);
-      await t.scrollUntilVisible(
-        find.text('Koyu'),
-        90,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Koyu'));
-      await t.pumpAndSettle();
       await t.tap(find.text('Devam et'));
       await t.pumpAndSettle();
       await t.drag(find.byType(ListView).first, const Offset(0, -360));
       await t.pumpAndSettle();
       await t.tap(find.text('Atla'));
       await t.pumpAndSettle();
-      expect(s.dark, isFalse);
       expect(s.introduced, isTrue);
       expect(find.byType(Home), findsOneWidget);
       expect(t.takeException(), isNull);

@@ -46,21 +46,21 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
       body: ListView(padding: EdgeInsets.zero, children: [
         // Canlı gösterim
         Container(
-          color: MFColors.blaze,
+          color: MFColors.accent,
           padding: EdgeInsets.fromLTRB(8, top + 4, 8, 0),
           child: Column(children: [
             Row(children: [
               IconButton(
                 tooltip: 'Geri',
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.paper),
+                icon: const Icon(Icons.arrow_back_rounded, color: MFColors.text),
               ),
               const Spacer(),
               IconButton(
                 tooltip: _playing ? 'Durdur' : 'Oynat',
                 onPressed: () => setState(() => _playing = !_playing),
                 icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: MFColors.paper),
+                    color: MFColors.text),
               ),
             ]),
             SizedBox(
@@ -68,8 +68,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               child: ExerciseAnimation(
                 exerciseId: e.id,
                 playing: _playing,
-                figure: MFColors.paper,
-                accent: MFColors.ink,
+                figure: MFColors.text,
+                accent: MFColors.bg,
               ),
             ),
             const SizedBox(height: 18),
@@ -136,10 +136,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                     height: 28,
                     alignment: Alignment.center,
                     decoration:
-                        const BoxDecoration(color: MFColors.ink, shape: BoxShape.circle),
+                        const BoxDecoration(color: MFColors.accent, shape: BoxShape.circle),
                     child: Text('${i + 1}',
                         style: const TextStyle(
-                            color: MFColors.paper, fontWeight: FontWeight.w900, fontSize: 13)),
+                            color: MFColors.text, fontWeight: FontWeight.w900, fontSize: 13)),
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Text(e.steps[i], style: MFText.body)),
@@ -149,16 +149,16 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               margin: const EdgeInsets.only(top: 4, bottom: 32),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: MFColors.peach,
+                color: MFColors.tile,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.tips_and_updates_rounded, color: MFColors.ember),
+                const Icon(Icons.tips_and_updates_rounded, color: MFColors.textSoft),
                 const SizedBox(width: 12),
                 Expanded(
                     child: Text(e.tip,
                         style: MFText.body.copyWith(
-                            color: MFColors.ember, fontWeight: FontWeight.w700))),
+                            color: MFColors.textSoft, fontWeight: FontWeight.w700))),
               ]),
             ),
           ]),
@@ -184,7 +184,7 @@ class _Stepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget btn(IconData icon, VoidCallback f, bool primary, String tip) => Material(
-          color: primary ? MFColors.blaze : MFColors.peach,
+          color: primary ? MFColors.accent : MFColors.tile,
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),
@@ -194,7 +194,7 @@ class _Stepper extends StatelessWidget {
               child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(icon, color: primary ? MFColors.paper : MFColors.ember)),
+                  child: Icon(icon, color: primary ? MFColors.text : MFColors.textSoft)),
             ),
           ),
         );

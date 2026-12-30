@@ -169,7 +169,7 @@ class _PageAlbumState extends State<PageAlbum> {
                     ),
                     gradient: LinearGradient(
                       stops: const [0, .022, .056, 1],
-                      colors: [line, wash(tone(c), .18), snow, snow],
+                      colors: [line, wash(MFColors.bright, .18), snow, snow],
                     ),
                     boxShadow: shadow,
                   ),

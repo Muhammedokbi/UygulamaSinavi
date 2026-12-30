@@ -12,7 +12,7 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
   final camera = trackSpecFor(e.id, e.pattern) != null;
   final together = await showModalBottomSheet<bool>(
     context: context,
-    backgroundColor: MFColors.cream,
+    backgroundColor: MFColors.bg,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
@@ -34,7 +34,7 @@ Future<void> openExercise(BuildContext context, Exercise e) async {
               height: 76,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                  color: MFColors.peach, borderRadius: BorderRadius.circular(20)),
+                  color: MFColors.tile, borderRadius: BorderRadius.circular(20)),
               child: ExerciseAnimation(exerciseId: e.id, strokeScale: 1.1),
             ),
             const SizedBox(width: 14),
@@ -95,7 +95,7 @@ class _Choice extends StatelessWidget {
       button: true,
       enabled: !off,
       child: Material(
-        color: dark ? MFColors.ink : MFColors.paper,
+        color: dark ? MFColors.accent : MFColors.surface,
         borderRadius: BorderRadius.circular(22),
         child: InkWell(
           borderRadius: BorderRadius.circular(22),
@@ -107,10 +107,10 @@ class _Choice extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                    color: off ? MFColors.line : (dark ? MFColors.blaze : MFColors.peach),
+                    color: off ? MFColors.line : (dark ? MFColors.bright : MFColors.tile),
                     borderRadius: BorderRadius.circular(17)),
                 child: Icon(off ? Icons.lock_rounded : icon,
-                    color: off ? MFColors.inkSoft : (dark ? MFColors.paper : MFColors.ember),
+                    color: off ? MFColors.textSoft : (dark ? MFColors.text : MFColors.textSoft),
                     size: 28),
               ),
               const SizedBox(width: 14),
@@ -121,16 +121,16 @@ class _Choice extends StatelessWidget {
                           fontSize: 18,
                           fontWeight: FontWeight.w900,
                           color: dark
-                              ? MFColors.paper
+                              ? MFColors.text
                               : off
-                                  ? MFColors.inkSoft
-                                  : MFColors.ink)),
+                                  ? MFColors.textSoft
+                                  : MFColors.text)),
                   const SizedBox(height: 2),
                   Text(text,
                       style: TextStyle(
                           fontSize: 13,
                           height: 1.35,
-                          color: dark ? MFColors.apricot : MFColors.inkSoft)),
+                          color: dark ? MFColors.textSoft : MFColors.textSoft)),
                 ]),
               ),
             ]),

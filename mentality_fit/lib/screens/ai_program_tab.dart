@@ -13,19 +13,6 @@ class AiProgramTab extends StatelessWidget {
   const AiProgramTab({super.key});
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      const SafeArea(
-        bottom: false,
-        child: Padding(padding: EdgeInsets.fromLTRB(20, 16, 20, 4), child: _GameCard()),
-      ),
-      Expanded(
-        child: MediaQuery.removePadding(
-            context: context, removeTop: true, child: _program()),
-      ),
-    ]);
-  }
-
-  Widget _program() {
     const body = _AiProgramBody();
     if (!aiProgramLocked) return body;
     return const ComingSoonOverlay(
@@ -36,31 +23,6 @@ class AiProgramTab extends StatelessWidget {
       child: body,
     );
   }
-}
-
-/// Oyunun yeri. Oyun eklenince bu kart onu açacak.
-class _GameCard extends StatelessWidget {
-  const _GameCard();
-  @override
-  Widget build(BuildContext context) => const MFCard(
-        color: MFColors.blaze,
-        child: Row(children: [
-          Icon(Icons.sports_esports_rounded, color: MFColors.paper, size: 52),
-          SizedBox(width: 16),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Oyun',
-                  style: TextStyle(
-                      color: MFColors.paper, fontSize: 24, fontWeight: FontWeight.w900)),
-              SizedBox(height: 2),
-              Text('Set aralarında oynanacak oyun burada açılacak.',
-                  style: TextStyle(color: MFColors.paper, fontSize: 14, height: 1.35)),
-              SizedBox(height: 10),
-              FutureBadge(text: 'Hazırlanıyor'),
-            ]),
-          ),
-        ]),
-      );
 }
 
 class _AiProgramBody extends StatefulWidget {
@@ -93,7 +55,7 @@ class _AiProgramBodyState extends State<_AiProgramBody> {
     return SafeArea(
       child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
         const Text('AI Program',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.ink)),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MFColors.text)),
         const SizedBox(height: 16),
         MFCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -138,7 +100,7 @@ class _AiProgramBodyState extends State<_AiProgramBody> {
         if (_program.isEmpty)
           const MFCard(
               child: Text('Örnek program: Gün 1 İtiş, Gün 2 Çekiş, Gün 3 Bacak',
-                  style: TextStyle(color: MFColors.inkSoft))),
+                  style: TextStyle(color: MFColors.textSoft))),
       ]),
     );
   }
