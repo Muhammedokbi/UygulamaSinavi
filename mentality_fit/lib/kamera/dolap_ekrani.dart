@@ -93,13 +93,14 @@ class _DolapEkraniState extends State<DolapEkrani> {
             ? const Center(child: CircularProgressIndicator())
             : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
                 if (_fotolar.isEmpty) ...[
-                  const Icon(Icons.kitchen_rounded, size: 56, color: MFColors.bright),
+                  const FotoKapak(
+                      foto: 'assets/kamera/raf.webp',
+                      boy: 260,
+                      ad: 'Kapağı aç, rafları çek',
+                      alt: 'Her rafı ayrı ve yakından çek'),
                   const SizedBox(height: 14),
-                  Text('Dolabın kapağını aç, rafları çek', style: MFText.title),
-                  const SizedBox(height: 8),
                   Text(
-                      'Her rafı ayrı ve yakından çekersen daha çok şey bulurum. Sebze ve meyveyi '
-                      'görüntüsünden, paketleri üstündeki yazıdan tanırım.',
+                      'Sebze ve meyveyi görüntüsünden, paketleri üstündeki yazıdan tanırım.',
                       style: MFText.body),
                   const SizedBox(height: 20),
                 ] else ...[

@@ -1,15 +1,17 @@
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:material_ui/material_ui.dart';
 
+import '../data/ornekler.dart';
 import '../data/store.dart';
 import '../data/topluluk.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
-import '../widgets/exercise_animation.dart';
 import 'compare_screen.dart';
 import 'compose_screen.dart';
 import 'media_profile_screen.dart';
 import 'media_search_screen.dart';
 import 'mode_sheet.dart';
+import 'ornek_ekranlari.dart';
 import 'post_card.dart';
 import 'ranking_page.dart';
 
@@ -26,6 +28,7 @@ class _MediaListTabState extends State<MediaListTab> {
   static const _tags = ['', 'antrenman', 'yemek'];
   bool _ranking = false;
   int _tab = 0;
+  bool _dockAcik = true; // aşağı kaydırırken çubuk çekilir
   final _scroll = ScrollController();
 
   @override
@@ -40,6 +43,7 @@ class _MediaListTabState extends State<MediaListTab> {
   }
 
   void _openFeed() {
+    _dockAcik = true;
     if (!_ranking && _scroll.hasClients) {
       _scroll.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
     }
@@ -89,20 +93,35 @@ class _MediaListTabState extends State<MediaListTab> {
         SizedBox(height: top),
         _header(),
         Expanded(
+          child: NotificationListener<UserScrollNotification>(
+          onNotification: (n) {
+            if (n.metrics.axis == Axis.vertical && n.direction != ScrollDirection.idle) {
+              final acik = n.direction == ScrollDirection.forward;
+              if (acik != _dockAcik) setState(() => _dockAcik = acik);
+            }
+            return false;
+          },
           child: _ranking
               ? ListView(
                   padding: const EdgeInsets.only(bottom: 110), children: const [RankingPage()])
               : _feed(StoreScope.of(context)),
-        ),
+        )),
       ]),
-      Positioned(left: 0, right: 0, bottom: 14, child: Center(child: _dock())),
+      Positioned(left: 0, right: 0, bottom: 14, child: IgnorePointer(
+            ignoring: !_dockAcik,
+            child: AnimatedSlide(
+              duration: const Duration(milliseconds: 200),
+              offset: Offset(0, _dockAcik ? 0 : 2),
+              child: Center(child: _dock()),
+            ),
+          )),
     ]));
   }
 
   Widget _header() => SizedBox(
-        height: 60,
+        height: 54,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(children: [
             Semantics(
               button: true,
@@ -110,24 +129,34 @@ class _MediaListTabState extends State<MediaListTab> {
               child: GestureDetector(
                 onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const MediaProfileScreen())),
-                child: const Avatar(size: 38),
+                child: const Avatar(size: 34),
               ),
             ),
+            const SizedBox(width: 48),
             Expanded(
               child: Center(
                 child: _ranking
                     ? Text('Sıralama', style: MFText.heading)
-                    : const SizedBox.square(dimension: 40, child: MFLogo()),
+                    : const SizedBox.square(dimension: 36, child: MFLogo()),
               ),
             ),
             SizedBox(
-              width: 38,
+              width: 41,
               child: IconButton(
                   tooltip: 'Paylaşımlarda ara',
                   padding: EdgeInsets.zero,
                   onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const MediaSearchScreen())),
-                  icon: Icon(Icons.search_rounded, size: 27, color: MFColors.text)),
+                  icon: Icon(Icons.search_rounded, size: 25, color: MFColors.text)),
+            ),
+            SizedBox(
+              width: 41,
+              child: IconButton(
+                  tooltip: 'Mesajlar',
+                  padding: EdgeInsets.zero,
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const MesajlarEkrani())),
+                  icon: Icon(Icons.mail_outline_rounded, size: 25, color: MFColors.text)),
             ),
           ]),
         ),
@@ -138,8 +167,8 @@ class _MediaListTabState extends State<MediaListTab> {
         elevation: 6,
         shape: const StadiumBorder(side: BorderSide(color: MFDark.line)),
         child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Row(mainAxisSize: MainAxisSize.min, spacing: 10, children: [
+          padding: const EdgeInsets.all(5),
+          child: Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [
             _DockButton(
                 icon: Icons.leaderboard_rounded,
                 label: 'Sıralama',
@@ -159,9 +188,14 @@ class _MediaListTabState extends State<MediaListTab> {
     final tag = _tags[_tab];
     final posts =
         store.posts.reversed.where((p) => tag.isEmpty || p.tag == tag).toList();
-    final rows = <Widget>[
-      for (final p in posts) PostRow(key: ValueKey(p.at), post: p),
-    ];
+    // Kendi paylaşımları ve örnekler, yeniden eskiye karışık sıralanır.
+    final sirali = <(DateTime, Widget)>[
+      for (final p in posts) (p.at, PostRow(key: ValueKey(p.at), post: p)),
+      if (store.ornekGoster)
+        for (final o in ornekPaylasimlar)
+          if (tag.isEmpty || o.post.tag == tag) (o.at, OrnekSatiri(o, key: ValueKey(o.id))),
+    ]..sort((a, b) => b.$1.compareTo(a.$1));
+    final rows = [for (final (_, w) in sirali) w];
     // Uygulamanın kendi kartları paylaşımların arasında, ilk ikisinden sonra durur.
     if (_tab != 2) {
       rows.insertAll(rows.length < 2 ? rows.length : 2, [
@@ -200,7 +234,7 @@ class _MediaListTabState extends State<MediaListTab> {
             onText: () => _push(ComposeScreen(tag: tag)),
             onPhoto: _addPhoto,
             onReady: _push),
-        if (_tab == 2 && posts.isEmpty)
+        if (rows.isEmpty)
           Padding(
             padding: const EdgeInsets.all(28),
             child: Text(
@@ -220,9 +254,9 @@ class _TabsHeader extends SliverPersistentHeaderDelegate {
   final Widget child;
   const _TabsHeader(this.child);
   @override
-  double get minExtent => 50;
+  double get minExtent => 46;
   @override
-  double get maxExtent => 50;
+  double get maxExtent => 46;
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => child;
   @override
@@ -248,7 +282,7 @@ class _DockButton extends StatelessWidget {
           tooltip: label,
           onPressed: onTap,
           style: IconButton.styleFrom(
-              fixedSize: const Size.square(50),
+              fixedSize: const Size.square(46),
               backgroundColor: accent
                   ? MFColors.accent
                   : selected
@@ -275,19 +309,19 @@ class _QuickCompose extends StatelessWidget {
     final names = {for (final s in today.reversed) exerciseById(s.exerciseId).name};
     final volume = today.fold(0.0, (v, s) => v + s.weight * s.reps);
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+      padding: const EdgeInsets.fromLTRB(12, 6, 4, 8),
       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: MFColors.line))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Avatar(size: 44),
-          const SizedBox(width: 12),
+          const Avatar(size: 40),
+          const SizedBox(width: 10),
           Expanded(
             child: InkWell(
               onTap: onText,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text('Bugün ne çalıştın?',
-                    style: TextStyle(fontSize: 18, color: MFColors.textSoft)),
+                    style: TextStyle(fontSize: 17, color: MFColors.textSoft)),
               ),
             ),
           ),
@@ -298,7 +332,7 @@ class _QuickCompose extends StatelessWidget {
         ]),
         if (names.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(left: 56, right: 8, bottom: 2),
+            padding: const EdgeInsets.only(left: 50, right: 8),
             child: ActionChip(
               avatar: const Icon(Icons.fitness_center_rounded, size: 18, color: MFColors.bright),
               label: Text('Bugünkü ${today.length} seti paylaş'),
@@ -327,8 +361,8 @@ const _appIcon = ClipOval(
   child: ColoredBox(
     color: MFDark.bg,
     child: SizedBox.square(
-      dimension: 44,
-      child: Padding(padding: EdgeInsets.all(7), child: Image(image: AssetImage('assets/logo.png'))),
+      dimension: 40,
+      child: Padding(padding: EdgeInsets.all(6), child: Image(image: AssetImage('assets/logo.png'))),
     ),
   ),
 );
@@ -365,18 +399,9 @@ class _MoveOfDay extends StatelessWidget {
       children: [
         PostText('${e.name}: ${e.steps.first}', links: false),
         const SizedBox(height: 10),
-        Container(
-          height: 210,
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              color: MFColors.tile, borderRadius: BorderRadius.circular(20)),
-          child: ExerciseAnimation(exerciseId: e.id),
-        ),
-        const SizedBox(height: 10),
-        StatStrip(stats: [
-          ('Kas grubu', e.muscle),
+        ExerciseCard(e, stats: [
           if (e.level.isNotEmpty) ('Düzey', e.level),
+          if (e.equipment.isNotEmpty) ('Ekipman', e.equipment),
         ]),
         _rowButtons([
           (Icons.play_arrow_rounded, 'Hareketi yap', () => openExercise(context, e)),

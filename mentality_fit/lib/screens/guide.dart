@@ -7,7 +7,7 @@ typedef GuideStep = (IconData, String, String);
 
 /// Alt menüdeki bölümlerin öğreticileri; anahtar, bölümün menüdeki adıdır.
 const guides = <String, List<GuideStep>>{
-  'Medya ve Liste': [
+  'Medya': [
     (Icons.home_rounded, 'Akış',
         'Paylaşımların, günün hareketi ve haftanın özeti burada akar. Üstten Antrenman ya da Yemek seç, yuvarlak fotoğrafından profiline gir.'),
     (Icons.add_rounded, 'Paylaş',

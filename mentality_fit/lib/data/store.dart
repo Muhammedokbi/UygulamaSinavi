@@ -282,7 +282,7 @@ class AppStore extends ChangeNotifier {
   static const dailyGoalSets = 5;
   static const glassMl = 250;
   static const _guest = 'misafir';
-  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena', 'agri', 'alisveris', 'urunler'];
+  static const _perUser = ['name', 'goal', 'body', 'sets', 'water', 'meals', 'weights', 'photo', 'posts', 'liste', 'sohbet', 'kocNotu', 'arena', 'agri', 'alisveris', 'urunler', 'ornek'];
 
   _Prefs _prefs = _Prefs(null, {});
   bool onboarded = false;
@@ -309,6 +309,13 @@ class AppStore extends ChangeNotifier {
 
   /// Barkoduyla bilinen ürünler: internetten bulunan ya da etiketinden girilen.
   final Map<String, Besin> urunler = {};
+
+  /// Medya'daki örnek kişi ve paylaşımlar gösterilsin mi.
+  bool ornekGoster = true;
+  final Set<String> ornekBegeni = {};
+
+  /// Örnek paylaşımların altına ve örnek sohbetlere yazılanlar; kimseye gitmez.
+  final Map<String, List<PostReply>> ornekYazi = {};
 
   /// Koçla sohbet, eskiden yeniye.
   final List<KocMesaji> chat = [];
@@ -456,6 +463,20 @@ class AppStore extends ChangeNotifier {
       ..clear()
       ..addAll(list('posts', Post.fromJson));
     listCountry = signedIn ? _prefs.getString(_k('liste')) : null;
+    final o = signedIn ? _prefs.getString(_k('ornek')) : null;
+    final oj = o == null ? const <String, dynamic>{} : jsonDecode(o) as Map<String, dynamic>;
+    ornekGoster = oj['g'] as bool? ?? true;
+    ornekBegeni
+      ..clear()
+      ..addAll((oj['b'] as List? ?? const []).cast<String>());
+    ornekYazi
+      ..clear()
+      ..addAll({
+        for (final e in (oj['y'] as Map? ?? const {}).entries)
+          e.key as String: [
+            for (final r in e.value as List) PostReply.fromJson(r as Map<String, dynamic>)
+          ]
+      });
     alisverisler
       ..clear()
       ..addAll(list('alisveris', Alisveris.fromJson));
@@ -600,6 +621,39 @@ class AppStore extends ChangeNotifier {
     if (i < 0) return;
     posts[i] = p;
     await _savePosts();
+  }
+
+  Future<void> setOrnekGoster(bool on) {
+    ornekGoster = on;
+    return _saveOrnek();
+  }
+
+  Future<void> begenOrnek(String id) {
+    if (!ornekBegeni.remove(id)) ornekBegeni.add(id);
+    return _saveOrnek();
+  }
+
+  Future<void> yazOrnek(String yer, String text) {
+    (ornekYazi[yer] ??= []).add(PostReply(DateTime.now(), text));
+    return _saveOrnek();
+  }
+
+  Future<void> silOrnek(String yer, PostReply r) {
+    ornekYazi[yer]?.remove(r);
+    return _saveOrnek();
+  }
+
+  Future<void> _saveOrnek() async {
+    await _prefs.put({
+      _k('ornek'): jsonEncode({
+        'g': ornekGoster,
+        'b': ornekBegeni.toList(),
+        'y': {
+          for (final e in ornekYazi.entries) e.key: [for (final r in e.value) r.toJson()]
+        },
+      })
+    });
+    notifyListeners();
   }
 
   Post? postAt(DateTime at) => posts.where((p) => p.at == at).firstOrNull;

@@ -11,6 +11,9 @@ class Post {
   final List<String> files; // uygulama klasöründeki fotoğraf dosyaları
   final List<Uint8List> bytes; // dosya sistemi yoksa fotoğrafların kendisi
 
+  /// Uygulamanın içindeki hazır fotoğraflar; yalnızca örnek paylaşımlarda.
+  final List<String> assets;
+
   /// Paylaşım anında karta eklenen bilgiler: (ad, değer).
   final List<(String, String)> stats;
 
@@ -38,6 +41,7 @@ class Post {
       this.text = '',
       this.files = const [],
       this.bytes = const [],
+      this.assets = const [],
       this.stats = const [],
       this.dates = const [],
       this.tag = '',
@@ -48,7 +52,7 @@ class Post {
       this.liked = false,
       this.pinned = false});
 
-  int get photoCount => files.length + bytes.length;
+  int get photoCount => files.length + bytes.length + assets.length;
   bool get hasPhoto => photoCount > 0;
   bool get isComparison => dates.length == 2 && photoCount == 2;
 
