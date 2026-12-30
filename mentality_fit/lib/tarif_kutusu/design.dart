@@ -31,7 +31,7 @@ Duration pace(BuildContext c, [int ms = 240]) =>
     Duration(milliseconds: still(c) ? 0 : ms);
 const bounce = BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
 const shadow = [
-  BoxShadow(color: Color(0x0d0b0720), blurRadius: 18, offset: Offset(0, 6)),
+  BoxShadow(color: Color(0x0d000000), blurRadius: 18, offset: Offset(0, 6)),
 ];
 Widget glyph(String name, {Color? color, double size = 22}) => SvgPicture.asset(
   'assets/tarif_kutusu/images/glyph_$name.svg',
@@ -123,7 +123,7 @@ Widget glass(BuildContext c, Widget child, {double radius = 34}) {
       borderRadius: rad(radius),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x230b0720),
+          color: Color(0x23000000),
           blurRadius: 23,
           offset: Offset(0, 7),
         ),

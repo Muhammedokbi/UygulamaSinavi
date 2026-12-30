@@ -204,9 +204,9 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                     style: TextStyle(
                         color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
                 const Spacer(),
-                _Count(value: s?.good ?? 0, label: 'doğru', color: MFColors.accent),
+                _Count(value: s?.good ?? 0, label: 'doğru', color: const Color(0xFF2E7D32)),
                 const SizedBox(width: 8),
-                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFColors.surface),
+                _Count(value: s?.partial ?? 0, label: 'yanlış', color: MFColors.accent),
               ]),
               const SizedBox(height: 6),
               SizedBox(
@@ -285,7 +285,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                   value: s?.progress ?? 0,
                   minHeight: 10,
                   backgroundColor: MFColors.tile,
-                  color: (s?.progress ?? 0) >= .95 ? const Color(0xFF81D68A) : MFColors.bright,
+                  color: (s?.progress ?? 0) >= .95 ? const Color(0xFF81D68A) : MFColors.text,
                 ),
               ),
               const SizedBox(height: 12),
@@ -396,7 +396,7 @@ class _SkeletonPainter extends CustomPainter {
     }
 
     final bone = Paint()
-      ..color = good ? const Color(0xFF4CAF50) : MFColors.bright
+      ..color = good ? const Color(0xFF4CAF50) : MFColors.text
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
     final fault = Paint()

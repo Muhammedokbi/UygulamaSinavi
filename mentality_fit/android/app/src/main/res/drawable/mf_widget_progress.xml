@@ -2,14 +2,14 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
-            <solid android:color="#666A2FC8" />
+            <solid android:color="#FF383838" />
             <corners android:radius="6dp" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="#FF9D71E8" />
+                <solid android:color="#FFD30000" />
                 <corners android:radius="6dp" />
             </shape>
         </clip>

@@ -231,7 +231,7 @@ class _CompareState extends State<Compare> {
                       bar(
                         context,
                         m == null || m == 0 ? 0 : (v ?? 0) / m,
-                        i == 0 ? tone(context) : const Color(0xff6a2fc8),
+                        i == 0 ? tone(context) : const Color(0xffd30000),
                       ),
                     ],
                   ),

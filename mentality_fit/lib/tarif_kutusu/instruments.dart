@@ -33,7 +33,7 @@ class Tray extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: rad(34),
                 border: Border.all(
-                  color: hover ? tone(c) : const Color(0xff6a2fc8),
+                  color: hover ? tone(c) : const Color(0xffd30000),
                 ),
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,

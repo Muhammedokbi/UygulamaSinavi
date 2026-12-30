@@ -111,7 +111,7 @@ class _Item extends StatelessWidget {
   const _Item({required this.tab, required this.selected, required this.onTap});
   @override
   Widget build(BuildContext context) {
-    final color = selected ? MFColors.bright : MFColors.textSoft;
+    final color = selected ? MFColors.text : MFColors.textSoft;
     return Semantics(
       button: true,
       selected: selected,
@@ -123,10 +123,16 @@ class _Item extends StatelessWidget {
           height: 58,
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Stack(clipBehavior: Clip.none, children: [
-              Icon(selected ? tab.activeIcon : tab.icon, color: color, size: 26),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+                decoration: BoxDecoration(
+                    color: selected ? MFColors.accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(14)),
+                child: Icon(selected ? tab.activeIcon : tab.icon, color: color, size: 24),
+              ),
               if (tab.locked)
                 const Positioned(
-                  right: -7,
+                  right: 0,
                   top: -4,
                   child: CircleAvatar(
                     radius: 7,
@@ -171,9 +177,9 @@ class _CenterItem extends StatelessWidget {
             width: 60,
             height: 60,
             decoration: BoxDecoration(
-              color: selected ? MFColors.bright : MFColors.accent,
+              color: MFColors.accent,
               shape: BoxShape.circle,
-              border: Border.all(color: MFColors.bg, width: 4),
+              border: Border.all(color: selected ? MFColors.text : MFColors.bg, width: selected ? 3 : 4),
             ),
             child: Icon(tab.activeIcon, color: MFColors.text, size: 28),
           ),
@@ -181,7 +187,7 @@ class _CenterItem extends StatelessWidget {
           Text(tab.label,
               style: TextStyle(
                   fontSize: 11,
-                  color: selected ? MFColors.bright : MFColors.textSoft,
+                  color: selected ? MFColors.text : MFColors.textSoft,
                   fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
         ]),
       ),

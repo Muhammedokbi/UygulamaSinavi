@@ -215,7 +215,7 @@ class _TogetherCard extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                  color: MFColors.bright, borderRadius: BorderRadius.circular(18)),
+                  color: MFColors.bg, borderRadius: BorderRadius.circular(18)),
               child: const Icon(Icons.videocam_rounded, color: MFColors.text, size: 30),
             ),
             const SizedBox(width: 14),
@@ -226,7 +226,7 @@ class _TogetherCard extends StatelessWidget {
                         color: MFColors.text, fontSize: 18, fontWeight: FontWeight.w900)),
                 SizedBox(height: 2),
                 Text('Kamerayı aç, hareketini izleyip doğru tekrarları sayayım.',
-                    style: TextStyle(color: MFColors.textSoft, fontSize: 13, height: 1.35)),
+                    style: TextStyle(color: MFColors.text, fontSize: 13, height: 1.35)),
               ]),
             ),
             const Icon(Icons.chevron_right_rounded, color: MFColors.text),
@@ -252,7 +252,14 @@ class _Hero extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(22, MediaQuery.paddingOf(context).top + 14, 22, 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Image.asset('assets/logo.png', width: 40, height: 40, semanticLabel: 'MENTALITY FIT'),
+          Container(
+            width: 42,
+            height: 42,
+            padding: const EdgeInsets.all(5),
+            decoration:
+                BoxDecoration(color: MFColors.bg, borderRadius: BorderRadius.circular(13)),
+            child: Image.asset('assets/logo.png', semanticLabel: 'MENTALITY FIT'),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text('Merhaba ${store.profile.name}',
@@ -455,7 +462,7 @@ class SetTile extends StatelessWidget {
           ]),
         ),
         const Text('+10 XP',
-            style: TextStyle(color: MFColors.bright, fontWeight: FontWeight.w900)),
+            style: TextStyle(color: MFColors.text, fontWeight: FontWeight.w900)),
         IconButton(
           tooltip: 'Seti sil',
           icon: const Icon(Icons.close_rounded, size: 20, color: MFColors.textSoft),

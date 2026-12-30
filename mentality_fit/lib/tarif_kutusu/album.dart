@@ -69,7 +69,7 @@ class _PhotoAlbumState extends State<PhotoAlbum> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: const Color(0xff0b0720),
+        backgroundColor: const Color(0xff000000),
         body: SafeArea(
           child: Column(
             children: [

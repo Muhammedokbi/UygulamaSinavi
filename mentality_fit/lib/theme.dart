@@ -1,18 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-/// MENTALITY FIT paleti: koyu mor zemin, lavanta metin.
-/// Ana renkler [bg], [surface] ve [text]; diğerleri vurgu içindir.
+/// MENTALITY FIT paleti: siyah zemin, kırmızı vurgu, beyaz metin.
+/// Ana renkler #000000, #D30000, #383838 ve #FFFFFF; [surface] ile [textSoft] ara tonlardır.
 class MFColors {
-  static const bg = Color(0xFF0B0720); // zemin
-  static const surface = Color(0xFF25134D); // kart, alt menü, giriş alanı
-  static const text = Color(0xFFF2E9FF); // metin
-  static const accent = Color(0xFF6A2FC8); // dolgulu düğme ve geniş vurgu yüzeyi
-  static const bright = Color(0xFF9D71E8); // simge, ilerleme çubuğu, seçili öğe
-  static const textSoft = Color(0xFFD1B8FF); // ikincil metin ve bağlantı
+  static const bg = Color(0xFF000000); // zemin
+  static const surface = Color(0xFF1A1A1A); // kart, alt menü, giriş alanı
+  static const text = Color(0xFFFFFFFF); // metin
+  static const accent = Color(0xFFD30000); // dolgulu düğme ve geniş vurgu yüzeyi
+  static const bright = Color(0xFFD30000); // simge ve ilerleme çubuğu; [accent] üstünde kullanılmaz
+  static const textSoft = Color(0xFFC4C4C4); // ikincil metin ve bağlantı
 
-  // Paletin saydam tonları
-  static const tile = Color(0x616A2FC8); // küçük görsellerin zemini
-  static const line = Color(0x596A2FC8); // ayraç
+  static const tile = Color(0xFF383838); // küçük görsellerin zemini
+  static const line = Color(0xFF383838); // ayraç
 }
 
 class MFText {
@@ -29,7 +28,7 @@ class MFText {
 
 ThemeData buildTheme() {
   const scheme = ColorScheme.dark(
-    primary: MFColors.bright,
+    primary: MFColors.text,
     onPrimary: MFColors.bg,
     secondary: MFColors.textSoft,
     onSecondary: MFColors.bg,

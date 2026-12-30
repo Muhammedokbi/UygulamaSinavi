@@ -603,7 +603,7 @@ class _DishFan extends StatelessWidget {
                         width: i == 0 ? d : d * .73,
                         height: i == 0 ? d : d * .73,
                         decoration: BoxDecoration(
-                          color: const Color(0xff6a2fc8),
+                          color: const Color(0xffd30000),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(

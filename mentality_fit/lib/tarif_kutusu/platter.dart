@@ -189,11 +189,11 @@ class _PlatterState extends State<Platter> with TickerProviderStateMixin {
                                           shape: BoxShape.circle,
                                           color: snow,
                                           border: Border.all(
-                                            color: const Color(0xff6a2fc8),
+                                            color: const Color(0xffd30000),
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Color(0x410b0720),
+                                              color: Color(0x41000000),
                                               blurRadius: 19,
                                               offset: Offset(
                                                 -delta * 8,

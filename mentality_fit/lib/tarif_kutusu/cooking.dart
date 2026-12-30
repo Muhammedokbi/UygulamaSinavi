@@ -137,7 +137,7 @@ class _CookingState extends State<Cooking> {
   Widget immersive(BuildContext c, StepData cur, bool last) {
     final id = '${r.id}-$step';
     return Scaffold(
-      backgroundColor: const Color(0xff0b0720),
+      backgroundColor: const Color(0xff000000),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -166,10 +166,10 @@ class _CookingState extends State<Cooking> {
                   end: Alignment.bottomCenter,
                   stops: [0, .32, .62, 1],
                   colors: [
-                    Color(0xaf0b0720),
-                    Color(0x180b0720),
-                    Color(0xe80b0720),
-                    Color(0xff0b0720),
+                    Color(0xaf000000),
+                    Color(0x18000000),
+                    Color(0xe8000000),
+                    Color(0xff000000),
                   ],
                 ),
               ),

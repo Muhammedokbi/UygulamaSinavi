@@ -659,7 +659,7 @@ class _NotebookState extends State<Notebook> {
                                       height: 49,
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
-                                        color: i == date.day ? tone(c) : null,
+                                        color: i == date.day ? fill : null,
                                         borderRadius: rad(16),
                                       ),
                                       child: Column(

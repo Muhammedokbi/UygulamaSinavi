@@ -29,7 +29,7 @@ class Preferences extends StatelessWidget {
             gap(16),
             CupertinoSwitch(
               value: value,
-              activeTrackColor: tone(c),
+              activeTrackColor: fill,
               onChanged: save,
             ),
           ],

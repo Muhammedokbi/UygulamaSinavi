@@ -107,7 +107,7 @@ class _Choice extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                    color: off ? MFColors.line : (dark ? MFColors.bright : MFColors.tile),
+                    color: off ? MFColors.line : (dark ? MFColors.bg : MFColors.tile),
                     borderRadius: BorderRadius.circular(17)),
                 child: Icon(off ? Icons.lock_rounded : icon,
                     color: off ? MFColors.textSoft : (dark ? MFColors.text : MFColors.textSoft),
@@ -130,7 +130,7 @@ class _Choice extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 13,
                           height: 1.35,
-                          color: dark ? MFColors.textSoft : MFColors.textSoft)),
+                          color: dark ? MFColors.text : MFColors.textSoft)),
                 ]),
               ),
             ]),
