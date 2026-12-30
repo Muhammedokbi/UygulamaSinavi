@@ -15,7 +15,6 @@ APK_LINK = "https://github.com/Muhammedokbi/UygulamaSinavi/raw/main/site/mentali
 GALLERY = [
     ("antrenman", "Antrenman"),
     ("hareketler", "Ev ve salon hareketleri"),
-    ("hareket", "Hareket sayfası"),
     ("sen", "Sen"),
     ("birlikte-mi", "Birlikte mi, tek başına mı?"),
     ("yemek", "Yemek"),
@@ -36,7 +35,7 @@ GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
 # Her kadronun yaptığı bölümden üç ekran
 TRIO = {
     "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("sen", "Sen"), ("koc", "MF Koç"), ("medya", "Medya")]),
-    "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("antrenman", "Antrenman"), ("hareketler", "Hareketler"), ("hareket", "Hareket sayfası")]),
+    "SQUAD_TRAIN": ("Antrenman kadrosunun yaptığı ekranlar", [("rehber-squat", "Barla squat"), ("rehber-curl", "Biceps curl"), ("rehber-barfiks", "Barfiks")]),
     "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
     "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-lobi", "Lobi"), ("oyun-savas", "Savaş"), ("oyun-zafer", "Maç sonu")]),
 }
