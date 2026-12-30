@@ -89,11 +89,70 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 /* Yemek */
 .food{background:var(--red);color:#fff;overflow:hidden;padding-bottom:0}
 .food .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
-.social{background:var(--ink)}
 .food p{margin-top:20px}
 .food .t{padding-bottom:clamp(40px,8vw,110px)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-height:620px}
 .pair .phone{align-self:start}.pair .phone:last-child{margin-top:70px}
+
+/* Medya ön izlemesi */
+.social{background:var(--ink);color:#fff}
+.social .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,372px);gap:clamp(32px,7vw,110px);align-items:center}
+.social p{margin-top:20px}
+.feat{margin:26px 0 0;padding:0;list-style:none;max-width:56ch}
+.feat li{padding:12px 0;border-top:1px solid var(--grey)}
+.live{padding:10px;border-radius:50px}
+.app{position:relative;height:720px;border-radius:40px;overflow:hidden;background:var(--cream);color:#000;font-size:15px;line-height:1.4}
+.app button{font:600 15px/1.2 var(--b);color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.app img{border-radius:0}
+.app p{margin:0;max-width:none}
+.scr{height:100%;overflow-y:auto;padding:26px 16px 24px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.rings{display:flex;justify-content:space-evenly;margin-bottom:22px}
+.rings button{display:grid;justify-items:center;gap:6px;font-size:13px;align-content:end}
+.rings i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--sand)}
+.rings .big i{width:70px;height:70px;background:var(--red);color:#fff}
+.rings [aria-pressed=true] i{background:#000;color:#fff}
+.app svg.ic{width:26px;height:26px;fill:currentColor}
+.app h4{font:700 25px/1.1 var(--b);margin:0;letter-spacing:-.01em}
+.mh{display:flex;align-items:center;gap:4px;margin-bottom:14px}.mh div{margin-right:auto}
+.soft{color:var(--grey);font-size:14px}
+.mh button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mh button[aria-pressed=true]{background:#000;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.app .chips button{background:var(--sand);border-radius:10px;min-height:44px;padding:0 14px}
+.app .chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.post{background:var(--sand);border-radius:22px;overflow:hidden;margin-bottom:16px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 6px 10px 14px}.ph>div{margin-right:auto;line-height:1.25}
+.av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;flex:none}
+.ph button{width:44px;height:44px;display:grid;place-items:center;color:var(--grey)}
+.pic{aspect-ratio:1/1;display:flex;gap:3px}.pic img{width:100%;height:100%;object-fit:cover}
+.pic figure{flex:1;margin:0;position:relative;background:var(--tan);display:grid;place-items:center}
+.pic figure svg{width:100%}
+.pic figcaption{position:absolute;left:8px;bottom:8px;background:#000;color:#fff;border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.25}
+.pic figure+figure figcaption{background:var(--red)}
+.pb{padding:12px 14px 14px}.pb .tx{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}.pb.only .tx{font-size:20px;font-weight:600}
+.app .cr{font-size:13px;color:var(--grey);margin-bottom:8px}
+.st{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.st span{background:var(--tan);border-radius:14px;padding:8px 13px;font-size:13px;line-height:1.25}.st b{display:block;font-size:17px}
+.app .go{display:block;width:100%;min-height:50px;border-radius:16px;background:var(--red);color:#fff;font-size:16px;margin-top:14px}
+.app .go:disabled{background:var(--tan);color:var(--grey);cursor:default}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.app .grid button{aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--sand);font-size:13px;padding:0;display:grid;place-items:center;overflow-wrap:anywhere}
+.grid .pic{width:100%;height:100%}.grid figcaption{display:none}.grid img{height:100%}.grid span{padding:6px}
+.rank{background:var(--sand);border-radius:22px;padding:16px;margin:14px 0}
+.rank>div:first-child{display:flex;gap:12px;align-items:center}.rank .av{width:44px;height:44px;font-size:20px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}
+.sheet>div{background:var(--cream);width:100%;max-height:94%;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px}
+.app .opt{display:flex;width:100%;align-items:center;gap:14px;min-height:52px;font-size:17px;text-align:left}.opt svg{color:var(--red)}
+.sheet textarea{width:100%;height:96px;border:2px solid var(--red);border-radius:16px;background:var(--sand);color:#000;font:16px/1.4 var(--b);padding:12px;margin-top:14px;resize:none}
+.app .sheet .pv{width:100%;height:180px;object-fit:cover;border-radius:16px;margin-top:14px}
+.app .x{display:block;margin:6px auto 0;min-height:44px;padding:0 20px}
+.seg{display:flex;width:max-content;margin:0 auto 14px;border:1.5px solid var(--red);border-radius:23px;overflow:hidden}
+.app .seg button{min-height:44px;padding:0 20px}.app .seg [aria-pressed=true]{background:var(--red);color:#fff}
+.card{background:var(--sand);width:78%;margin:0 auto;overflow:hidden}.card .lg{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600;font-size:14px}.card .lg svg{width:36px}
+.card.story{background:var(--cream);box-shadow:0 0 0 1px var(--tan);width:62%;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:center}
+.card.story figcaption{font-size:11px;left:4px;bottom:4px;padding:3px 7px;border-radius:9px;white-space:nowrap}.card.story .cr{font-size:11px}
+.card.story .pic{aspect-ratio:auto;height:128px;flex:none}.card.story figure{align-items:start}.card.story figure svg{height:92px}.card.story .lg{padding:8px 12px}.card.story .st span{padding:4px 8px}.card.story .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card.story .pb{padding:8px 12px}.card.story .st{gap:5px;margin-top:8px}.card.story .st b{font-size:14px}.card.story .st span{font-size:11px;padding:6px 9px}.card .pb .tx{font-size:14px}
+.app .hint{font-size:14px;color:var(--grey);margin-top:12px;text-align:center}
+.app :focus-visible{outline-color:#000;outline-offset:2px}
 
 /* Tema */
 .theme{background:var(--sand)}
@@ -154,7 +213,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 @media(max-width:860px){
   body{font-size:17px}
   nav{display:none}
-  .hero .g,.cam .g,.get .g,.theme .g,.food .g{grid-template-columns:minmax(0,1fr)}
+  .hero .g,.cam .g,.get .g,.theme .g,.food .g,.social .g{grid-template-columns:minmax(0,1fr)}
   .hero .t{padding-block:14px 0}
   .hero .g{gap:30px}
   .duo{min-height:0;height:min(112vw,560px)}
@@ -163,6 +222,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day{grid-template-columns:minmax(0,1fr);max-width:440px}
   .day .crop{aspect-ratio:1/.95}
+  .live{width:min(372px,100%);margin-inline:auto}
   .food .t{padding-bottom:0}.pair{gap:14px;max-height:92vw}.pair .phone:last-child{margin-top:40px}
   .next ul,.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
   .cmp{width:min(300px,100%);margin-inline:auto}
@@ -246,9 +306,23 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Krem ve karanlık tema arasında kaydır"></div>
 </div></section>
 
-<section class="food social" id="medya"><div class="in g">
-  <div class="t"><h2>Seriler listede, paylaşımlar medyada</h2><p>Sıralama; ülke, boy, kilo, antrenman serisi ve su serisini gösterir. Listeye girmeden önce onay sorulur, isim ve fotoğraf listeye yazılmaz.</p><p>Artıya basınca fotoğraf ya da yazı eklenir. Paylaşımlar telefonda durur, istenirse kart olarak arkadaşlara gönderilir.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:siralama}}" width="780" height="1688" loading="lazy" alt="Sıralama: ülke, boy, kilo, antrenman serisi ve su serisi"></div><div class="phone"><img src="{{IMG:medya}}" width="780" height="1688" loading="lazy" alt="Medya: paylaşılan yazılar ve Arkadaşlara gönder düğmesi"></div></div>
+<section class="social" id="medya"><div class="in g">
+  <div class="t"><h2>Seriler listede, paylaşımlar medyada</h2>
+    <p>Buradaki telefon bir ön izleme, dokununca çalışır. Artıyla yazı ya da fotoğraf eklenebilir, kart ve hikaye boyu denenebilir.</p>
+    <ul class="feat">
+      <li><b>Dört fotoğrafa kadar</b> tek paylaşım, akış ya da ızgara görünümü</li>
+      <li><b>Öncesi ve sonrası</b> iki fotoğrafı tarihleriyle yan yana koyar</li>
+      <li><b>Her yerden paylaşma</b> tarif, hareket, günün setleri ve yenenler için</li>
+      <li><b>Sıralama</b> ülke, boy, kilo, antrenman serisi ve su serisini gösterir, girmeden önce onay sorulur</li>
+    </ul>
+    <p>Uygulamada paylaşımlar telefonda durur, arkadaşlara kart olarak gönderilir.</p>
+    <p class="tiny">Ön izlemedeki paylaşımlar örnektir. Eklenen yazı ve fotoğraf bu sayfadan çıkmaz, sayfa yenilenince silinir.</p>
+  </div>
+  <div class="phone live"><div class="app" id="app" role="group" aria-label="Medya bölümünün ön izlemesi">
+    <div class="scr" id="scr" tabindex="0" aria-label="Ön izleme içeriği"></div>
+    <div class="sheet" id="sheet" hidden></div>
+    <input type="file" id="pick" accept="image/*" hidden>
+  </div></div>
 </div></section>
 
 <section class="shots" id="ekranlar">
@@ -303,7 +377,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
 </main>
-<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Sütlaç fotoğrafı: stu_spivack, Wikimedia Commons, CC BY-SA 2.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
+<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Ön izlemedeki yemek fotoğrafları: Sara Goldsmith (CC BY 2.0) ve E4024 (CC BY-SA 4.0), Wikimedia Commons, kırpıldı. Sütlaç fotoğrafı: stu_spivack, Wikimedia Commons, CC BY-SA 2.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
 
 <script>
 {
@@ -349,6 +423,64 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   if(run)requestAnimationFrame(loop);else{$('play').textContent='Oynat';restart(true)}
   $('barp').onclick=e=>{const off=$('bar').classList.toggle('off');e.currentTarget.setAttribute('aria-label',off?'Kayan yazıyı oynat':'Kayan yazıyı durdur')};
   $('cmpr').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
+}
+{
+  // Medya bölümünün ön izlemesi. Her şey bellekte durur, hiçbir yere gönderilmez.
+  const $=id=>document.getElementById(id),app=$('app'),scr=$('scr'),sheet=$('sheet'),pick=$('pick');
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const I={rank:'M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z',plus:'M10.700 4h2.600v6.700H20v2.600h-6.700V20h-2.600v-6.700H4v-2.600h6.700z',media:'M7 3h14v14H7zM3 7h2v12h12v2H3zM9 15h10l-3.500-5-2.500 3.500-1.500-2z',feed:'M4 4h16v7H4zM4 13h16v7H4z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',del:'M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z',cam:'M9 4h6l1.500 2.500H21V20H3V6.500h4.500zM12 9a4 4 0 100 8 4 4 0 000-8z',pen:'M4 16.500V20h3.500L18 9.500 14.500 6zM16 4.500L19.500 8 21 6.500 17.500 3z'};
+  const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${I[n]}"/></svg>`;
+  const fig=p=>{const l=(a,b,w)=>`<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}" stroke-width="${w}"/>`;return `<svg viewBox="14 4 76 96" aria-hidden="true"><g stroke="#000" stroke-linecap="round">${l(1,4,7)+l(4,5,5)+l(5,6,5)+l(1,2,5)+l(2,3,5)}</g><circle cx="${p[0][0]}" cy="${p[0][1]}" r="6"/></svg>`};
+  const A=[[55,24.5],[53,35.5],[60.5,43],[67,49.5],[43,61.5],[58,73],[50,92]],B=[[60,36],[56,46],[68,46],[80,45],[36,68],[64,72],[50,92]];
+  let n=3,posts=[
+    {id:1,tag:'yemek',day:'Bugün, 16.02',img:"{{IMG:yemek-bezelye}}",alt:'Bezelye çorbası',cr:'Fotoğraf: Sara Goldsmith, Wikimedia Commons, CC BY 2.0',tx:'Bezelye çorbası yaptım, çok beğendim.',st:[['153 kcal','Kalori'],['6 g','Protein'],['29 dk','Hazırlama']]},
+    {id:2,tag:'antrenman',day:'Dün, 19.40',cmp:1,tx:'Squat derinliği dört haftada buraya geldi.',st:[['12 gün','Antrenman serisi']]},
+    {id:3,tag:'yemek',day:'28 Aralık 2026, 10.15',img:"{{IMG:yemek-menemen}}",alt:'Menemen',cr:'Fotoğraf: E4024, Wikimedia Commons, CC BY-SA 4.0',tx:'Pazar menemeni.',st:[['5 gün','Su serisi']]}
+  ],page='media',grid=false,tag='',photo='',ret=null;
+  const pic=p=>p.cmp?`<div class="pic"><figure>${fig(A)}<figcaption><b>Öncesi</b><br>1 Aralık 2026</figcaption></figure><figure>${fig(B)}<figcaption><b>Sonrası</b><br>29 Aralık 2026</figcaption></figure></div>`:p.img?`<div class="pic"><img src="${p.img}" alt="${esc(p.alt||'Eklenen fotoğraf')}"></div>`:'';
+  const body=p=>`<div class="pb${p.img||p.cmp?'':' only'}">${p.cr?`<p class="cr">${p.cr}</p>`:''}${p.tx?`<p class="tx">${esc(p.tx)}</p>`:''}${p.st.length?`<div class="st">${p.st.map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}</div>`:''}</div>`;
+  const pr=(v)=>`aria-pressed="${v}"`;
+  function render(){
+    if(tag&&!posts.some(p=>p.tag===tag))tag='';
+    const list=posts.filter(p=>!tag||p.tag===tag),rank=page==='rank';
+    scr.innerHTML=`<div class="rings"><button type="button" data-a="rank" ${pr(rank)}><i>${ic('rank')}</i>Sıralama</button><button type="button" class="big" data-a="add"><i>${ic('plus')}</i>Ekle</button><button type="button" data-a="media" ${pr(!rank)}><i>${ic('media')}</i>Medya</button></div>`
+    +(rank?`<h4>Sıralama</h4><div class="rank"><div><span class="av">1</span><p><b>Sen</b><br>Türkiye<br><span class="soft">178 cm, 76 kg</span></p></div><div class="st"><span><b>13 gün</b>Antrenman serisi</span><span><b>6 gün</b>Su serisi</span></div></div><p class="soft">Listede şimdilik yalnızca telefonun sahibi görünür. Başka sporcular, liste internete açıldığında burada sıralanacak.</p>`
+    :`<div class="mh"><div><h4>Medya</h4><span class="soft">${posts.length} paylaşım</span></div><button type="button" data-a="feed" aria-label="Akış görünümü" ${pr(!grid)}>${ic('feed')}</button><button type="button" data-a="grid" aria-label="Izgara görünümü" ${pr(grid)}>${ic('grid')}</button></div>`
+      +(posts.some(p=>p.tag)?`<div class="chips">${[['','Tümü'],['yemek','Yemek'],['antrenman','Antrenman']].filter(t=>!t[0]||posts.some(p=>p.tag===t[0])).map(t=>`<button type="button" data-a="tag" data-v="${t[0]}" ${pr(tag===t[0])}>${t[1]}</button>`).join('')}</div>`:'')
+      +(!posts.length?'<p class="soft">Henüz paylaşım yok. Ortadaki artıyla eklenebilir.</p>':grid?`<div class="grid">${list.map(p=>`<button type="button" data-a="open" data-v="${p.id}" aria-label="${esc(p.tx||'Paylaşım')}">${pic(p)||`<span>${esc(p.tx.slice(0,40))}</span>`}</button>`).join('')}</div>`
+      :list.map(p=>`<article class="post" id="po${p.id}"><div class="ph"><span class="av">S</span><div><b>Sporcu</b><br><span class="soft">${p.day}</span></div><button type="button" data-a="del" data-v="${p.id}" aria-label="Paylaşımı sil">${ic('del')}</button></div>${pic(p)}${body(p)}<div style="padding:0 14px 14px"><button type="button" class="go" style="margin:0" data-a="send" data-v="${p.id}">Arkadaşlara gönder</button></div></article>`).join('')));
+  }
+  function open(html,label){if(sheet.hidden)ret=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.a:null;sheet.innerHTML=`<div role="dialog" aria-label="${label}">${html}</div>`;sheet.hidden=false;scr.inert=true;const f=sheet.querySelector('textarea,button');if(f)f.focus({preventScroll:true})}
+  function close(){sheet.hidden=true;sheet.innerHTML='';scr.inert=false;const b=ret&&scr.querySelector(`[data-a="${ret}"]`);if(b)b.focus({preventScroll:true})}
+  function drop(){if(photo){URL.revokeObjectURL(photo);photo=''}}
+  function compose(){
+    open(`<h4>Yeni paylaşım</h4>${photo?`<img class="pv" src="${photo}" alt="Seçilen fotoğraf">`:''}<textarea id="ptx" maxlength="500" aria-label="Paylaşım yazısı" placeholder="Bugün nasıl geçti?"></textarea><p style="margin:12px 0 8px"><b>Karta eklensin</b></p><div class="chips"><button type="button" data-a="st" data-v="13 gün|Antrenman serisi" ${pr(true)}>Antrenman serisi: 13 gün</button><button type="button" data-a="st" data-v="6 gün|Su serisi" ${pr(true)}>Su serisi: 6 gün</button></div><button type="button" class="go" data-a="save" ${photo?'':'disabled'}>Medyaya ekle</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Yeni paylaşım');
+    $('ptx').oninput=e=>{sheet.querySelector('[data-a=save]').disabled=!photo&&!e.target.value.trim()};
+  }
+  function send(p,story){open(`<div class="seg"><button type="button" data-a="size" data-v="${p.id}|0" ${pr(!story)}>Kart</button><button type="button" data-a="size" data-v="${p.id}|1" ${pr(story)}>Hikaye</button></div><div class="card${story?' story':''}"><div class="lg">{{LOGO_CARD}}MENTALITY FIT</div>${pic(p)}${body(p)}</div><p class="hint">Ön izlemede gönderme kapalı. Uygulamada kart resim olarak hazırlanır, kime gideceği sonraki ekranda seçilir.</p><button type="button" class="x" data-a="close">Kapat</button>`,'Gönderilecek kart')}
+  const byId=v=>posts.find(p=>p.id===+v);
+  app.onclick=e=>{
+    if(e.target===sheet){drop();close();return}
+    const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,a=b.dataset.a;
+    const again=()=>{render();const q=[...scr.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v);if(q)q.focus({preventScroll:true})};
+    if(a==='rank'||a==='media'){page=a;again();scr.scrollTop=0}
+    else if(a==='feed'||a==='grid'){grid=a==='grid';again()}
+    else if(a==='tag'){tag=v;again()}
+    else if(a==='open'){grid=false;render();const q=$('po'+v);scr.scrollTop=q.offsetTop-12;scr.focus({preventScroll:true})}
+    else if(a==='del'){const p=byId(v);if(p.own&&p.img)URL.revokeObjectURL(p.img);posts=posts.filter(x=>x!==p);render();scr.focus({preventScroll:true})}
+    else if(a==='add')open(`<h4 style="margin-bottom:10px">Ne paylaşmak istersin?</h4><button type="button" class="opt" data-a="photo">${ic('cam')}Fotoğraf</button><button type="button" class="opt" data-a="text">${ic('pen')}Yazı</button><button type="button" class="x" data-a="close">Vazgeç</button>`,'Ne paylaşmak istersin?');
+    else if(a==='photo'){pick.value='';pick.click()}
+    else if(a==='text')compose();
+    else if(a==='st')b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+    else if(a==='save'){const t=new Date(),st=[...sheet.querySelectorAll('[data-a=st][aria-pressed=true]')].map(x=>x.dataset.v.split('|'));
+      posts.unshift({id:++n,own:1,tag:'',day:`Bugün, ${String(t.getHours()).padStart(2,'0')}.${String(t.getMinutes()).padStart(2,'0')}`,img:photo,tx:$('ptx').value.trim(),st});photo='';page='media';grid=false;tag='';render();close();scr.scrollTop=0}
+    else if(a==='send')send(byId(v),false);
+    else if(a==='size'){const q=v.split('|');send(byId(q[0]),q[1]==='1');sheet.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+    else if(a==='close'){drop();close()}
+  };
+  app.onkeydown=e=>{if(e.key==='Escape'&&!sheet.hidden){drop();close()}};
+  pick.onchange=()=>{const f=pick.files[0];if(!f||!f.type.startsWith('image/'))return;drop();photo=URL.createObjectURL(f);compose()};
+  render();
 }
 </script>
 </body>

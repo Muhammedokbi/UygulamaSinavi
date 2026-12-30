@@ -23,6 +23,7 @@ GALLERY = [
     ("mutfagim", "Mutfağım"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
+    ("ogretici", "Bölüm öğreticisi"),
     ("widgetlar", "Ana ekran widget'ları"),
     ("antrenman-karanlik", "Karanlık tema"),
 ]
@@ -112,6 +113,7 @@ for key, value in {
     "FONTS": "\n".join([font("Kanit", "kanit", 800, "italic"), font("Barlow", "barlow", 400, "normal"),
                         font("Barlow", "barlow", 600, "normal")]),
     "ICON": "data:image/svg+xml," + urllib.parse.quote(ICON),
+    "LOGO_CARD": logo("#000", "#D30000"),
     "LOGO_RED": logo("#fff", "#000"),
     "GALLERY": "\n".join(
         f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
