@@ -200,6 +200,8 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .bar.off .run{animation-play-state:paused}
 .bar button{position:absolute;right:0;top:0;bottom:0;width:60px;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
 .bar button:focus-visible{outline-offset:-6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:space-evenly;gap:clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,52px)}
+.trio figure{margin:0;text-align:center}.trio figcaption{margin-top:16px;font-weight:600}
 .team .bar button svg{width:24px;margin:0}.bar .pl,.bar.off .pa{display:none}.bar.off .pl{display:inline}
 @keyframes run{to{transform:translateX(-50%)}}
 
@@ -229,6 +231,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .coach .phone{order:1;width:min(340px,100%);margin-inline:auto}
   .live{width:min(372px,100%);margin-inline:auto}
   .food .t{padding-bottom:0}.pair{gap:14px;max-height:92vw}.pair .phone:last-child{margin-top:40px}
+  .trio{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 24px;scroll-padding:20px}.trio figure{flex:0 0 min(58vw,230px);scroll-snap-align:start}
   .next ul,.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
   .cmp{width:min(300px,100%);margin-inline:auto}
   .get .qr{margin-inline:auto}
@@ -368,16 +371,19 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <ul>
 {{SQUAD}}
     </ul>
+{{TRIO_SQUAD}}
     <h3 class="sub">Yemek sekmesi kadrosu</h3>
     <p>Sponsor: Tarif Kutusu</p>
     <ul>
 {{SQUAD_FOOD}}
     </ul>
+{{TRIO_SQUAD_FOOD}}
     <h3 class="sub">Oyun kadrosu</h3>
     <p>Sponsor: Oyun</p>
     <ul>
 {{SQUAD_GAME}}
     </ul>
+{{TRIO_SQUAD_GAME}}
   </div>
 </section>
 
@@ -504,5 +510,6 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   render();
 }
 </script>
+<script>document.querySelectorAll('[data-ayni]').forEach(i=>{i.src=document.querySelector('[data-ilk="'+i.dataset.ayni+'"]').src})</script>
 </body>
 </html>
