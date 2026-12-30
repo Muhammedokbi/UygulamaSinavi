@@ -25,7 +25,7 @@ GALLERY = [
     ("antrenman-karanlik", "Karanlık tema"),
 ]
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
-FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi, Alperen'in tayfası
+FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
 
