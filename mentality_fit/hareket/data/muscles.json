@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "regions": [
+    { "id": "gogus", "name": "Göğüs", "view": "front" },
+    { "id": "sirt", "name": "Sırt", "view": "back" },
+    { "id": "omuz", "name": "Omuz", "view": "front" },
+    { "id": "kol", "name": "Kol", "view": "front" },
+    { "id": "karin", "name": "Karın", "view": "front" },
+    { "id": "kalca", "name": "Kalça", "view": "back" },
+    { "id": "bacak", "name": "Bacak", "view": "front" }
+  ],
+  "muscles": [
+    { "id": "chest", "name": "Göğüs", "region": "gogus" },
+    { "id": "shoulders", "name": "Ön ve yan omuz", "region": "omuz" },
+    { "id": "rear_shoulders", "name": "Arka omuz", "region": "omuz" },
+    { "id": "biceps", "name": "Pazu (biceps)", "region": "kol" },
+    { "id": "triceps", "name": "Arka kol (triceps)", "region": "kol" },
+    { "id": "forearms", "name": "Ön kol ve bilek", "region": "kol" },
+    { "id": "traps", "name": "Trapez", "region": "sirt" },
+    { "id": "lats", "name": "Kanat (lat)", "region": "sirt" },
+    { "id": "lower_back", "name": "Bel", "region": "sirt" },
+    { "id": "abs", "name": "Karın", "region": "karin" },
+    { "id": "obliques", "name": "Yan karın", "region": "karin" },
+    { "id": "glutes", "name": "Kalça", "region": "kalca" },
+    { "id": "quads", "name": "Ön bacak", "region": "bacak" },
+    { "id": "hamstrings", "name": "Arka bacak", "region": "bacak" },
+    { "id": "adductors", "name": "İç bacak", "region": "bacak" },
+    { "id": "calves", "name": "Baldır", "region": "bacak" }
+  ]
+}

@@ -47,9 +47,9 @@ const guides = <String, List<GuideStep>>{
     (Icons.sports_esports_rounded, 'Ejderhanla savaş',
         '"Savaş bul"a dokun, üç yetenekle rakibi yen. Rakibi bilgisayar oynar, internet gerekmez.'),
     (Icons.fitness_center_rounded, 'Gücü spordan gelir',
-        'Setler kuvveti, su ve yemek kayıtları enerjiyi, antrenman serin dayanıklılığı artırır.'),
-    (Icons.emoji_events_rounded, 'Altın ve XP kazan',
-        'Her maçın sonunda ödül gelir. Sonucu Medya\'da paylaşabilirsin.'),
+        'Setler kuvveti, su ve yemek enerjiyi, antrenman günlerin dayanıklılığı kalıcı artırır. Seviye 5, 10 ve 20\'de ejderhan büyür.'),
+    (Icons.storefront_rounded, 'Altınla eşya al',
+        'Savaşlardan altın gelir. Dükkan\'dan miğfer, zırh, renk ya da iksir al, ejderhana tak.'),
   ],
   'Antrenman': [
     (Icons.water_drop_rounded, 'Günün özeti',

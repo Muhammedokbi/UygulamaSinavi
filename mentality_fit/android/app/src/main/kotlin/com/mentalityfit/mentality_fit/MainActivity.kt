@@ -29,7 +29,15 @@ class MainActivity : FlutterActivity() {
                     }
                     // Widget'tan ya da bildirimden eklenen bardaklar.
                     "takeWater" -> result.success(WidgetData.takeWater(applicationContext))
-                    "reminder" -> setReminder(call.arguments as Boolean, result)
+                    "reminder" -> {
+                        val on = call.arguments as Boolean
+                        withNotifications(on, result) { ok -> WaterReceiver.set(applicationContext, on && ok) }
+                    }
+                    // Gün içindeki dakika; -1 kapatır.
+                    "workoutReminder" -> {
+                        val at = call.arguments as Int
+                        withNotifications(at >= 0, result) { ok -> WorkoutReceiver.set(applicationContext, if (ok) at else -1) }
+                    }
                     // Sistemin "ana ekrana ekle" penceresini açar (Android 8+).
                     "pin" -> {
                         val mgr = android.appwidget.AppWidgetManager.getInstance(this)
@@ -55,22 +63,24 @@ class MainActivity : FlutterActivity() {
             }
     }
 
-    private var reminderResult: MethodChannel.Result? = null
+    private var afterPermission: ((Boolean) -> Unit)? = null
 
     /** Android 13 ve sonrasında önce bildirim izni istenir. */
-    private fun setReminder(on: Boolean, result: MethodChannel.Result) {
+    private fun withNotifications(on: Boolean, result: MethodChannel.Result, apply: (Boolean) -> Unit) {
+        val done = { ok: Boolean ->
+            apply(ok)
+            result.success(ok)
+        }
         val ask = on && android.os.Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
             android.content.pm.PackageManager.PERMISSION_GRANTED
         if (ask) {
-            reminderResult?.success(false)
-            reminderResult = result
+            afterPermission?.invoke(false)
+            afterPermission = done
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REMINDER_REQUEST)
             return
         }
-        val ok = !on || WaterReceiver.allowed(this)
-        WaterReceiver.set(applicationContext, on && ok)
-        result.success(ok)
+        done(!on || WaterReceiver.allowed(this))
     }
 
     companion object {
@@ -103,10 +113,8 @@ class MainActivity : FlutterActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REMINDER_REQUEST) {
-            val ok = WaterReceiver.allowed(this)
-            WaterReceiver.set(applicationContext, ok)
-            reminderResult?.success(ok)
-            reminderResult = null
+            afterPermission?.invoke(WaterReceiver.allowed(this))
+            afterPermission = null
             return
         }
         tarif?.onRequestPermissionsResult(requestCode, grantResults)

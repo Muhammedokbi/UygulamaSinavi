@@ -22,6 +22,9 @@ void main() {
       child: MaterialApp(theme: buildTheme(), home: const HomeShell()),
     ));
     await t.pump();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Şimdi değil'));
+    await t.pumpAndSettle();
     // Antrenman sekmesi, testin geniş yazı tipiyle 16 piksel taşıyor; tarif bölümüyle ilgisi yok.
     final overflow = t.takeException();
     expect(overflow, anyOf(isNull, isA<FlutterError>()));

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:arena_core/arena_core.dart';
@@ -7,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mentality_fit/data/store.dart';
 import 'package:mentality_fit/kopru/spor_oyun.dart';
 import 'package:mentality_fit/oyun/battle_screen.dart';
+import 'package:mentality_fit/oyun/dukkan_screen.dart';
+import 'package:mentality_fit/oyun/esya.dart';
 import 'package:mentality_fit/oyun/local_arena.dart';
 import 'package:mentality_fit/oyun/lobby_screen.dart';
 import 'package:mentality_fit/theme.dart';
@@ -26,7 +29,7 @@ void main() {
       await s.addSet(WorkoutSet('squat', 60, 10, DateTime.now()));
     }
     await s.addMeal(MealEntry('Menemen', 203, 11, DateTime.now()));
-    // 6 puan setten, 1 puan yemekten, 3 + 2 puan seri ve haftalık antrenmandan.
+    // 6 puan setten, 1 puan yemekten, 5 puan antrenman gününden.
     expect(petOf(s).toJson(), {'strength': 16, 'energy': 11, 'endurance': 15, 'level': 2});
   });
 
@@ -42,17 +45,65 @@ void main() {
     expect((s.arenaWins, s.arenaCoins, s.arenaXp), (1, 64, 31));
   });
 
-  test('Rakip dengeli: sürekli saldıran oyuncu çoğu maçı kazanır ama hepsini değil', () {
+  test('Seri bozulunca ejderha zayıflamaz', () async {
+    final s = AppStore();
+    await s.load();
+    await s.continueAsGuest();
+    final eski = DateTime.now().subtract(const Duration(days: 30));
+    for (var i = 0; i < 4; i++) {
+      await s.addSet(WorkoutSet('squat', 60, 10, eski.add(Duration(days: i))));
+    }
+    s.water[AppStore.dayKey(eski)] = 20;
+    expect((s.streak, s.waterStreak), (0, 0));
+    expect(petOf(s).toJson(), {'strength': 12, 'energy': 13, 'endurance': 30, 'level': 1});
+  });
+
+  test('Dükkan: altın yetmeden alınmaz, alınan takılır ve saklanır', () async {
+    final s = AppStore();
+    await s.load();
+    await s.continueAsGuest();
+    final buz = esyaBul('buz_migfer')!, kor = esyaBul('kor_migfer')!, iksir = esyaBul('iksir')!;
+    await s.addArenaResult(won: true, coins: 100, xp: 0);
+    await s.esyaAl(buz);
+    expect((s.arenaCoins, s.arenaOwned.length), (100, 0));
+
+    await s.addArenaResult(won: true, coins: 500, xp: 0);
+    await s.esyaAl(buz);
+    await s.esyaAl(buz); // ikinci kez para gitmez
+    await s.esyaAl(kor); // aynı yere takılan eskisini çıkarır
+    await s.esyaAl(iksir);
+    expect((s.arenaCoins, s.takilan.single, s.arenaIksir['iksir']), (90, kor, 1));
+    final pet = petOf(s);
+    expect(kusan(pet, s.takilan).strength, pet.strength + kor.kuvvet);
+    expect(kusan(pet, s.iksirler).strength, pet.strength + 10);
+
+    await s.esyaTak(kor);
+    expect(s.takilan, isEmpty);
+    await s.esyaTak(buz);
+    await s.signOut();
+    expect((s.arenaOwned.length, s.takilan.length, s.arenaIksir.length), (0, 0, 0));
+    await s.continueAsGuest();
+    expect((s.arenaOwned.length, s.takilan.single, s.arenaIksir['iksir']), (2, buz, 1));
+    await s.iksirKullan();
+    await s.iksirKullan();
+    expect(s.arenaIksir, isEmpty);
+  });
+
+  test('Evreler seviyeyle büyür', () {
+    expect([1, 4, 5, 10, 25].map((l) => evreOf(l).boy), [0.7, 0.7, 0.8, 0.9, 1]);
+    expect((sonrakiEvre(9)!.seviye, sonrakiEvre(20)), (10, null));
+  });
+
+  int kazanilan(PetStats pet, {PetStats? taban}) {
     var won = 0;
     for (var seed = 0; seed < 300; seed++) {
       final r = math.Random(seed);
-      const pet = PetStats(strength: 20, energy: 20, endurance: 20, level: 3);
       final b = Battle(
           id: '$seed',
           firstId: LocalArena.playerId,
           firstPet: pet,
           secondId: LocalArena.rivalId,
-          secondPet: rivalFor(pet, r));
+          secondPet: rivalFor(taban ?? pet, r));
       var me = 1.5, rival = 1.5;
       while (!b.isOver) {
         b.tick(0.1);
@@ -68,8 +119,24 @@ void main() {
       }
       if (b.winnerId == LocalArena.playerId) won++;
     }
-    printOnFailure('kazanılan $won / 300');
-    expect(won, inInclusiveRange(150, 270));
+    return won;
+  }
+
+  test('Rakip dengeli: çoğu maç kazanılır ama hepsi değil, eşya işe yarar', () {
+    for (final v in [10, 20, 80]) {
+      final pet = PetStats(strength: v, energy: v, endurance: v, level: 3);
+      final sade = kazanilan(pet);
+      final az = kusan(pet, [esyaBul('buz_migfer')!, esyaBul('dambil')!]);
+      final cok = kusan(pet, [
+        for (final id in ['tac', 'kor_zirh', 'kilic', 'madalya', 'gozluk', 'aura_alev']) esyaBul(id)!
+      ]);
+      final iki = kazanilan(az, taban: rakipTabani(pet, az));
+      final tam = kazanilan(cok, taban: rakipTabani(pet, cok));
+      // ignore: avoid_print
+      print('güç $v: eşyasız $sade, iki eşya $iki, tam donanım $tam / 300');
+      if (v == 20) expect(sade, inInclusiveRange(150, 270));
+      expect(tam, inInclusiveRange(sade + 1, 298));
+    }
   });
 
   testWidgets('Lobiden maça, sonuca ve ödüle', (t) async {
@@ -115,6 +182,25 @@ void main() {
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(BattleScreen), findsNothing);
-    expect(find.textContaining('${s.arenaCoins} altın'), findsOneWidget);
+    expect(find.textContaining('${s.arenaCoins} altın'), findsWidgets);
+
+    // Dükkan: onay sorulur, altın düşer, eşya takılı görünür.
+    unawaited(s.addArenaResult(won: true, coins: 200, xp: 0));
+    final para = s.arenaCoins;
+    await t.pump();
+    await t.ensureVisible(find.textContaining('Dükkan,'));
+    await t.tap(find.textContaining('Dükkan,'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(DukkanScreen), findsOneWidget);
+    await t.drag(find.byType(ListView), const Offset(0, -300));
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.text('120 altın'));
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.text('Satın al'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(s.arenaCoins, para - 120);
+    expect(find.text('Çıkar'), findsOneWidget);
   });
 }

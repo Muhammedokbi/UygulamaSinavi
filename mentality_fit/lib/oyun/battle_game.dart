@@ -5,6 +5,9 @@ import 'package:arena_core/arena_core.dart';
 import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'esya.dart';
+import 'pet_view.dart';
+
 class _Popup {
   _Popup(this.targetId, this.text);
 
@@ -25,9 +28,12 @@ class _Bolt {
 /// Flame world for the battle arena. Renders the server's authoritative
 /// snapshot and purely cosmetic effects. It never decides outcomes.
 class BattleGame extends FlameGame {
-  BattleGame({required this.localPlayerId});
+  BattleGame({required this.localPlayerId, this.look = const PetLook()});
 
   final String localPlayerId;
+
+  /// Oyuncunun ejderhasının üstündekiler; rakip her zaman tam donanımlıdır.
+  final PetLook look;
   BattleSnapshot? _snapshot;
   double _time = 0;
   final Map<String, double> _flash = {};
@@ -45,8 +51,7 @@ class BattleGame extends FlameGame {
     images.prefix = 'assets/oyun/';
     for (final name in [
       'arena',
-      for (final kind in ['ice', 'fire'])
-        for (final layer in _layers) '${kind}_$layer',
+      ...{for (final layer in _layers) 'fire_$layer', for (final (ad, _) in look.katmanlar) ad},
     ]) {
       _art[name] = await images.load('$name.png');
     }
@@ -134,8 +139,7 @@ class BattleGame extends FlameGame {
     final center = _anchor(fighter.playerId);
     final bob = math.sin(_time * 3 + (isLocal ? 0 : 1.6)) * 5;
     final c = center.translate(0, bob);
-    final side = math.min(_spriteSize, size.x * 0.48);
-    final kind = isLocal ? 'ice' : 'fire';
+    final side = math.min(_spriteSize, size.x * 0.48) * evreOf(fighter.pet.level).boy;
     final flash = _flash[fighter.playerId] ?? 0;
 
     canvas.drawOval(
@@ -158,9 +162,14 @@ class BattleGame extends FlameGame {
         BlendMode.srcATop,
       );
     }
-    for (final layer in _layers) {
-      final image = _art['${kind}_$layer'];
+    final flashFilter = paint.colorFilter;
+    final layers = isLocal
+        ? look.katmanlar
+        : [for (final l in _layers) ('fire_$l', null as ColorFilter?)];
+    for (final (layer, tint) in layers) {
+      final image = _art[layer];
       if (image == null) continue;
+      paint.colorFilter = flashFilter ?? tint;
       canvas.drawImageRect(
         image,
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),

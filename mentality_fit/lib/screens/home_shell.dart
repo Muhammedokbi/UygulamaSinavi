@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/store.dart';
 import '../oyun/lobby_screen.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 import '../widgets/avatar.dart';
 import 'coach_tab.dart';
 import 'food_scan_tab.dart';
@@ -10,6 +11,7 @@ import 'guide.dart';
 import 'meal_tab.dart';
 import 'media_list_tab.dart';
 import 'profile_tab.dart';
+import 'workout_reminder.dart';
 import 'workout_tab.dart';
 
 /// Alt menü, soldan sağa: Medya ve Liste, Kamera, Yemek, Sen,
@@ -52,8 +54,28 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) showGuideOnce(context, _tabs[_index].label);
+      _firstLook();
     });
+  }
+
+  /// İlk girişte önce öğretici, sonra bir kez antrenman bildirimi sorusu.
+  Future<void> _firstLook() async {
+    if (!mounted) return;
+    await showGuideOnce(context, _tabs[_index].label);
+    if (!mounted) return;
+    final store = StoreScope.of(context);
+    if (store.workoutReminderAsked) return;
+    final evet = await confirm(context,
+        title: 'Hadi antrenmana diyeyim mi?',
+        text: 'Her gün seçtiğin saatte bildirim gönderirim. O gün set girdiysen gelmez.',
+        action: 'Saat seç',
+        stay: 'Şimdi değil');
+    if (!mounted) return;
+    if (evet) {
+      await askWorkoutReminder(context);
+    } else {
+      await store.setWorkoutReminder(null);
+    }
   }
 
   @override
