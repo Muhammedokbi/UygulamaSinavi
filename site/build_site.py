@@ -158,6 +158,7 @@ qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
     "<svg ", '<svg role="img" aria-label="APK indirme karekodu" ', 1)
 size = f"{os.path.getsize(os.path.join(HERE, 'mentality_fit.apk')) / 1024 / 1024:.0f} MB"
+film_size = f"{os.path.getsize(os.path.join(HERE, 'fragman.mp4')) / 1024 / 1024:.0f} MB"
 
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 for key, value in {
@@ -174,6 +175,7 @@ for key, value in {
     "SQUAD_TRAIN": "\n".join(lifter(i, n) for i, n in enumerate(TRAIN)),
     "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_CAM": "\n".join(shooter(i, n) for i, n in enumerate(CAM)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
+    "FILM_SIZE": film_size,
 }.items():
     html = html.replace("{{" + key + "}}", value)
 # Aynı resim sayfaya bir kez gömülür, tekrarları açılışta ilkinden kopyalanır.
