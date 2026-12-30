@@ -31,7 +31,7 @@ class _Tab {
 }
 
 const _tabs = [
-  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya ve Liste'),
+  _Tab(Icons.groups_outlined, Icons.groups_rounded, 'Medya'),
   _Tab(Icons.photo_camera_outlined, Icons.photo_camera_rounded, 'Kamera'),
   _Tab(Icons.restaurant_outlined, Icons.restaurant_rounded, 'Yemek'),
   _Tab(Icons.person_outline_rounded, Icons.person_rounded, 'Sen'),

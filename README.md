@@ -83,6 +83,7 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 - [hareket-rehberi](https://github.com/soups-sudo/hareket-rehberi): hareketleri yapan 3D karakter ve animasyonlarının çoğu. Ayrıntı [`mentality_fit/hareket`](mentality_fit/hareket) klasöründe.
 - [Tarif Kutusu](https://github.com/Alp-a-max/tarif_kutusu_flutter): Yemek bölümü. Fotoğraf, tarif ve yazı tipi atıfları [`lib/tarif_kutusu/licenses`](mentality_fit/lib/tarif_kutusu/licenses) klasöründe.
 - [VitaFit](https://github.com/Adaptorium/VitaFit): Kamera bölümünün fikri, besin değerleri ve modelleri. Model lisansları [`model`](model) klasöründe.
+- [Unsplash](https://unsplash.com/license): Kamera ve Medya'daki örnek yemek fotoğrafları.
 - [Open Food Facts](https://world.openfoodfacts.org): barkodlu ürün bilgileri (ODbL).
 - [ML Kit](https://developers.google.com/ml-kit) ve [ONNX Runtime](https://onnxruntime.ai): yazı ve barkod okuma, modelleri çalıştırma.
 - [free-exercise-db](https://github.com/yuhonas/free-exercise-db): hareket listesi.

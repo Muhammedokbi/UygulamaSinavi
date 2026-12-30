@@ -369,11 +369,11 @@ void main() {
     expect((s.workoutReminderAsked, s.workoutReminder), (true, null));
 
     // Medya ve Liste: sıralama onaysız açılmaz, artı fotoğraf mı yazı mı diye sorar.
-    await t.tap(find.text('Medya ve Liste'));
+    await t.tap(find.text('Medya'));
     await t.pumpAndSettle();
     await t.tap(find.text('Geç'));
     await t.pumpAndSettle();
-    expect(s.seenGuides, {'Antrenman', 'Medya ve Liste'});
+    expect(s.seenGuides, {'Antrenman', 'Medya'});
     await t.tap(find.byTooltip('Sıralama'));
     await t.pumpAndSettle();
     expect(find.text('Listede görünmek istediğinden emin misin?'), findsOneWidget);
@@ -431,7 +431,7 @@ void main() {
     await t.tap(find.text('Geç'));
     await t.pumpAndSettle();
     expect(find.text('Tabağını tara'), findsOneWidget);
-    await t.tap(find.text('Medya ve Liste'));
+    await t.tap(find.text('Medya'));
     await t.pumpAndSettle();
     // Akıştaki sekmenin adı da Antrenman; alttaki menüye dokunulur.
     await t.tap(find.text('Antrenman').last);

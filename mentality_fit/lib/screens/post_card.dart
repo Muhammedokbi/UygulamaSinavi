@@ -45,6 +45,7 @@ String shortAge(DateTime d) {
 List<ImageProvider> postImages(BuildContext context, Post p) => [
       for (final b in p.bytes) MemoryImage(b),
       for (final f in StoreScope.of(context).postFiles(p)) FileImage(f),
+      for (final a in p.assets) AssetImage(a),
     ];
 
 /// Skor tabelası gibi yan yana büyük sayılar.
@@ -54,7 +55,7 @@ class StatStrip extends StatelessWidget {
   final Color? labelColor;
   const StatStrip({super.key, required this.stats, this.color, this.labelColor});
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 22, runSpacing: 10, children: [
+  Widget build(BuildContext context) => Wrap(spacing: 20, runSpacing: 8, children: [
         for (final (label, value) in stats)
           Column(
               mainAxisSize: MainAxisSize.min,
@@ -62,8 +63,8 @@ class StatStrip extends StatelessWidget {
               children: [
                 Text(value,
                     style: TextStyle(
-                        fontSize: 22,
-                        height: 1.15,
+                        fontSize: 19,
+                        height: 1.2,
                         fontWeight: FontWeight.w900,
                         letterSpacing: -.5,
                         color: color ?? MFColors.text)),
@@ -237,9 +238,9 @@ class PostContent extends StatelessWidget {
       if (post.hasPhoto) ...[
         if (post.text.isNotEmpty) gap,
         ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(18),
           child: AspectRatio(
-            aspectRatio: post.photoCount == 1 ? .86 : 1,
+            aspectRatio: post.isComparison ? 1 : 1.2,
             child: Stack(fit: StackFit.expand, children: [
               PhotoCollage(post: post, onTap: onPhoto),
               if (post.stats.isNotEmpty)
@@ -255,7 +256,7 @@ class PostContent extends StatelessWidget {
                               end: Alignment.bottomCenter,
                               colors: [Color(0x00000000), Color(0xB3000000), Color(0xE6000000)])),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 44, 16, 14),
+                        padding: const EdgeInsets.fromLTRB(14, 36, 14, 10),
                         child: StatStrip(
                             stats: post.stats, color: MFDark.text, labelColor: MFDark.text),
                       ),
@@ -270,19 +271,64 @@ class PostContent extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             child: Text(post.credit, style: TextStyle(fontSize: 11, color: MFColors.textSoft)),
           ),
+      ] else if (exercise != null) ...[
+        if (post.text.isNotEmpty) gap,
+        ExerciseCard(exercise, stats: post.stats, live: links),
       ] else if (post.stats.isNotEmpty) ...[
         if (post.text.isNotEmpty) gap,
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
           decoration: _frame(),
           child: StatStrip(stats: post.stats),
         ),
       ],
-      if (exercise != null) ...[gap, ExerciseAttachment(exercise, open: links)],
+      if (exercise != null && post.hasPhoto) ...[gap, ExerciseAttachment(exercise, open: links)],
       if (post.quoted != null) ...[gap, QuotedPost(at: post.quoted!, open: links)],
     ]);
   }
+}
+
+/// Fotoğrafsız spor paylaşımının görseli: hareketi yapan karakter ve sayılar.
+class ExerciseCard extends StatelessWidget {
+  final Exercise exercise;
+  final List<(String, String)> stats;
+
+  /// Oynasın ve dokununca hareket açılsın mı.
+  final bool live;
+  const ExerciseCard(this.exercise, {super.key, this.stats = const [], this.live = true});
+  @override
+  Widget build(BuildContext context) => Material(
+        color: MFDark.surface,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: live ? () => openExercise(context, exercise) : null,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            AspectRatio(
+              aspectRatio: 1.9,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: ExerciseAnimation(exerciseId: exercise.id, playing: live),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${exercise.name} · ${exercise.muscle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 14, fontWeight: FontWeight.w800, color: MFDark.text)),
+                if (stats.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  StatStrip(stats: stats, color: MFDark.text, labelColor: MFDark.textSoft),
+                ],
+              ]),
+            ),
+          ]),
+        ),
+      );
 }
 
 /// Paylaşıma iliştirilen hareket.
@@ -396,6 +442,41 @@ class QuotedPost extends StatelessWidget {
 Future<void> openPost(BuildContext context, Post p) => Navigator.of(context)
     .push(MaterialPageRoute<void>(builder: (_) => PostScreen(at: p.at)));
 
+/// Paylaşımın altındaki simge ve sayısı.
+class FeedAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final int count;
+  final bool on;
+  const FeedAction(this.icon, this.label, this.onTap,
+      {super.key, this.count = 0, this.on = false});
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        selected: on ? true : null,
+        label: count > 0 ? '$label, $count' : label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 24,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 42, minWidth: 52),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon, size: 19, color: on ? MFColors.bright : MFColors.textSoft),
+              if (count > 0) ...[
+                const SizedBox(width: 5),
+                Text('$count',
+                    style: TextStyle(
+                        fontSize: 13, fontWeight: FontWeight.w600, color: MFColors.textSoft)),
+              ],
+            ]),
+          ),
+        ),
+      );
+}
+
 /// Yanıt, alıntı, beğeni ve gönderme.
 class PostActions extends StatelessWidget {
   final Post post;
@@ -406,47 +487,19 @@ class PostActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
     final quotes = store.posts.where((p) => p.quoted == post.at).length;
-    Widget action(IconData icon, String label, VoidCallback onTap,
-            {int count = 0, bool on = false}) =>
-        Semantics(
-          button: true,
-          selected: on ? true : null,
-          label: count > 0 ? '$label, $count' : label,
-          excludeSemantics: true,
-          onTap: onTap,
-          child: InkResponse(
-            onTap: onTap,
-            radius: 26,
-            child: SizedBox(
-              height: 44,
-              width: 56,
-              child: Row(children: [
-                Icon(icon, size: 20, color: on ? MFColors.bright : MFColors.textSoft),
-                if (count > 0) ...[
-                  const SizedBox(width: 5),
-                  Text('$count',
-                      style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: MFColors.textSoft)),
-                ],
-              ]),
-            ),
-          ),
-        );
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      action(Icons.mode_comment_outlined, 'Yanıtla', onReply, count: post.replies.length),
-      action(
+      FeedAction(Icons.mode_comment_outlined, 'Yanıtla', onReply, count: post.replies.length),
+      FeedAction(
           Icons.repeat_rounded,
           'Alıntıla',
           () => Navigator.of(context).push(MaterialPageRoute<bool>(
               builder: (_) => ComposeScreen(quoted: post.at, tag: post.tag))),
           count: quotes),
-      action(post.liked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+      FeedAction(post.liked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           post.liked ? 'Beğeniyi geri al' : 'Beğen',
           () => store.updatePost(post.copyWith(liked: !post.liked)),
           on: post.liked),
-      action(Icons.ios_share_rounded, 'Arkadaşlara gönder', () => sharePost(context, post)),
+      FeedAction(Icons.ios_share_rounded, 'Arkadaşlara gönder', () => sharePost(context, post)),
     ]);
   }
 }
@@ -502,7 +555,7 @@ class PostRow extends StatelessWidget {
     final store = StoreScope.of(context);
     return FeedRow(
       onTap: () => openPost(context, post),
-      leading: const Avatar(size: 44),
+      leading: const Avatar(size: 40),
       above: showPin && post.pinned ? 'Sabitlendi' : null,
       name: store.profile.name,
       detail: '${store.handle} · ${shortAge(post.at)}',
@@ -541,7 +594,7 @@ class FeedRow extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 12, 12, 2),
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: MFColors.line))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (above != null)
@@ -555,7 +608,7 @@ class FeedRow extends StatelessWidget {
                 ),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 leading,
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [

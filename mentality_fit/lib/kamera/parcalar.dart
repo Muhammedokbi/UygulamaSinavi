@@ -328,3 +328,70 @@ class GramSecici extends StatelessWidget {
     ]);
   }
 }
+
+/// Fotoğraf üstüne yazılı kapak.
+class FotoKapak extends StatelessWidget {
+  final String foto;
+  final String ad;
+  final String alt;
+  final double boy;
+  final double adBoyu;
+  final VoidCallback? onTap;
+  const FotoKapak(
+      {super.key,
+      required this.foto,
+      required this.ad,
+      required this.alt,
+      this.boy = 176,
+      this.adBoyu = 24,
+      this.onTap});
+  @override
+  Widget build(BuildContext context) => Material(
+        color: MFDark.surface,
+        borderRadius: BorderRadius.circular(24),
+        clipBehavior: Clip.antiAlias,
+        child: Ink.image(
+          image: AssetImage(foto),
+          fit: BoxFit.cover,
+          onImageError: (_, _) {},
+          child: InkWell(
+            onTap: onTap,
+            child: Container(
+              constraints: BoxConstraints(minHeight: boy),
+              alignment: Alignment.bottomLeft,
+              padding: const EdgeInsets.fromLTRB(18, 60, 18, 16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [.2, .62, 1],
+                    colors: [
+                      MFDark.bg.withValues(alpha: 0),
+                      MFDark.bg.withValues(alpha: .62),
+                      MFDark.bg.withValues(alpha: .9),
+                    ]),
+              ),
+              child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(ad,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: adBoyu,
+                            height: 1.15,
+                            letterSpacing: -.4,
+                            fontWeight: FontWeight.w900,
+                            color: MFDark.text)),
+                    const SizedBox(height: 3),
+                    Text(alt,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 14, color: MFDark.text)),
+                  ]),
+            ),
+          ),
+        ),
+      );
+}

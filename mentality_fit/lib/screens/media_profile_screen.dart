@@ -32,7 +32,7 @@ class _MediaProfileScreenState extends State<MediaProfileScreen> {
       body: CustomScrollView(slivers: [
         SliverAppBar(
           pinned: true,
-          expandedHeight: 132,
+          expandedHeight: 104,
           backgroundColor: MFDark.bg,
           foregroundColor: MFDark.text,
           surfaceTintColor: Colors.transparent,
@@ -48,13 +48,13 @@ class _MediaProfileScreenState extends State<MediaProfileScreen> {
                   button: true,
                   label: 'Profil fotoğrafını değiştir',
                   child: GestureDetector(
-                      onTap: () => changePhoto(context), child: const Avatar(size: 80)),
+                      onTap: () => changePhoto(context), child: const Avatar(size: 68)),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(store.profile.name,
-                        maxLines: 1, overflow: TextOverflow.ellipsis, style: MFText.title),
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: MFText.title.copyWith(fontSize: 22)),
                     Text(store.handle, style: MFText.muted),
                     const SizedBox(height: 4),
                     Text(
@@ -71,7 +71,15 @@ class _MediaProfileScreenState extends State<MediaProfileScreen> {
                 ('Seri', '${store.streak} gün'),
                 ('Set', '${store.sets.length}'),
               ]),
-              const SizedBox(height: 8),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Örnek paylaşımları göster',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                activeTrackColor: MFColors.accent,
+                activeThumbColor: MFColors.onAccent,
+                value: store.ornekGoster,
+                onChanged: store.setOrnekGoster,
+              ),
             ]),
           ),
         ),
@@ -157,7 +165,7 @@ class FeedTabs extends StatelessWidget {
   const FeedTabs({super.key, required this.labels, required this.index, required this.onTap});
   @override
   Widget build(BuildContext context) => Container(
-        height: 50,
+        height: 46,
         decoration: BoxDecoration(
             color: MFColors.bg, border: Border(bottom: BorderSide(color: MFColors.line))),
         child: Row(children: [
