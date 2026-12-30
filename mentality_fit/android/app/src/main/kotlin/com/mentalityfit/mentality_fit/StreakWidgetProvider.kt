@@ -43,6 +43,15 @@ class StreakWidgetProvider : AppWidgetProvider() {
             refreshAll(context)
         }
 
+        /** Bugünkü set sayısı ve sürmekte olan seri. */
+        fun today(context: Context): Pair<Int, Int> {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val today = todayEpochDay()
+            val sets = if (p.getLong("savedDay", 0) == today) p.getInt("todaySets", 0) else 0
+            val streak = if (p.getLong("lastWorkoutDay", Long.MIN_VALUE) >= today - 1) p.getInt("streak", 0) else 0
+            return sets to streak
+        }
+
         fun refreshAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, StreakWidgetProvider::class.java))
@@ -51,10 +60,7 @@ class StreakWidgetProvider : AppWidgetProvider() {
 
         private fun buildViews(context: Context): RemoteViews {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            val today = todayEpochDay()
-            val lastDay = p.getLong("lastWorkoutDay", Long.MIN_VALUE)
-            val streak = if (lastDay >= today - 1) p.getInt("streak", 0) else 0
-            val todaySets = if (p.getLong("savedDay", 0) == today) p.getInt("todaySets", 0) else 0
+            val (todaySets, streak) = today(context)
             val goal = p.getInt("goal", 5)
             val level = p.getInt("level", 1)
             val name = p.getString("name", null)
@@ -79,7 +85,7 @@ class StreakWidgetProvider : AppWidgetProvider() {
                 when {
                     todaySets >= goal -> "Hedef tamam!"
                     todaySets > 0 -> "${goal - todaySets} set kaldı"
-                    lastDay == today - 1 -> "Seriyi bozma!"
+                    streak > 0 -> "Seriyi bozma!"
                     else -> "Bugün başla!"
                 }
             )

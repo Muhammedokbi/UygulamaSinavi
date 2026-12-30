@@ -306,7 +306,7 @@ class _PlanRow extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             decoration:
                 BoxDecoration(color: MFColors.tile, borderRadius: BorderRadius.circular(14)),
-            child: ExerciseAnimation(exerciseId: e.id, playing: false, strokeScale: 1.15),
+            child: ExerciseAnimation(exerciseId: e.id, playing: false),
           ),
           const SizedBox(width: 14),
           Expanded(

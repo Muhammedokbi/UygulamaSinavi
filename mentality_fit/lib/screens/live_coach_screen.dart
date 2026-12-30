@@ -255,7 +255,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> with WidgetsBindingOb
                   decoration: BoxDecoration(
                       color: MFDark.tile, borderRadius: BorderRadius.circular(16)),
                   padding: const EdgeInsets.all(4),
-                  child: ExerciseAnimation(exerciseId: _exerciseId, figure: MFDark.text, strokeScale: 1.1),
+                  child: ExerciseAnimation(exerciseId: _exerciseId),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

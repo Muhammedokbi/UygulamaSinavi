@@ -10,19 +10,21 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'battle_game.dart';
 import 'local_arena.dart';
+import 'pet_view.dart';
 
 class BattleScreen extends StatefulWidget {
-  const BattleScreen({super.key, required this.connection, required this.playerId});
+  const BattleScreen({super.key, required this.connection, required this.playerId, this.look = const PetLook()});
 
   final LocalArena connection;
   final String playerId;
+  final PetLook look;
 
   @override
   State<BattleScreen> createState() => _BattleScreenState();
 }
 
 class _BattleScreenState extends State<BattleScreen> with WidgetsBindingObserver {
-  late final BattleGame _game = BattleGame(localPlayerId: widget.playerId);
+  late final BattleGame _game = BattleGame(localPlayerId: widget.playerId, look: widget.look);
   StreamSubscription<ServerMessage>? _subscription;
   BattleSnapshot? _snapshot;
   MatchRewards? _rewards;

@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "march", "kind": "isinma", "name": "Yerinde yürüyüş", "altName": "March in place", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["ayak"], "muscles": { "quads": 0.7, "glutes": 0.5, "calves": 0.5, "abs": 0.35 },
+      "steps": ["Dik dur, dirseklerini bük.", "Dizlerini sırayla kaldırarak yerinde yürü.", "Kollarını karşı bacağınla birlikte salla.", "Yavaş başla, nefesin açıldıkça hızlan."],
+      "mistakes": ["Öne eğilmek", "Yere sert basmak"],
+      "phases": [{ "t": 0, "label": "Rahat bir ritim tut" }],
+      "motion": { "duration": 1.25, "alternate": true, "camera": { "yaw": 48 }, "props": [],
+        "base": { "foot": [0.1, 0, 0.1], "footR": [0.1, 0, 0.1], "knee": [0.05, 0.1, 1], "armMode": "fk", "aim": [0.14, -1, 0], "flex": 72, "palm": [-1, 0, 0], "curl": 50 },
+        "keys": [
+          { "t": 0, "pelvis": [0, 0.912, 0], "effort": 0.7 },
+          { "t": 0.48, "pelvis": [0, 0.918, 0], "pitch": 2, "foot": [0.1, 0.25, 0.36], "footPitch": 16, "aim": [0.14, -1, -0.42], "aimR": [0.14, -1, 0.34], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "arm-circles", "kind": "isinma", "name": "Kol çevirme", "altName": "Arm circles", "region": "omuz", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["omuz"],
+      "muscles": { "shoulders": 1, "rear_shoulders": 0.6, "traps": 0.5, "chest": 0.35 },
+      "steps": ["Ayaklarını kalça genişliğinde aç, dik dur.", "Kollarını önden yukarı kaldır.", "Yanlardan geriye doğru büyük bir daire çizerek indir.", "Omuzlarını kulaklarından uzak tut, yavaş çevir."],
+      "mistakes": ["Hızla savurmak", "Beli geriye bükmek"],
+      "phases": [{ "t": 0, "label": "Önden kaldır, nefes al" }, { "t": 0.5, "label": "Geriden indir, nefes ver" }],
+      "motion": { "duration": 2.8, "camera": { "yaw": 40 }, "props": [],
+        "base": { "pelvis": [0, 0.915, 0], "foot": [0.14, 0, 0.11], "footYaw": 8, "knee": [0.1, 0, 1], "armMode": "fk", "bend": [-1, 0, 0.3], "flex": 10, "palm": [-1, 0, 0], "curl": 12 },
+        "keys": [
+          { "t": 0, "aim": [0.2, -1, 0.04], "effort": 0.6 },
+          { "t": 0.25, "aim": [0.24, 0, 1], "effort": 0.9 },
+          { "t": 0.5, "aim": [0.22, 1, 0.02], "effort": 1 },
+          { "t": 0.75, "aim": [0.95, 0, -0.42], "bend": [-0.3, 0, 1], "palm": [-0.2, -0.9, 0.2], "effort": 0.9 }
+        ] }
+    },
+    {
+      "id": "torso-twist", "kind": "isinma", "name": "Gövde döndürme", "altName": "Standing twist", "region": "karin", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["bel"],
+      "muscles": { "obliques": 1, "abs": 0.5, "lower_back": 0.5 },
+      "steps": ["Ayaklarını omuz genişliğinde aç, dizlerini hafif gevşet.", "Kollarını göğsünün önünde bük.", "Gövdeni rahatça bir yana, sonra diğer yana döndür.", "Başın gövdenle birlikte dönsün."],
+      "mistakes": ["Hızla savrulmak", "Dizleri kilitlemek"],
+      "phases": [{ "t": 0, "label": "Sola dön, nefes ver" }, { "t": 0.5, "label": "Sağa dön, nefes ver" }],
+      "motion": { "duration": 2.8, "camera": { "yaw": 18 }, "props": [],
+        "base": { "pelvis": [0, 0.895, 0], "foot": [0.2, 0, 0.11], "footYaw": 12, "knee": [0.2, 0, 1], "handSpace": "chest", "hand": [0.02, -0.13, 0.25], "elbow": [1, -0.1, 0.1], "fingers": [-1, 0.05, 0.1], "palm": [0, -1, 0], "curl": 8 },
+        "keys": [
+          { "t": 0, "twist": 44, "yaw": 12, "effort": 1 },
+          { "t": 0.5, "twist": -44, "yaw": -12, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "hip-circles", "kind": "isinma", "name": "Kalça çevirme", "altName": "Hip circles", "region": "kalca", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "muscles": { "glutes": 0.85, "lower_back": 0.6, "obliques": 0.5, "adductors": 0.4 },
+      "steps": ["Ellerini beline koy, ayaklarını omuz genişliğinde aç.", "Kalçanla geniş bir daire çiz.", "Omuzların yerinde kalsın, dizlerin gevşek olsun.", "Yarısında yönü değiştir."],
+      "mistakes": ["Bütün gövdeyi savurmak", "Dizleri kilitlemek"],
+      "phases": [{ "t": 0, "label": "Yavaş ve geniş çevir" }],
+      "motion": { "duration": 3, "swap": 3, "camera": { "yaw": 30 }, "props": [],
+        "base": { "foot": [0.2, 0, 0.11], "footYaw": 12, "knee": [0.15, 0, 1], "handSpace": "chest", "hand": [0.195, -0.4, 0.02], "elbow": [1, 0.1, -0.45], "fingers": [-0.35, -0.45, 0.8], "palm": [-1, 0, -0.3], "curl": 18 },
+        "keys": [
+          { "t": 0, "pelvis": [0.085, 0.895, 0], "lean": 0, "roll": 9, "effort": 1 },
+          { "t": 0.25, "pelvis": [0, 0.895, 0.085], "pitch": -11, "roll": 0, "effort": 0.8 },
+          { "t": 0.5, "pelvis": [-0.085, 0.895, 0], "roll": -9, "effort": 1 },
+          { "t": 0.75, "pelvis": [0, 0.89, -0.085], "pitch": 13, "roll": 0, "effort": 0.8 }
+        ] }
+    },
+    {
+      "id": "leg-swing", "kind": "isinma", "name": "Bacak sallama", "altName": "Leg swings", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["ayak"], "muscles": { "hamstrings": 0.8, "quads": 0.7, "glutes": 0.6, "adductors": 0.35 },
+      "steps": ["Tek ayak üzerinde dik dur, gerekirse duvara tutun.", "Boştaki bacağını rahatça öne ve geriye salla.", "Gövden dik, karnın sıkı kalsın.", "Yarısında bacak değiştir."],
+      "mistakes": ["Beli geriye bükmek", "Bacağı zorla yükseltmek"],
+      "phases": [{ "t": 0, "label": "Geriye salla" }, { "t": 0.5, "label": "Öne salla" }],
+      "motion": { "duration": 1.9, "swap": 4, "camera": { "yaw": 62 }, "props": [],
+        "base": { "pelvis": [-0.05, 0.93, 0], "legMode": "fk", "legAimR": [-0.02, -1, 0], "legFlexR": 1, "ankleR": 0, "knee": [0, 0, 1], "handSpace": "chest", "hand": [0.195, -0.4, 0.02], "elbow": [1, 0.1, -0.45], "fingers": [-0.35, -0.45, 0.8], "palm": [-1, 0, -0.3], "curl": 18, "handR": [0.62, -0.12, 0.12], "elbowR": [0, -1, -0.4], "fingersR": [1, 0, 0.1], "palmR": [0, -1, 0], "curlR": 8 },
+        "keys": [
+          { "t": 0, "pitch": 7, "head": 0, "legAim": [0.06, -0.86, -0.5], "legFlex": 40, "ankle": 24, "effort": 0.8 },
+          { "t": 0.25, "pitch": 2, "legAim": [0.06, -1, 0.2], "legFlex": 56, "ankle": 8, "effort": 0.7 },
+          { "t": 0.5, "pitch": -3, "head": 0, "legAim": [0.06, -0.72, 0.7], "legFlex": 10, "ankle": 6, "effort": 1 },
+          { "t": 0.75, "pitch": 2, "legAim": [0.06, -1, 0.2], "legFlex": 58, "ankle": 8, "effort": 0.7 }
+        ] }
+    },
+    {
+      "id": "cat-cow", "kind": "isinma", "name": "Kedi deve", "altName": "Cat cow", "region": "sirt", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["bilek"],
+      "muscles": { "lower_back": 1, "abs": 0.6, "traps": 0.45 },
+      "steps": ["Ellerin omuzlarının, dizlerin kalçanın altında olsun.", "Nefes alırken karnını yere yaklaştır, ileri bak.", "Nefes verirken sırtını yuvarla, çeneni göğsüne çek.", "Nefesinle birlikte yavaşça geçiş yap."],
+      "mistakes": ["Hızlı geçmek", "Yalnız başı oynatmak"],
+      "phases": [{ "t": 0, "label": "Nefes ver, sırtını yuvarla" }, { "t": 0.5, "label": "Nefes al, göğsünü aç" }],
+      "motion": { "duration": 4.6, "camera": { "yaw": 72 }, "props": ["mat"],
+        "base": { "legMode": "fk", "legAim": [0, -1, 0], "legFlex": 90, "knee": [0, -0.7, 0.7], "ankle": 80, "hand": [0.19, 0.035, 0.3], "elbow": [0.5, 0, -1], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 0 },
+        "keys": [
+          { "t": 0, "pelvis": [0, 0.482, -0.2], "pitch": 98, "spine": -36, "head": 48, "effort": 0.8 },
+          { "t": 0.5, "pelvis": [0, 0.482, -0.2], "pitch": 54, "spine": 56, "head": 122, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "quad-stretch", "kind": "esneme", "name": "Ön bacak esnetme", "altName": "Standing quad stretch", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "strains": ["diz", "ayak"],
+      "muscles": { "quads": 1 },
+      "steps": ["Tek ayak üzerinde dur, gerekirse duvara tutun.", "Diğer ayağını arkadan tut, topuğunu kalçana yaklaştır.", "Dizlerin yan yana, belin düz kalsın.", "Uyluğunun önünde gerilme hissedince bekle."],
+      "mistakes": ["Dizi yana açmak", "Beli çukurlaştırmak"],
+      "phases": [{ "t": 0, "label": "Nefes al, uzun dur" }, { "t": 0.5, "label": "Nefes ver, biraz daha yaklaştır" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 68 }, "props": [],
+        "base": { "pelvis": [-0.04, 0.932, 0], "legMode": "fk", "legAim": [-0.02, -1, -0.02], "legAimR": [-0.02, -1, 0], "legFlexR": 1, "ankleR": 0, "ankle": 62, "knee": [0, 0, 1], "hand": [0.14, 0.98, -0.235], "elbow": [0.8, 0, -1], "fingers": [-0.15, -0.75, 0.3], "palm": [-0.3, 0.3, 1], "curl": 55, "handR": [0.6, 1.36, 0.12], "elbowR": [0, -1, -0.4], "fingersR": [1, 0, 0.1], "palmR": [0, -1, 0], "curlR": 8 },
+        "keys": [
+          { "t": 0, "legFlex": 140, "hand": [0.13, 0.965, -0.27], "effort": 0.8 },
+          { "t": 0.5, "legFlex": 147, "hand": [0.13, 0.99, -0.25], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "hamstring-stretch", "kind": "esneme", "name": "Arka bacak esnetme", "altName": "Seated forward fold", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["bel"],
+      "muscles": { "hamstrings": 1, "lower_back": 0.6, "calves": 0.45 },
+      "steps": ["Otur, bacaklarını öne uzat.", "Sırtını uzatarak kalçandan öne eğil.", "Ellerini kaval kemiklerine ya da ayaklarına koy.", "Gerilmeyi hissettiğin yerde nefes alarak bekle."],
+      "mistakes": ["Yaylanarak uzanmak", "Dizleri zorla bastırmak"],
+      "phases": [{ "t": 0, "label": "Nefes al, sırtını uzat" }, { "t": 0.5, "label": "Nefes ver, öne uzan" }],
+      "motion": { "duration": 5, "camera": { "yaw": 66 }, "props": ["mat"],
+        "base": { "pelvis": [0, 0.125, -0.4], "legMode": "fk", "legAim": [0.06, -0.01, 1], "legFlex": 3, "knee": [0, 1, 0], "ankle": 4, "elbow": [1, 0.2, -0.2], "fingers": [-0.05, -0.12, 1], "palm": [-0.4, -1, 0], "curl": 16 },
+        "keys": [
+          { "t": 0, "pitch": 24, "spine": 20, "head": 40, "hand": [0.13, 0.215, 0.22], "effort": 0.75 },
+          { "t": 0.5, "pitch": 42, "spine": 30, "head": 64, "hand": [0.125, 0.2, 0.4], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "chest-stretch", "kind": "esneme", "name": "Göğüs açma", "altName": "Chest opener", "region": "gogus", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "muscles": { "chest": 1, "shoulders": 0.6, "biceps": 0.45 },
+      "steps": ["Dik dur, ellerini arkanda birleştir.", "Omuzlarını geriye ve aşağı çek.", "Kollarını uzatıp arkadan hafifçe kaldır.", "Göğsün açılırken rahat nefes al."],
+      "mistakes": ["Başı öne uzatmak", "Beli çukurlaştırmak"],
+      "phases": [{ "t": 0, "label": "Nefes al, göğsünü aç" }, { "t": 0.5, "label": "Nefes ver, kollarını kaldır" }],
+      "motion": { "duration": 5, "camera": { "yaw": 58 }, "props": [],
+        "base": { "pelvis": [0, 0.915, 0.01], "foot": [0.13, 0, 0.11], "footYaw": 8, "knee": [0.1, 0, 1], "elbow": [0.7, 0.2, -1], "fingers": [-0.25, -1, -0.2], "palm": [-1, 0.2, 0], "curl": 50 },
+        "keys": [
+          { "t": 0, "spine": -4, "head": -2, "hand": [0.055, 1.0, -0.21], "effort": 0.75 },
+          { "t": 0.5, "spine": -11, "head": -6, "hand": [0.055, 1.075, -0.34], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "triceps-stretch", "kind": "esneme", "name": "Arka kol esnetme", "altName": "Overhead triceps stretch", "region": "kol", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "strains": ["omuz"],
+      "muscles": { "triceps": 1, "lats": 0.45, "shoulders": 0.3 },
+      "steps": ["Bir kolunu kaldırıp elini sırtının ortasına indir.", "Diğer elinle dirseğini tut.", "Dirseğini nazikçe başının arkasına çek.", "Boynunu öne itmeden bekle."],
+      "mistakes": ["Dirseği sertçe çekmek", "Başı öne düşürmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, uzun dur" }, { "t": 0.5, "label": "Nefes ver, dirseğini çek" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 150 }, "props": [],
+        "base": { "pelvis": [0, 0.915, 0], "foot": [0.13, 0, 0.11], "footYaw": 8, "knee": [0.1, 0, 1], "elbow": [0.25, 1, -0.15], "fingers": [-0.25, -1, 0], "palm": [0, 0, 1], "curl": 6, "elbowR": [1, 0.75, 0.1], "fingersR": [-0.9, 0.1, 0.1], "palmR": [0, -0.8, 0.5], "curlR": 45 },
+        "keys": [
+          { "t": 0, "hand": [0.1, 1.46, -0.15], "handR": [-0.07, 1.755, -0.12], "effort": 0.75 },
+          { "t": 0.5, "lean": 5, "hand": [0.05, 1.43, -0.155], "handR": [-0.03, 1.76, -0.13], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "shoulder-stretch", "kind": "esneme", "name": "Omuz esnetme", "altName": "Cross-body stretch", "region": "omuz", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "muscles": { "rear_shoulders": 1, "shoulders": 0.7, "traps": 0.45 },
+      "steps": ["Bir kolunu göğsünün önünden karşıya uzat.", "Diğer ön kolunla dirseğinin üstünden destekle.", "Kolunu nazikçe göğsüne yaklaştır.", "Omzunu kulağından uzak tut."],
+      "mistakes": ["Omzu yukarı kaldırmak", "Gövdeyi döndürmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, omzunu indir" }, { "t": 0.5, "label": "Nefes ver, yaklaştır" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 12 }, "props": [],
+        "base": { "pelvis": [0, 0.915, 0], "foot": [0.13, 0, 0.11], "footYaw": 8, "knee": [0.1, 0, 1], "elbow": [0.3, -0.3, 1], "fingers": [-1, 0, 0], "palm": [0, -0.3, -1], "curl": 8, "elbowR": [0.55, -1, 0.35], "fingersR": [0.1, 1, 0], "palmR": [0, 0, -1], "curlR": 22 },
+        "keys": [
+          { "t": 0, "hand": [-0.27, 1.38, 0.25], "handR": [-0.055, 1.4, 0.275], "effort": 0.75 },
+          { "t": 0.5, "hand": [-0.3, 1.39, 0.21], "handR": [-0.055, 1.42, 0.24], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "side-bend", "kind": "esneme", "name": "Yan esneme", "altName": "Standing side bend", "region": "karin", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "muscles": { "obliques": 1, "lats": 0.8, "abs": 0.3 },
+      "steps": ["Ayaklarını kalça genişliğinde aç.", "Bir kolunu başının üstüne uzat, diğer elini beline koy.", "Parmak uçlarından uzayarak yana eğil.", "Kalçan sabit, göğsün öne bakar kalsın."],
+      "mistakes": ["Öne eğilmek", "Omzu öne düşürmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, yukarı uzan" }, { "t": 0.5, "label": "Nefes ver, yana eğil" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 10 }, "props": [],
+        "base": { "foot": [0.17, 0, 0.11], "footYaw": 10, "knee": [0.12, 0, 1], "handSpace": "chest", "hand": [0.02, 0.5, 0.02], "elbow": [1, 0.2, 0], "fingers": [-0.35, 1, 0], "palm": [-1, -0.3, 0], "curl": 6, "handR": [0.195, -0.4, 0.02], "elbowR": [1, 0.1, -0.45], "fingersR": [-0.35, -0.45, 0.8], "palmR": [-1, 0, -0.3], "curlR": 18 },
+        "keys": [
+          { "t": 0, "pelvis": [0.02, 0.912, 0], "roll": 3, "lean": 10, "effort": 0.75 },
+          { "t": 0.5, "pelvis": [0.05, 0.908, 0], "roll": 7, "lean": 32, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "hip-flexor", "kind": "esneme", "name": "Kalça önü esnetme", "altName": "Kneeling hip flexor stretch", "region": "kalca", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "strains": ["diz"],
+      "muscles": { "quads": 0.95, "glutes": 0.5, "abs": 0.35 },
+      "steps": ["Bir dizini yere koy, diğer ayağını öne bas.", "Kalçanı sık, gövdeni dik tut.", "Kalçanı yavaşça öne kaydır.", "Arkadaki bacağının önünde gerilme hissedince bekle."],
+      "mistakes": ["Beli çukurlaştırmak", "Öne eğilmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, dik dur" }, { "t": 0.5, "label": "Nefes ver, kalçanı öne kaydır" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 66 }, "props": ["mat"],
+        "base": { "foot": [0.11, 0, 0.46], "footR": [0.1, 0, -0.66], "footPitchR": 82, "knee": [0.1, 0, 1], "kneeR": [0, -1, 0.6], "handSpace": "chest", "hand": [0.195, -0.4, 0.02], "elbow": [1, 0.1, -0.45], "fingers": [-0.35, -0.45, 0.8], "palm": [-1, 0, -0.3], "curl": 18 },
+        "keys": [
+          { "t": 0, "pelvis": [0, 0.52, -0.08], "spine": -2, "effort": 0.75 },
+          { "t": 0.5, "pelvis": [0, 0.485, 0.05], "spine": -7, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "calf-stretch", "kind": "esneme", "name": "Baldır esnetme", "altName": "Standing calf stretch", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "strains": ["ayak"], "muscles": { "calves": 1, "hamstrings": 0.35 },
+      "steps": ["Bir ayağını geriye al, iki ayağın da öne baksın.", "Ön dizini bük, arka bacağını düz tut.", "Arka topuğunu yere bastır.", "Baldırında gerilme hissedince bekle."],
+      "mistakes": ["Arka topuğu kaldırmak", "Arka ayağı dışa çevirmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, topuğunu bastır" }, { "t": 0.5, "label": "Nefes ver, dizini öne götür" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 70 }, "props": [],
+        "base": { "foot": [0.1, 0, 0.36], "footR": [0.1, 0, -0.33], "knee": [0.08, 0, 1], "handSpace": "chest", "hand": [0.195, -0.4, 0.02], "elbow": [1, 0.1, -0.45], "fingers": [-0.35, -0.45, 0.8], "palm": [-1, 0, -0.3], "curl": 18 },
+        "keys": [
+          { "t": 0, "pelvis": [0, 0.82, -0.05], "pitch": 6, "effort": 0.75 },
+          { "t": 0.5, "pelvis": [0, 0.785, 0.01], "pitch": 11, "head": 3, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "child-pose", "kind": "esneme", "name": "Çocuk duruşu", "altName": "Child's pose", "region": "sirt", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "strains": ["diz"],
+      "muscles": { "lats": 1, "lower_back": 0.8, "glutes": 0.4 },
+      "steps": ["Dizlerinin üstüne otur, kalçanı topuklarına yaklaştır.", "Kollarını öne uzatarak göğsünü yere indir.", "Alnını yere yaklaştır, omuzlarını gevşet.", "Sırtına doğru derin nefes al."],
+      "mistakes": ["Omuzları kulaklara çekmek", "Nefesi tutmak"],
+      "phases": [{ "t": 0, "label": "Nefes al, sırtın genişlesin" }, { "t": 0.5, "label": "Nefes ver, kalçanı geri bırak" }],
+      "motion": { "duration": 5.4, "camera": { "yaw": 62 }, "props": ["mat"],
+        "base": { "legMode": "fk", "legFlex": 160, "knee": [0, 1, 0], "ankle": 74, "hand": [0.17, 0.035, 0.5], "elbow": [1, 0.4, 0], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 0 },
+        "keys": [
+          { "t": 0, "pelvis": [0, 0.29, -0.37], "legAim": [0.2, -0.5, 1], "pitch": 80, "spine": 18, "head": 98, "effort": 0.75 },
+          { "t": 0.5, "pelvis": [0, 0.262, -0.42], "legAim": [0.22, -0.42, 1], "pitch": 84, "spine": 18, "head": 104, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "cobra", "kind": "esneme", "name": "Kobra", "altName": "Cobra stretch", "region": "karin", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20 },
+      "strains": ["bel", "bilek", "boyun"],
+      "muscles": { "abs": 1, "chest": 0.4, "obliques": 0.4 },
+      "steps": ["Yüzüstü uzan, ellerini omuzlarının altına koy.", "Yeri iterek göğsünü yavaşça kaldır.", "Kalçan yerde, omuzların aşağıda kalsın.", "Yalnız rahat hissettiğin kadar yüksel."],
+      "mistakes": ["Kalçayı yerden kaldırmak", "Başı geriye atmak"],
+      "phases": [{ "t": 0, "label": "Nefes al, göğsünü kaldır" }, { "t": 0.5, "label": "Nefes ver, omuzlarını indir" }],
+      "motion": { "duration": 5, "camera": { "yaw": 64 }, "props": ["mat"],
+        "base": { "pelvis": [0, 0.125, -0.12], "legMode": "fk", "knee": [0, -1, 0], "legAim": [0.06, -0.06, -1], "legFlex": 3, "ankle": 70, "hand": [0.22, 0.035, 0.3], "elbow": [0.35, 0.2, -1], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 0 },
+        "keys": [
+          { "t": 0, "pitch": 86, "spine": -42, "head": 32, "effort": 0.75 },
+          { "t": 0.5, "pitch": 84, "spine": -58, "head": 14, "effort": 1 }
+        ] }
+    },
+    {
+      "id": "knee-to-chest", "kind": "esneme", "name": "Dizi göğse çekme", "altName": "Knee to chest", "region": "kalca", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 20, "side": true },
+      "muscles": { "glutes": 1, "lower_back": 0.65, "hamstrings": 0.35 },
+      "steps": ["Sırtüstü yat, bacaklarını uzat.", "Bir dizini iki elinle tutup göğsüne çek.", "Diğer bacağın yerde uzun kalsın.", "Omuzlarını yere bırak, rahat nefes al."],
+      "mistakes": ["Başı yerden kaldırmak", "Dizi sertçe çekmek"],
+      "phases": [{ "t": 0, "label": "Nefes al, belini yere bırak" }, { "t": 0.5, "label": "Nefes ver, dizini çek" }],
+      "motion": { "duration": 5, "swap": 2, "camera": { "yaw": 62 }, "props": ["mat"],
+        "base": { "pelvis": [0, 0.125, 0.05], "pitch": -90, "head": -86, "legMode": "fk", "legAimR": [0.02, 0, 1], "legFlexR": 3, "kneeR": [0, 1, 0], "ankleR": 14, "knee": [0, 0.7, -0.7], "ankle": 20, "elbow": [1, 0.1, -0.2], "elbowR": [1, 0.1, -0.2], "fingers": [-1, 0.1, 0.1], "fingersR": [-1, 0.1, 0.1], "palm": [0, -0.6, -1], "palmR": [0, -0.6, -1], "curl": 42 },
+        "keys": [
+          { "t": 0, "legAim": [0.03, 0.88, -0.36], "legFlex": 118, "hand": [0.19, 0.5, -0.12], "handR": [0.0, 0.52, -0.12], "effort": 0.75 },
+          { "t": 0.5, "legAim": [0.03, 0.72, -0.62], "legFlex": 128, "hand": [0.19, 0.46, -0.23], "handR": [0.0, 0.48, -0.23], "effort": 1 }
+        ] }
+    },
+    {
+      "id": "butterfly", "kind": "esneme", "name": "Kelebek", "altName": "Butterfly stretch", "region": "bacak", "equipment": "none", "level": "Başlangıç", "dose": { "sets": 1, "seconds": 30 },
+      "muscles": { "adductors": 1, "glutes": 0.3 },
+      "steps": ["Otur, ayak tabanlarını birleştir.", "Topuklarını rahat olduğu kadar kendine çek.", "Sırtını uzat, dizlerini yere doğru gevşet.", "Kalçandan hafifçe öne eğil ve bekle."],
+      "mistakes": ["Dizlere elle bastırmak", "Sırtı yuvarlamak"],
+      "phases": [{ "t": 0, "label": "Nefes al, sırtını uzat" }, { "t": 0.5, "label": "Nefes ver, dizlerini bırak" }],
+      "motion": { "duration": 5, "camera": { "yaw": 24 }, "props": ["mat"],
+        "base": { "pelvis": [0, 0.125, -0.22], "legMode": "fk", "legFlex": 128, "knee": [0.55, 0, -0.85], "ankle": 14, "elbow": [1, 0.1, -0.2], "fingers": [-0.2, -0.3, 1], "palm": [-1, -0.3, 0], "curl": 45 },
+        "keys": [
+          { "t": 0, "pitch": 14, "spine": 12, "head": 14, "legAim": [0.8, 0.26, 0.55], "hand": [0.085, 0.2, 0.2], "effort": 0.75 },
+          { "t": 0.5, "pitch": 24, "spine": 12, "head": 26, "legAim": [0.83, 0.14, 0.55], "hand": [0.085, 0.19, 0.22], "effort": 1 }
+        ] }
+    }
+  ]
+}

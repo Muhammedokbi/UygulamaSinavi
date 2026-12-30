@@ -9,6 +9,7 @@ import 'get_to_know.dart';
 import 'guide.dart';
 import 'today_card.dart' show askWeight;
 import 'widget_gallery.dart';
+import 'workout_reminder.dart';
 import 'workout_tab.dart' show fmtKg;
 
 class ProfileTab extends StatefulWidget {
@@ -142,6 +143,22 @@ class _ProfileView extends StatelessWidget {
             activeThumbColor: MFColors.onAccent,
             value: MFColors.dark,
             onChanged: store.setDark,
+          ),
+          Divider(height: 1, color: MFColors.line),
+          ListTile(
+            leading: const Icon(Icons.notifications_active_rounded, color: MFColors.bright),
+            title: const Text('Antrenman bildirimi', style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(store.workoutReminder == null
+                ? 'Kapalı. Açınca her gün "Hadi antrenmana" der.'
+                : 'Her gün ${saat(store.workoutReminder!)}. O gün set girdiysen gelmez.'),
+            onTap: () => askWorkoutReminder(context),
+            trailing: Switch(
+              value: store.workoutReminder != null,
+              activeTrackColor: MFColors.accent,
+              activeThumbColor: MFColors.onAccent,
+              onChanged: (on) =>
+                  on ? askWorkoutReminder(context) : store.setWorkoutReminder(null),
+            ),
           ),
           Divider(height: 1, color: MFColors.line),
           ListTile(

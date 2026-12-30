@@ -95,10 +95,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     body: 'Yüzlerce hareket arasından seç, kas grubuna göre süz, adıyla ara.',
                   ),
                   _InfoPage(
-                    hero: ExerciseAnimation(
-                        exerciseId: 'airsquat', figure: MFColors.text, accent: MFColors.bright),
+                    hero: const ExerciseAnimation(exerciseId: 'airsquat'),
                     title: 'Birlikte mi, tek başına mı?',
-                    body: 'Birlikte seçince kamera hareketi izler, doğruyu ve yanlışı söyler. Tek başına seçince figür gösterir.',
+                    body: 'Birlikte seçince kamera hareketi izler, doğruyu ve yanlışı söyler. Tek başına seçince 3D karakter gösterir.',
                   ),
                   const _InfoPage(
                     hero: _PairHero((Icons.restaurant_rounded, 'Yemek'), (Icons.water_drop_rounded, 'Su')),
