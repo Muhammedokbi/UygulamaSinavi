@@ -22,6 +22,7 @@ GALLERY = [
     ("tarifler", "Tarifler"),
     ("mutfagim", "Mutfağım"),
     ("koc", "MF Koç"),
+    ("oyun-lobi", "My Fit Arena"),
     ("siralama", "Sıralama"),
     ("medya", "Medya"),
     ("ogretici", "Bölüm öğreticisi"),
@@ -31,6 +32,12 @@ GALLERY = [
 SQUAD = ["Erdem Akçay", "Ekber Alp Balcı", "Miraç Özer", "Muhammed Okbi"]
 FOOD = ["Alperen", "Bilal", "Asım", "Emirhan"]  # Yemek sekmesi
 GAME = ["Miraç Ali", "Berk", "Kadir", "Bertuğ"]  # Oyun bölümü
+# Her kadronun yaptığı bölümden üç ekran
+TRIO = {
+    "SQUAD": ("Uygulama kadrosunun yaptığı ekranlar", [("antrenman", "Antrenman"), ("koc", "MF Koç"), ("medya", "Medya")]),
+    "SQUAD_FOOD": ("Yemek sekmesi kadrosunun yaptığı ekranlar", [("yemek", "Keşfet"), ("tarifler", "Tarifler"), ("mutfagim", "Mutfağım")]),
+    "SQUAD_GAME": ("Oyun kadrosunun yaptığı ekranlar", [("oyun-lobi", "Lobi"), ("oyun-savas", "Savaş"), ("oyun-zafer", "Maç sonu")]),
+}
 TR = "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F"
 
 
@@ -103,6 +110,12 @@ def gamer(i, name):
     )
 
 
+def trio(label, shots):
+    return f'    <div class="trio" tabindex="0" role="group" aria-label="{label}">\n' + "\n".join(
+        f'      <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
+        f"<figcaption>{c}</figcaption></figure>" for f, c in shots) + "\n    </div>" if shots else ""
+
+
 BAR = "<span>Sponsor <b>Tarif Kutusu</b></span><span>Sponsor <b>Oyun</b></span>" * 5
 qr = segno.make(APK_LINK, error="m", micro=False)
 qr_svg = qr.svg_inline(border=0, dark="#000", omitsize=True).replace(
@@ -119,11 +132,25 @@ for key, value in {
     "GALLERY": "\n".join(
         f'    <figure><div class="phone"><img src="{{{{IMG:{f}}}}}" width="780" height="1688" loading="lazy" alt="{c} ekranı"></div>'
         f"<figcaption>{c}</figcaption></figure>" for f, c in GALLERY),
+    **{f"TRIO_{k}": trio(*v) for k, v in TRIO.items()},
     "SQUAD": "\n".join(player(i, n) for i, n in enumerate(SQUAD)),
     "SQUAD_FOOD": "\n".join(cook(i, n) for i, n in enumerate(FOOD)), "SQUAD_GAME": "\n".join(gamer(i, n) for i, n in enumerate(GAME)), "BAR": BAR,
     "QR": qr_svg, "DL": DL, "APK_LINK": APK_LINK, "APK_SIZE": size,
 }.items():
     html = html.replace("{{" + key + "}}", value)
+# Aynı resim sayfaya bir kez gömülür, tekrarları açılışta ilkinden kopyalanır.
+seen = set()
+
+
+def once(m):
+    k = m[1]
+    if k in seen:
+        return f'data-ayni="{k}"'
+    seen.add(k)
+    return f'data-ilk="{k}" src="{{{{IMG:{k}}}}}"'
+
+
+html = re.sub(r'src="\{\{IMG:([\w-]+)\}\}"', once, html)
 html = re.sub(r"\{\{IMG:([\w-]+)\}\}", lambda m: "data:image/webp;base64," + b64("ekran", m[1] + ".webp"), html)
 assert "{{" not in html, "doldurulmamış alan var"
 with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
