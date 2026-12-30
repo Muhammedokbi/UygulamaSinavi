@@ -89,6 +89,7 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 /* Yemek */
 .food{background:var(--red);color:#fff;overflow:hidden;padding-bottom:0}
 .food .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.social{background:var(--ink)}
 .food p{margin-top:20px}
 .food .t{padding-bottom:clamp(40px,8vw,110px)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-height:620px}
@@ -176,7 +177,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#kamera">Kamera</a><a href="#gun">Bir gün</a><a href="#yemek">Yemek</a><a href="#medya">Medya</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
@@ -233,7 +234,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 
 <section class="food" id="yemek"><div class="in g">
   <div class="t"><h2>Yemek de hedefe sayılır</h2><p>48 tarif, adım adım pişirme ve evdeki malzemeye göre arama. Spor hedefine uygun tarifler önerilir.</p><p>"Yedim, güne ekle" düğmesi porsiyonun kalorisini ve proteinini günün hedefine yazar.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, domatesli bulgur pilavı"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:yemek}}" width="780" height="1688" loading="lazy" alt="Yemek bölümü: Bugün ne pişirsek, tarçınlı sütlaç"></div><div class="phone"><img src="{{IMG:mutfagim}}" width="780" height="1688" loading="lazy" alt="Mutfağım: evdeki malzemelerin seçildiği dolap"></div></div>
 </div></section>
 
 <section class="theme"><div class="g">
@@ -243,6 +244,11 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
     <img class="dk" src="{{IMG:antrenman-karanlik}}" width="780" height="1688" loading="lazy" alt="Antrenman ekranı, karanlık tema">
     <div class="ln"></div></div></div>
     <input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Krem ve karanlık tema arasında kaydır"></div>
+</div></section>
+
+<section class="food social" id="medya"><div class="in g">
+  <div class="t"><h2>Seriler listede, paylaşımlar medyada</h2><p>Sıralama; ülke, boy, kilo, antrenman serisi ve su serisini gösterir. Listeye girmeden önce onay sorulur, isim ve fotoğraf listeye yazılmaz.</p><p>Artıya basınca fotoğraf ya da yazı eklenir. Paylaşımlar telefonda durur, istenirse kart olarak arkadaşlara gönderilir.</p></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:siralama}}" width="780" height="1688" loading="lazy" alt="Sıralama: ülke, boy, kilo, antrenman serisi ve su serisi"></div><div class="phone"><img src="{{IMG:medya}}" width="780" height="1688" loading="lazy" alt="Medya: paylaşılan yazılar ve Arkadaşlara gönder düğmesi"></div></div>
 </div></section>
 
 <section class="shots" id="ekranlar">
@@ -258,7 +264,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <ul>
     <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20 6l4 13 13 4-13 4-4 13-4-13L3 23l13-4zM38 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM38 32l1.500 4.500L44 38l-4.500 1.500L38 44l-1.500-4.500L32 38l4.500-1.500z"/></svg><h3>AI Program</h3><p>Hedefe, seviyeye ve haftalık gün sayısına göre antrenman programı.</p></li>
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 11h20c6 0 9 5 10 13l1 9c0 6-7 7-10 2l-3-4H16l-3 4c-3 5-10 4-10-2l1-9c1-8 4-13 10-13z"/><path stroke="#D30000" stroke-width="3" stroke-linecap="round" d="M16 17v8M12 21h8"/><g fill="#D30000"><circle cx="31" cy="24" r="2.300"/><circle cx="35" cy="18" r="2.300"/></g></svg><h3>Oyun</h3><p>Set aralarında oynanacak bir oyun.</p></li>
-    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Medya ve Liste</h3><p>Puan ve kilo listeleri, gelişimin paylaşıldığı bir alan.</p></li>
+    <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama</h3><p>Liste internete açılınca başka sporcular da burada sıralanacak.</p></li>
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M17 8h14l3 6h7c2 0 4 2 4 4v20c0 2-2 4-4 4H7c-2 0-4-2-4-4V18c0-2 2-4 4-4h7z"/><circle cx="24" cy="27" r="8" fill="none" stroke="#D30000" stroke-width="3.500"/></svg><h3>Yemek kamerası</h3><p>Tabağın fotoğrafından yemek analizi.</p></li>
   </ul>
 </div></section>
@@ -297,7 +303,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div class="qr">{{QR}}Tara ve indir</div>
 </div></section>
 </main>
-<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Pilav fotoğrafı: E4024, Wikimedia Commons, CC BY-SA 4.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
+<footer><div class="in"><span>MENTALITY FIT, demo sürümü. 2026</span><span>Öneriler genel bilgilendirme içindir. Sağlık sorunu olan önce doktora danışmalı.</span><span>Yemek bölümü: Tarif Kutusu. Sütlaç fotoğrafı: stu_spivack, Wikimedia Commons, CC BY-SA 2.0. <a href="https://github.com/Muhammedokbi/UygulamaSinavi/blob/main/site/YEMEK-FOTOGRAFLARI.md">Bütün yemek fotoğraflarının kaynakları</a></span></div></footer>
 
 <script>
 {

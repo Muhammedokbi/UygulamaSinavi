@@ -21,6 +21,8 @@ GALLERY = [
     ("yemek", "Yemek"),
     ("tarifler", "Tarifler"),
     ("mutfagim", "Mutfağım"),
+    ("siralama", "Sıralama"),
+    ("medya", "Medya"),
     ("widgetlar", "Ana ekran widget'ları"),
     ("antrenman-karanlik", "Karanlık tema"),
 ]
