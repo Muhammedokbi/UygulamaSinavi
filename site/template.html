@@ -61,6 +61,12 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .nums dt{font-weight:600;line-height:1.3;max-width:20ch}
 
 /* Kamera */
+.film{background:var(--red);color:#fff;padding-bottom:calc(clamp(72px,9vw,128px) + 4vw);margin-bottom:-4vw}
+.film .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.film p{margin-top:20px}.film .btn{margin-top:32px}
+.film video{display:block;width:min(400px,100%,44vh);min-width:min(280px,100%);height:auto;aspect-ratio:9/16;margin-inline:auto;background:#000;border-radius:28px}
+.film a.txt,.hero a.txt{display:inline-block;margin:18px 0 0 6px;padding:8px 0;color:#fff;font-weight:600}
+@media(max-width:800px){.film .g{grid-template-columns:minmax(0,1fr)}}
 .cam{background:var(--ink);color:#fff;clip-path:polygon(0 0,100% 4vw,100% 100%,0 calc(100% - 4vw));padding-block:clamp(96px,12vw,170px)}
 .cam .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .cam p{color:#D8D8D8;margin-top:20px}
@@ -266,13 +272,13 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 <div class="hero" id="top">
   <header><div class="in">
     <a class="logo" href="#top" aria-label="MENTALITY FIT, sayfa başı">{{LOGO_RED}}</a>
-    <nav aria-label="Bölümler"><a href="#kamera">Antrenman</a><a href="#ar">AR</a><a href="#yemek">Yemek</a><a href="#tarama">Kamera</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#oyun">Oyun</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
+    <nav aria-label="Bölümler"><a href="#fragman">Fragman</a><a href="#kamera">Antrenman</a><a href="#ar">AR</a><a href="#yemek">Yemek</a><a href="#tarama">Kamera</a><a href="#koc">Koç</a><a href="#medya">Medya</a><a href="#oyun">Oyun</a><a href="#ekranlar">Ekranlar</a><a href="#kadro">Kadro</a><a href="#indir">İndir</a></nav>
   </div></header>
   <div class="in g">
     <div class="t">
       <h1><span>MENTALITY FIT</span> tekrarını sayar, serini tutar</h1>
       <p>Evde ya da salonda, 820 hareket. Telefonu karşıya koy, kamera doğru ve yanlış tekrarları ayırsın.</p>
-      <a class="btn" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android, {{APK_SIZE}}</small></span></a>
+      <a class="btn" href="{{APK_LINK}}">{{DL}}<span>APK'yı indir<small>Android, {{APK_SIZE}}</small></span></a><br><a class="txt" href="#fragman">Fragmanı izle</a>
       
     </div>
     <div class="duo">
@@ -290,6 +296,13 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   <div><dt>ana ekran widget'ı: günün listesi, ejderha, su, seri ve diğerleri</dt><dd>10</dd></div>
   <div><dt>kayıt sunucuya gider, hepsi telefonda durur</dt><dd>0</dd></div>
 </dl></div></section>
+
+<section class="film" id="fragman"><div class="in g">
+  <div><h2>39 saniyede bütün uygulama</h2>
+    <p>Tekrar sayan kamera, 820 hareket, AR karakter, tabak ve fiş okuma, tarifler, koç, Medya ve ejderha savaşı. Telefondaki görüntüler uygulamanın kendi ekranları, 3 boyutlu sahneler Blender'da hazırlandı.</p>
+    <a class="btn" href="fragman.mp4" download="mentality-fit-fragman.mp4">{{DL}}<span>Fragmanı indir<small>MP4, dikey, {{FILM_SIZE}}</small></span></a></div>
+  <video controls playsinline preload="none" width="1080" height="1920" poster="{{IMG:fragman}}" aria-label="MENTALITY FIT fragmanı, 39 saniye, müzikli"><source src="fragman.mp4" type="video/mp4"></video>
+</div></section>
 
 <section class="cam" id="kamera"><div class="in g">
   <div>
@@ -403,7 +416,7 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
       <li><b>Dayanıklılık</b> antrenman serisi ve haftalık antrenman günleriyle artar</li>
     </ul>
     <p>Kazanılan altınla dükkandan 26 eşya alınır: taç, kılıç, zırh, gözlük, aura, renk ve iksirler. Gerçek para kullanılmaz. Rakip bazen zayıf, bazen çok güçlü gelir; güçlüyü yenmek daha çok altın getirir. İnternetsiz oynanır, rakibi telefon yönetir.</p></div>
-  <div class="pair"><div class="phone"><img src="{{IMG:oyun-ejderha}}" width="780" height="1688" loading="lazy" alt="My Fit Arena: dükkan düğmesi, genç ejderha, seviye 7, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-dukkan}}" width="780" height="1688" loading="lazy" alt="Ejderha dükkanı: altınla alınan başlıklar"></div></div>
+  <div class="pair"><div class="phone"><img src="{{IMG:oyun-ejderha}}" width="780" height="1688" loading="lazy" alt="My Fit Arena: dükkan düğmesi, genç ejderha, seviye 5, kuvvet, enerji ve dayanıklılık puanları"></div><div class="phone"><img src="{{IMG:oyun-dukkan}}" width="780" height="1688" loading="lazy" alt="Ejderha dükkanı: altınla alınan başlıklar"></div></div>
 </div></section>
 
 <section class="shots" id="ekranlar">
