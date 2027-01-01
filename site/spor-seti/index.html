@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spor seti | MENTALITY FIT</title>
+<meta name="description" content="MENTALITY FIT Spor seti: tartı, inip çıkan telefon yuvası ve ekran tek alette. Tasarım aşamasında.">
+<meta name="theme-color" content="#D30000">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D30000'/%3E%3Cpath fill='%23fff' d='M10 50h44v-6H10zM29 10h6v34h-6zM20 8h24v12H20z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="kapak.webp">
+<style>
+@font-face{font-family:Kanit;font-weight:800;font-style:italic;font-display:swap;src:url(../yazitipi/kanit-latin-800-italic.woff2)}
+@font-face{font-family:Kanit;font-weight:800;font-style:italic;font-display:swap;src:url(../yazitipi/kanit-latin-ext-800-italic.woff2);unicode-range:U+0100-0130,U+0132-02BA}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../yazitipi/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../yazitipi/barlow-latin-ext-400-normal.woff2);unicode-range:U+0100-0130,U+0132-02BA}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../yazitipi/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../yazitipi/barlow-latin-ext-600-normal.woff2);unicode-range:U+0100-0130,U+0132-02BA}
+:root{--red:#D30000;--ink:#000;--coal:#1A1A1A;--cream:#FFF8E9;--sand:#F6EAD3;--tan:#E3D2B2;--d:"Kanit","Arial Black",Impact,sans-serif;--b:"Barlow",system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.55 var(--b);color-scheme:light;overflow-x:clip}
+img,svg,video{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:800;font-style:italic;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(60px,9vw,128px)}h2{font-size:clamp(36px,5vw,64px)}h3{font-size:clamp(24px,2.4vw,32px)}
+p{margin:0;max-width:56ch}b{font-weight:600}
+section{padding-block:clamp(72px,9vw,128px)}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+header .in{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+header svg{height:46px;width:85px}header a{font-weight:600;padding:8px 0}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-bottom:40px}
+.hero .g p{font-size:clamp(19px,1.8vw,23px);margin-top:24px;max-width:36ch}
+.hero .durum{display:inline-block;background:#000;border-radius:14px;padding:12px 18px;font-weight:600;font-size:17px!important;margin-top:32px!important}
+.hero img{height:min(820px,88vh);width:auto;margin-inline:auto;object-fit:contain}
+.oda{background:#000;color:#fff;padding-bottom:0}
+.oda .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.oda video{width:min(100%,86vh*1.6);height:auto;aspect-ratio:8/5;margin-inline:auto;background:#B99B73}
+.dene .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.sahne{position:relative;aspect-ratio:1.24;overflow:hidden;background:var(--tan);border-radius:28px;container-type:size}
+.sahne::after{content:"";position:absolute;inset:91.5% 0 0;background:#CDB78F}
+.alet{position:absolute;z-index:2;left:-3cqw;top:0;height:100cqh;width:calc(100cqh*480/1040);background:url(alet.webp) 0 0/700% 600%}
+.alet .scr{position:absolute;left:0;top:0;width:520px;transform-origin:0 0}
+.kisi{position:absolute;z-index:3;background-size:1900% 100%;transition:opacity .25s}
+.goz{position:absolute;inset:0;width:100%;height:100%;z-index:1;transition:opacity .25s}
+.sec{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sec button{font:600 17px/1 var(--b);min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--sand);color:#000;cursor:pointer}
+.sec button:hover{background:var(--tan)}.sec button[aria-pressed=true]{background:var(--red);color:#fff}
+.buyuk{border-radius:22px;box-shadow:0 0 0 10px #1b1b1b,0 30px 60px -24px rgba(0,0,0,.6);margin:10px}
+.acik{margin-top:28px;min-height:7.8em}
+.scr{container-type:inline-size;aspect-ratio:26/17;background:#0B0B0B;color:#fff;overflow:hidden;font-family:"Barlow",sans-serif;font-weight:600;position:relative}
+.scr>div{position:absolute;inset:0;padding:4cqw 4.4cqw;display:flex;flex-direction:column;font-size:3cqw;line-height:1.2}
+.scr .bar{display:flex;align-items:center;gap:2cqw;font-size:2.8cqw}
+.scr .bar svg{width:9cqw}.scr .bar span{margin-left:auto}.scr .bar i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#4CC35A}
+.scr .big{font:italic 800 23cqw/1 "Kanit",sans-serif;letter-spacing:-.02em}.scr .big small{font-size:9cqw}
+.scr .h{font:italic 800 7.4cqw/1.05 "Kanit",sans-serif}
+.scr .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;margin-top:auto}
+.scr .tl b{background:#232323;border-radius:2.2cqw;padding:2.2cqw 2.2cqw 1.8cqw;font-weight:600;font-size:2.9cqw;min-height:16.5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.scr .tl b em{font:italic 800 4.3cqw/1 "Kanit",sans-serif;color:#FFF8E9}.scr .tl b.k{background:#D30000}
+.scr .ok{margin-top:auto;display:flex;gap:2cqw;align-items:center;background:#2E7D32;border-radius:2.2cqw;padding:2.2cqw 3cqw;font-size:3.6cqw}
+.scr .ok.r{background:#D30000}
+.scr .row{display:flex;gap:4cqw;align-items:flex-end;margin-top:auto}
+.scr .ys{margin-left:auto;text-align:right;font-size:3.4cqw}.scr .ys b{display:block;font:italic 800 8cqw/1.05 "Kanit",sans-serif}
+.scr p{margin:0;max-width:none}
+.parca{background:var(--sand)}
+.parca article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.parca article:nth-of-type(even) img{order:2}
+.parca img{border-radius:28px;width:100%;height:auto}.parca p{margin-top:14px}
+.adim ol{list-style:none;counter-reset:a;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.adim li{counter-increment:a}.adim li::before{content:counter(a);display:block;font:italic 800 72px/1 var(--d);color:var(--red);margin-bottom:12px}
+.adim p{margin-top:8px}
+.tab{overflow-x:auto;margin-top:clamp(40px,5vw,64px)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font:italic 800 clamp(24px,2.4vw,32px)/1.1 var(--d);padding-bottom:16px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid #D9C8A6;font-weight:400}thead th{font-weight:600;border:0}tbody th{font-weight:600}
+.al{background:var(--red);color:#fff}
+.al .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px)}
+.al .in{align-items:center}.al p{margin-top:16px}.al h2+p{margin-top:28px}.al img{width:min(320px,100%);height:auto;margin-inline:auto;border:9px solid #000;border-radius:40px}
+.plan .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,5vw,80px)}
+.plan dl{margin:24px 0 0}.plan dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #D9C8A6}.plan dt{font-weight:600}.plan dd{margin:0;text-align:right}
+.plan ol{list-style:none;margin:24px 0 0;padding:0}.plan li{padding:13px 0;border-top:1px solid #D9C8A6}.plan li p{margin-top:4px}.plan li.on{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;border:0}
+footer{background:#000;color:#fff;padding-block:36px}footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}footer a{font-weight:600}
+@media(max-width:860px){.hero .g,.oda .in,.dene .g,.parca article,.al .in,.plan .in{grid-template-columns:minmax(0,1fr)}.parca article:nth-of-type(even) img{order:0}.adim ol{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{height:min(620px,120vw)}.sahne{margin-inline:-8px;border-radius:20px}}
+@media(max-width:480px){table{min-width:0;font-size:15px;line-height:1.3}th,td{padding-right:8px}.adim ol{grid-template-columns:minmax(0,1fr)}.sec button{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kisi,.goz{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header><div class="in"><a href="../" aria-label="MENTALITY FIT ana sayfası"><svg viewBox="0 118 512 276" aria-hidden="true"><path fill="#fff" d="M6.0 387.3L71.5 124.7L133.3 124.7L170.5 230.9L260.7 124.7L322.5 124.7L235.2 227.0L145.0 333.2L106.3 225.1L65.9 387.3Z"/><path fill="#000" d="M208.8 387.3L248.3 229.0L338.0 124.7L506.0 124.7L468.9 180.7L353.0 180.7L310.1 229.0L420.1 229.0L385.4 283.0L296.6 283.0L270.6 387.3Z"/></svg></a><a href="../">Uygulamaya dön</a></div></header>
+  <div class="in g">
+    <div><h1>Spor seti</h1><p>Altta tartı, çubukta inip çıkan telefon yuvası, üstte ekran. Uygulamadaki her şey tek alette.</p><p class="durum">Tasarım aşamasında, henüz satışta değil</p></div>
+    <img src="kapak.webp" width="420" height="1290" alt="Spor seti tasarımı: siyah tartının üstünde yükselen çubuk, ortasında telefon yuvası, tepesinde yatay ekran">
+  </div>
+</div>
+<main>
+<section class="oda"><div class="in"><h2>Telefon yerini kendi bulur</h2><p>Squat ayakta yapılır, şınav yerde. Hareket seçilince yuva çubukta iner ya da çıkar, kamera bütün vücudu görecek yüksekliğe gelir.</p></div>
+  <video src="oda.mp4" poster="oda.webp" width="896" height="560" muted loop playsinline controls preload="metadata" aria-label="Canlandırma: squat biter, yuva aşağı iner, şınav başlar"></video></section>
+
+<section class="dene"><div class="in">
+  <h2>Hareketi seç, aleti izle</h2>
+  <div class="sec" id="sec" role="group" aria-label="Aletin durumu"></div>
+  <div class="g">
+    <div class="sahne" id="sahne" role="img" aria-label="Aletin yandan görünüşü"><svg class="goz" id="goz" viewBox="0 0 124 100" preserveAspectRatio="none"><polygon fill="#D30000" opacity=".16"/></svg><div class="alet" id="alet"><div class="scr" id="e1"></div></div><div class="kisi" id="kisi"></div></div>
+    <div><div class="scr buyuk" id="e2" aria-hidden="true"></div><p class="acik" id="acik" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="parca"><div class="in">
+  <h2>Üç parça, bir uygulama</h2>
+  <article><img src="ekran.webp" width="1200" height="900" loading="lazy" alt="Ekranın yakından görünüşü: antrenman, tartı, yemek, seri, su, ejderha, koç ve Medya kutuları"><div><h3>Ekran</h3><p>Telefon takılınca uygulama bu ekrana gelir: günün antrenmanı, kilo, yemek, su, seri, ejderha, koç ve Medya. Hareket başlayınca yalnızca tekrar sayısı kalır, uzaktan da okunur.</p></div></article>
+  <article><img src="yuva.webp" width="1200" height="900" loading="lazy" alt="Telefon yuvasının yakından görünüşü: çubuğa bağlı araba ve telefonu iki yandan tutan kırmızı lastikli çeneler"><div><h3>Telefon yuvası</h3><p>Çeneler telefonu iki yandan tutar. Yuva çubukta motorla inip çıkar, gerekince öne ya da arkaya eğilir. Tekrarı yine telefonun kamerası sayar.</p></div></article>
+  <article><img src="tarti.webp" width="1200" height="900" loading="lazy" alt="Cam yüzeyli siyah tartı, üstünde 76,0 yazıyor, kenarında kırmızı ışık var"><div><h3>Tartı</h3><p>Üstüne çıkınca kilo doğrudan uygulamaya yazılır, elle girmek gerekmez. Kilo geçmişi ve günlük kalori hedefi de buna göre yenilenir.</p></div></article>
+</div></section>
+
+<section class="adim"><div class="in">
+  <h2>Nasıl kullanılacak</h2>
+  <ol><li><h3>Tak</h3><p>Telefon yuvaya yerleşir, uygulama ekrana gelir.</p></li><li><h3>Tartıl</h3><p>Tartıya çıkılır, kilo uygulamaya yazılır.</p></li><li><h3>Seç</h3><p>Hareket seçilir, yuva o harekete göre yerini alır.</p></li><li><h3>Başla</h3><p>Geri çekilip başlanır, doğru tekrarlar ekranda sayılır.</p></li></ol>
+  <div class="tab" tabindex="0" role="region" aria-label="Harekete göre telefon ayarı"><table><caption>Harekete göre telefon</caption><thead><tr><th scope="col">Hareket</th><th scope="col">Yükseklik</th><th scope="col">Eğim</th><th scope="col">Kamera</th><th scope="col">Uzaklık</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="al"><div class="in"><div><h2>Tek ödeme, premium hesap içinde</h2><p>Spor seti uygulamanın içinden alınacak. Bir kez ödenecek, abonelik olmayacak. Seti alanın hesabı premium olacak.</p><p>Fiyat ve premium'un içeriği henüz belli değil, belli olunca burada yazacak.</p></div><img src="uygulama.webp" width="624" height="1350" loading="lazy" alt="Uygulamadaki Spor seti sayfası: aletin görüntüsü ve henüz satışta olmadığı bilgisi"></div></section>
+
+<section class="plan"><div class="in">
+  <div><h2>Taslak ölçüler</h2><dl><div><dt>Tartı</dt><dd>42 x 40 cm</dd></div><div><dt>Toplam yükseklik</dt><dd>yaklaşık 185 cm</dd></div><div><dt>Yuvanın aralığı</dt><dd>yerden 30-130 cm</dd></div><div><dt>Ekran</dt><dd>14 inç, yatay</dd></div><div><dt>Telefon</dt><dd>Android, uygulamanın çalıştığı</dd></div></dl><p style="margin-top:20px">Bunlar 3 boyutlu tasarımın ölçüleri. İlk prototip denenince değişebilir.</p></div>
+  <div><h2>Sıradaki adımlar</h2><ol><li class="on"><h3>Tasarım</h3><p>Şu an buradayız. Bu sayfadaki görseller Blender'da çizildi.</p></li><li><h3>Prototip</h3><p>Çubuk, motor ve tartı bir araya getirilir, telefona bağlanır.</p></li><li><h3>Deneme</h3><p>Yükseklikler gerçek sporcularla ayarlanır, sağlamlığı denenir.</p></li><li><h3>Satış</h3><p>Uygulamadaki Spor seti bölümünden açılır.</p></li></ol></div>
+</div></section>
+</main>
+<footer><div class="in"><span>MENTALITY FIT, Spor seti tasarımı. 2027</span><a href="../#indir">Uygulamayı indir</a></div></footer>
+<script>
+{
+const LG='<svg viewBox="0 118 512 276" aria-hidden="true"><path fill="#fff" d="M6.0 387.3L71.5 124.7L133.3 124.7L170.5 230.9L260.7 124.7L322.5 124.7L235.2 227.0L145.0 333.2L106.3 225.1L65.9 387.3Z"/><path fill="#D30000" d="M208.8 387.3L248.3 229.0L338.0 124.7L506.0 124.7L468.9 180.7L353.0 180.7L310.1 229.0L420.1 229.0L385.4 283.0L296.6 283.0L270.6 387.3Z"/></svg>';
+const EK={
+ bos:()=>`<div style="align-items:center;justify-content:center;gap:4cqw;text-align:center"><svg viewBox="0 118 512 276" style="width:26cqw">${LG.slice(LG.indexOf('<path'),-6)}</svg><p class="h">Telefonu yuvaya tak</p></div>`,
+ bar:t=>`<div class="bar">${LG}<span>${t}</span><i></i></div>`,
+ ana:()=>`<div>${EK.bar('Telefon bağlı')}<p class="h" style="margin-top:3cqw">Merhaba Sporcu</p><div class="tl"><b class="k"><em>3 / 5</em>Antrenman</b><b><em>76,0</em>Tartı</b><b><em>1618</em>Yemek, kcal</b><b><em>13 gün</em>Seri</b><b><em>7 / 11</em>Su</b><b><em>Seviye 5</em>Ejderha</b><b><em>Sor</em>Koç</b><b><em>Paylaş</em>Medya</b></div></div>`,
+ tarti:(k='76,0',ok=1)=>`<div>${EK.bar('Tartı')}<p class="big" style="margin-top:5cqw">${k}<small> kg</small></p>${ok?'<p class="ok">Uygulamaya yazıldı</p>':'<p class="ok r">Kıpırdamadan dur</p>'}</div>`,
+ hareket:(n,cm,eg,t,hz=1)=>`<div>${EK.bar(hz?'Kamera izliyor':'Yuva yerini alıyor')}<p class="h" style="margin-top:3cqw">${n}</p><div class="row"><p class="big" style="font-size:32cqw">${t}</p><p class="ys"><b>${cm} cm</b>telefon yüksekliği<b style="margin-top:2cqw">${eg}°</b>eğim</p></div></div>`
+};
+const $=i=>document.getElementById(i),KOSE=[[30.955, 8.408], [57.803, 9.047], [58.904, 17.64], [31.993, 17.166]];
+// boy: karakter karesinin sahne yüksekliğine oranı, alt: ayağın karedeki yeri
+const H={
+ squat:{n:'Squat',cm:90,eg:0,yon:'karşıdan',m:'2 m',k:'airsquat',boy:.945,alt:.942,x:.70},
+ lunge:{n:'Lunge',cm:80,eg:0,yon:'yandan',m:'2 m',k:'lunge',boy:.95,alt:.968,x:.72},
+ jack:{n:'Jumping Jack',cm:110,eg:0,yon:'karşıdan',m:'2,5 m',k:'jack',boy:1.02,alt:.944,x:.72},
+ sinav:{n:'Şınav',cm:35,eg:0,yon:'yandan',m:'2,5 m',k:'pushup',boy:.98,alt:.754,x:.70}
+},DUR={ana:{k:'jack',boy:1.02,alt:.944,x:.62,y:95},tarti:{k:'jack',boy:1.02,alt:.944,x:.225,y:91.4}},EK2=[['Plank',35,'0°','yandan','2,5 m'],['Mekik',45,'5° aşağı','yandan','2 m'],['Kalça Köprüsü',45,'5° aşağı','yandan','2 m']];
+$('tb').innerHTML=[...Object.values(H).map(h=>[h.n,h.cm,h.eg+'°',h.yon,h.m]),...EK2].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]} cm</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+const D={ana:'Ana ekran',tarti:'Tartıya çık',...Object.fromEntries(Object.entries(H).map(([k,h])=>[k,h.n]))};
+$('sec').innerHTML=Object.entries(D).map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches,ease=x=>x*x*(3-2*x),P=2400,N=18,KN=41;
+let d='ana',cm=98,c0=98,c1=98,t0=0,son='',kare=-1;
+const yaz=h=>{if(h!==son){son=h;$('e1').innerHTML=h;$('e2').innerHTML=h}};
+function yuva(){const i=Math.round((cm-30)/100*(KN-1));if(i!==kare){kare=i;$('alet').style.backgroundPosition=`${i%7/6*100}% ${Math.floor(i/7)/5*100}%`}}
+// ekranın dört köşesine oturan dönüşüm
+function otur(){const b=$('alet').getBoundingClientRect(),w=520,h=w*17/26,q=KOSE.map(p=>[p[0]/100*b.width,p[1]/100*b.height]),[a,e,c,f]=q;
+ const dx1=e[0]-c[0],dx2=f[0]-c[0],sx=a[0]-e[0]+c[0]-f[0],dy1=e[1]-c[1],dy2=f[1]-c[1],sy=a[1]-e[1]+c[1]-f[1],dt=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/dt,i=(dx1*sy-sx*dy1)/dt;
+ const m=[(e[0]-a[0]+g*e[0])/w,(e[1]-a[1]+g*e[1])/w,0,g/w,(f[0]-a[0]+i*f[0])/h,(f[1]-a[1]+i*f[1])/h,0,i/h,0,0,1,0,a[0],a[1],0,1];
+ $('e1').style.transform=`matrix3d(${m.join()})`}
+function ciz(now){const t=now-t0,h=H[d],g=az?1:Math.min(1,t/1100);cm=c0+(c1-c0)*ease(g);yuva();
+ if(d==='ana')yaz(EK.ana());
+ else if(d==='tarti'){const u=az?1:Math.min(1,Math.max(0,(t-300)/1300)),v=76*(1-Math.pow(1-u,3))+(u<1&&u>.5?Math.sin(t/40)*.6*(1-u):0);yaz(EK.tarti(v.toFixed(1).replace('.',','),u>=1))}
+ else{const s=Math.max(0,t-1100),u=az?.5:s/P%1,k=(1-Math.cos(2*Math.PI*u))/2,r=az?1:Math.min(99,Math.floor(s/P+.5));$('kisi').style.backgroundPositionX=Math.round(k*N)/N*100+'%';yaz(EK.hareket(h.n,h.cm,h.eg,r,g>=1))}
+ if(!az)requestAnimationFrame(ciz)}
+function sec(k){d=k;const z=H[k]||DUR[k];c0=cm;c1=H[k]?H[k].cm:98;t0=performance.now();const h=H[k],K=$('kisi'),G=$('goz').firstElementChild;
+ for(const b of $('sec').children)b.setAttribute('aria-pressed',b.dataset.k===k);
+ $('goz').style.opacity=h?1:0;
+ {const s=z.boy*100;K.style.cssText+=`;background-image:url(../ekran/kare-${z.k}.webp);width:${s}cqh;height:${s}cqh;left:calc(${z.x*100}cqw - ${s/2}cqh);top:${(z.y||92.6)-z.alt*s}cqh;background-position-x:0`}
+ if(h){const y=92.6-h.cm/2.17,f=h.k==='pushup';G.setAttribute('points',`22,${y} 124,${f?48:4} 124,92.6 ${f?60:74},92.6`)}
+ $('sahne').setAttribute('aria-label',h?`${h.n}: telefon ${h.cm} santimetrede`:D[k]);
+ $('acik').textContent=h?`${h.n} için telefon yerden ${h.cm} cm yüksekte durur, kamera ${h.yon} bakar. Aletten ${h.m} uzakta durmak yeterli.${h.yon==='yandan'?' Alete yan durulur, hareket belli olsun diye burada yandan çizildi.':''}`:k==='tarti'?'Kilo ölçülür ve uygulamaya yazılır.':'Telefon takılıyken uygulamanın bütün bölümleri burada.';
+ if(az)ciz(t0+5000)}
+$('sec').onclick=e=>{const b=e.target.closest('button');if(b)sec(b.dataset.k)};
+new ResizeObserver(otur).observe($('alet'));otur();sec('squat');if(!az)requestAnimationFrame(ciz);
+// video görününce oynar
+const v=document.querySelector('video');if(!az)new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.35}).observe(v);
+}
+</script>
+</body>
+</html>

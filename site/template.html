@@ -204,6 +204,11 @@ h1{font-size:clamp(36px,11vw,43px)}h1 span{white-space:nowrap}@media(min-width:8
 .next ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:36px}
 .next svg{width:48px;height:48px;margin-bottom:16px}
 .next p{margin-top:8px}
+.next .set{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(32px,4vw,52px);background:#000;color:#fff;border-radius:32px;padding:clamp(28px,4vw,56px);text-decoration:none}
+.next .set img{height:clamp(420px,46vw,600px);width:auto;max-width:100%;object-fit:contain;margin-inline:auto}
+.next .set h3{font-size:clamp(36px,4.4vw,60px)}.next .set>div>p{font-size:clamp(18px,1.6vw,21px);margin-top:14px;max-width:46ch}
+.next dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:28px 0 0}.next dt{font-weight:600}.next dd{margin:2px 0 0;color:#E3D2B2}
+.next .git{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;margin-top:32px;border-radius:14px;background:var(--red);font-weight:600}.next .set:hover .git{background:#fff;color:#000}
 
 /* Kadro */
 .team ul{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
@@ -263,7 +268,8 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
   .cmp{width:min(300px,100%);margin-inline:auto}
   .get .qr{margin-inline:auto}
 }
-@media(max-width:480px){.btn{width:100%}.next ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.next .set{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.next dl{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.next ul{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.run{animation:none}.bar button{display:none}}
 </style>
 </head>
@@ -429,6 +435,12 @@ footer .in{border-top:1px solid var(--grey);padding-block:24px;display:flex;flex
 
 <section class="next"><div class="in">
   <h2>Sırada bunlar var</h2>
+  <a class="set" id="spor-seti" href="spor-seti/">
+    <img src="{{IMG:spor-seti}}" width="420" height="1290" loading="lazy" alt="Spor seti tasarımı: altta tartı, çubukta telefon yuvası, üstte ekran">
+    <div><h3>Spor seti</h3><p>Uygulamanın kendi aleti. Altta tartı, çubukta telefonun takıldığı yuva, üstte uygulamaya bağlı ekran. Şu an tasarım aşamasında.</p>
+      <dl><div><dt>Ekran</dt><dd>Telefon takılınca uygulamanın bütün bölümleri burada açılır.</dd></div><div><dt>Tartı</dt><dd>Üstüne çıkınca kilo doğrudan uygulamaya yazılır.</dd></div><div><dt>Yuva</dt><dd>Seçilen harekete göre iner ya da çıkar, doğru açıyı kendi bulur.</dd></div><div><dt>Satın alma</dt><dd>Uygulamadan alınacak, premium hesap sete dahil. Henüz satışta değil.</dd></div></dl>
+      <span class="git">Spor setini incele</span></div>
+  </a>
   <ul>
     <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 27h11v16H4zM18.500 10h11v33h-11zM33 20h11v23H33z"/></svg><h3>Herkesle sıralama ve mesajlaşma</h3><p>Liste ve mesajlar internete açılınca başka sporcular da burada olacak.</p></li>
     <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M14 20v-6a10 10 0 0120 0v6h4v22H10V20zm5 0h10v-6a5 5 0 00-10 0z"/></svg><h3>Hareket sayfasında yapay zeka</h3><p>Tek başına çalışırken konuşan koç. Düğmesi yerinde, şimdilik kilitli.</p></li>
