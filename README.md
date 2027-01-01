@@ -28,6 +28,7 @@ Antrenman, yemek, su ve kilo takibini tek yerde toplayan Android uygulaması. Fl
 | **Medya ve Liste** | Spor akışı: fotoğraf, yazı, hareket ve skor tabelası gibi büyük sayılarla paylaşım. Yanıt, alıntı, beğeni, #etiket araması, profil sayfası, öncesi ve sonrası karşılaştırması. Akışta günün hareketi ve son 7 günün özeti de çıkar. Sıralama aynı bölümde. Paylaşımlar telefonda durur, her birinden önce onay sorulur. |
 | **Sen** | Boy, kilo ve hedefe göre günün önerisi, profil fotoğrafı, karanlık tema, 10 ana ekran widget'ı. |
 | **Oyun** | My Fit Arena: üç yetenekle oynanan ejderha savaşı. Ejderha set, su, yemek ve antrenman günleriyle kalıcı olarak gelişir, seviye atladıkça büyür. Savaşta kazanılan altınla dükkandan miğfer, zırh, renk ve iksir alınır. Rakip bazen zayıf, bazen çok güçlü gelir. Rakibi bilgisayar oynar, internet gerekmez. |
+| **Spor seti** | Tasarım aşamasındaki aletin tanıtımı: tartı, ekran ve harekete göre inip çıkan telefon yuvası. Henüz satılmıyor. |
 | **Kamera** | Karışık tabaktaki yiyecekleri ayrı ayrı bulup kalori ve protein hesaplar. Buzdolabı fotoğrafından malzemeleri çıkarır, Yemek bölümündeki dolaba koyar ve yapılabilecek tarifleri gösterir. Barkoddan ürün değerlerini getirir, QR kod okur. Market fişini okuyup ürünleri dolaba, tutarı aylık toplama yazar. |
 
 ## Kurulum
@@ -68,6 +69,7 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 | `mentality_fit/lib/screens` | Ekranlar |
 | `mentality_fit/lib/data` | Kayıtlar, hareketler, tekrar sayacı |
 | `mentality_fit/lib/kamera` | Tabak, buzdolabı, barkod ve fiş okuma |
+| `mentality_fit/lib/spor_seti` | Spor seti sayfası |
 | `model` | Kamera bölümünün indirilen modeli ve model lisansları |
 | `mentality_fit/lib/koc` | Yapay zeka koçu |
 | `mentality_fit/lib/tarif_kutusu` | Yemek bölümü |
