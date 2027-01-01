@@ -94,12 +94,14 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 
 ## Lisans ve izin
 
-Telif hakkı (c) 2027 Muhammed Okbi. Bu proje [PolyForm Noncommercial 1.0.0](LICENSE) lisansıyla paylaşılır.
+Telif hakkı (c) 2027 Muhammed Okbi. Bu proje [Muhammed Okbi Lisansı 1.0](LICENSE) ile paylaşılır.
 
-- **Serbest:** kişisel, okul ve araştırma amaçlı, ticari olmayan kullanım.
-- **İsim kalır:** paylaşılan her kopyada, değiştirilmiş olsa bile, lisans ve şu satır bulunmalıdır:
-  `Required Notice: Copyright (c) 2027 Muhammed Okbi (https://github.com/Muhammedokbi)`
-- **İzin gerekir:** para kazanmak için veya şirkette kullanmadan önce yazılı izin alınmalıdır. İletişim: [https://muhammedokbi.github.io/profile/](https://muhammedokbi.github.io/profile/)
+- **Kişisel kullanım:** ticari olmayan, kendi başına kullanım serbesttir.
+- **Okul, üniversite, araştırma ve kurumlar:** ya Muhammed Okbi adı görünür biçimde yazılır ya da önceden yazılı izin alınır.
+- **Paylaşma:** değiştirilmiş olsa bile her kopyada lisans ve şu satır kalır:
+  `Copyright (c) 2027 Muhammed Okbi (https://github.com/Muhammedokbi)`
+- **Ticari kullanım:** para kazanmak için veya şirkette kullanmadan önce yazılı izin şarttır.
+- **İzin için iletişim:** [https://muhammedokbi.github.io/profile/](https://muhammedokbi.github.io/profile/)
 - Başkalarına ait kütüphane, model, görsel ve yazı tipleri bu lisansa girmez, kendi lisanslarında kalır. Başkasına ait olanlar: `mentality_fit/lib/tarif_kutusu` (Tarif Kutusu, Alp-a-max), `mentality_fit/hareket` içindeki hareket-rehberi karakteri ve animasyonları, VitaFit'ten alınan parçalar, `model` klasöründeki modeller ve "Kaynaklar" bölümünde sayılan diğerleri.
 
-**English:** Free for noncommercial use if the license and the notice line above are kept. Commercial use needs prior written permission: [contact](https://muhammedokbi.github.io/profile/). Third-party parts keep their own licenses.
+**English:** Personal noncommercial use is free. Schools, universities, researchers and institutions must either visibly credit Muhammed Okbi or get prior written permission. Shared copies must keep the license and the copyright line above. Commercial use needs prior written permission: [contact](https://muhammedokbi.github.io/profile/). Third-party parts keep their own licenses.
