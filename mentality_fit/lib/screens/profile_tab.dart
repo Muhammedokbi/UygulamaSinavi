@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/store.dart';
+import '../spor_seti/spor_seti_ekrani.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
@@ -97,6 +98,8 @@ class _ProfileView extends StatelessWidget {
       ]),
       const SizedBox(height: 22),
       CoachPlanView(body: body, gun: store.bugununPlani!),
+      const SizedBox(height: 22),
+      const SporSetiKarti(),
       const SizedBox(height: 22),
       _AccountCard(store: store),
       const SizedBox(height: 22),
